@@ -1,0 +1,18 @@
+[plugin]
+id = "spri-ocs"
+name = "Sprinkler (Open Sprink)"
+version = "0.1.0"
+description = "Sprinkler hydraulic design and calculation (Sprinklerberechnung)."
+author = "Open Sprink contributors"
+license = "GPL-3.0-only"
+repository = "OpenSprink/OpenSprink"
+
+[opencad]
+# Keep in sync with `ApiVersion::CURRENT` in the plugin manifest. Built against
+# the official Open CAD Studio release v2026.48 (API v33); newer hosts load it too.
+api_version = 33
+ribbon_order = 60
+command_prefixes = ["SPRI_"]
+# No plugin-owned XDATA schemas yet; domain data lives in the workspace model
+# and will be persisted through entity XDATA in a later task.
+xdata_apps = []

@@ -1,0 +1,37 @@
+# Valve equivalent lengths — Wormald (Tyco)
+#
+# The F470 deluge valve sheet prints the approximate friction loss as
+# equivalent length of Schedule 40 pipe with C = 120.
+
+schema = 1
+manufacturer = "Wormald"
+
+[[valve]]
+name = "Model F470 Multimatic Deluge Valve, 4 in"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 3.66
+basis_c = 120
+source_url = "https://docs.johnsoncontrols.com/tycofire/v/u/Gem/en-US/Model-F470-Multimatic-4-and-6-100-and-150mm-Deluge-Valve-External-Resetting-Datasheet"
+source_retrieved = "2026-11-13"
+source_document = "Deluge Valve, External Resetting, Model F470 Multimatic — 4 and 6 inch"
+source_revision = "undated datasheet"
+source_page = "p. 7"
+source_table = "Pressure loss text"
+source_method = "published"
+notes = "Printed as 12 ft of Schedule 40 pipe at C=120."
+
+[[valve]]
+name = "Model F470 Multimatic Deluge Valve, 6 in"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 9.14
+basis_c = 120
+source_url = "https://docs.johnsoncontrols.com/tycofire/v/u/Gem/en-US/Model-F470-Multimatic-4-and-6-100-and-150mm-Deluge-Valve-External-Resetting-Datasheet"
+source_retrieved = "2026-11-13"
+source_document = "Deluge Valve, External Resetting, Model F470 Multimatic — 4 and 6 inch"
+source_revision = "undated datasheet"
+source_page = "p. 7"
+source_table = "Pressure loss text"
+source_method = "published"
+notes = "Printed as 30 ft of Schedule 40 pipe at C=120."

@@ -1,0 +1,29 @@
+# Open foam-premix data: Auxquimia (Perimeter Solutions), transcribed from the
+# public UNIPOL-FF 3 technical data sheet.
+schema = 1
+manufacturer = "Auxquimia"
+
+[[product]]
+name = "AUXQUIMIA UNIPOL-FF 3"
+concentrate_type = "synthetic fluorine-free foam (SFFF)"
+mixing_ratio_percent = 3.0
+mixing_ratio_note = "3 % on hydrocarbons; 1 % on Class A fires"
+density_kg_m3 = 1012.0
+density_min_kg_m3 = 1002.0
+density_max_kg_m3 = 1022.0
+density_temperature_c = 20.0
+density_note = "specific gravity 1.002–1.022 at 20 °C; 1012 kg/m³ is the midpoint"
+viscosity_basis = "dynamic"
+viscosity_newtonian = true
+viscosity_note = "3.0 mPa·s at 375 s⁻¹ and 20 °C (Brookfield cone/plate)"
+viscosity_temperature_c = [20.0]
+viscosity_shear_rate_1_s = [375.0]
+viscosity_pa_s = [0.003]
+
+[product.source]
+url = "https://www.perimeter-solutions.com/wp-content/uploads/2026/06/AUXQUIMIA-UNIPOL-FF-3-EN_A4-3.pdf"
+retrieved = "2026-11-12"
+document = "AUXQUIMIA UNIPOL-FF 3 — fluorine-free foam concentrate (3 %), technical data sheet"
+revision = "A4-3 (2026)"
+method = "table"
+table = "Typical properties"

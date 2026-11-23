@@ -1,0 +1,99 @@
+# Valve equivalent lengths — Raphael Valves
+#
+# The FDV-PE0 installation/operation manual prints an equivalent-pipe-length
+# table for the FDV deluge valve family. The table does not restate the
+# Hazen-Williams C; `basis_c` records the C = 120 fire-protection convention
+# and the note says so.
+
+schema = 1
+manufacturer = "Raphael"
+
+[[valve]]
+name = "FDV Deluge Valve, 2 in"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 7.3
+basis_c = 120
+source_url = "https://www.raphael-valves.com/fileadmin/user_upload/FDV-PE0-IOM-UL.pdf"
+source_retrieved = "2026-11-13"
+source_document = "FDV-PE0 Electrical Actuation with Local Reset and Pressure Reducing Deluge Valve — IOM"
+source_revision = "UL edition"
+source_page = "p. 13"
+source_table = "Equivalent pipe length for FDV deluge valves"
+source_method = "published"
+notes = "Printed as 24 ft (7.3 m); C not restated in the table."
+
+[[valve]]
+name = "FDV Deluge Valve, 2-1/2 in"
+kind = "deluge"
+dn = 65
+equivalent_length_m = 7.6
+basis_c = 120
+source_url = "https://www.raphael-valves.com/fileadmin/user_upload/FDV-PE0-IOM-UL.pdf"
+source_retrieved = "2026-11-13"
+source_document = "FDV-PE0 Electrical Actuation with Local Reset and Pressure Reducing Deluge Valve — IOM"
+source_revision = "UL edition"
+source_page = "p. 13"
+source_table = "Equivalent pipe length for FDV deluge valves"
+source_method = "published"
+notes = "Printed as 25 ft (7.6 m); C not restated in the table."
+
+[[valve]]
+name = "FDV Deluge Valve, 3 in"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 8.5
+basis_c = 120
+source_url = "https://www.raphael-valves.com/fileadmin/user_upload/FDV-PE0-IOM-UL.pdf"
+source_retrieved = "2026-11-13"
+source_document = "FDV-PE0 Electrical Actuation with Local Reset and Pressure Reducing Deluge Valve — IOM"
+source_revision = "UL edition"
+source_page = "p. 13"
+source_table = "Equivalent pipe length for FDV deluge valves"
+source_method = "published"
+notes = "Printed as 28 ft (8.5 m); C not restated in the table."
+
+[[valve]]
+name = "FDV Deluge Valve, 4 in"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 9.4
+basis_c = 120
+source_url = "https://www.raphael-valves.com/fileadmin/user_upload/FDV-PE0-IOM-UL.pdf"
+source_retrieved = "2026-11-13"
+source_document = "FDV-PE0 Electrical Actuation with Local Reset and Pressure Reducing Deluge Valve — IOM"
+source_revision = "UL edition"
+source_page = "p. 13"
+source_table = "Equivalent pipe length for FDV deluge valves"
+source_method = "published"
+notes = "Printed as 31 ft (9.4 m); C not restated in the table."
+
+[[valve]]
+name = "FDV Deluge Valve, 6 in"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 14.0
+basis_c = 120
+source_url = "https://www.raphael-valves.com/fileadmin/user_upload/FDV-PE0-IOM-UL.pdf"
+source_retrieved = "2026-11-13"
+source_document = "FDV-PE0 Electrical Actuation with Local Reset and Pressure Reducing Deluge Valve — IOM"
+source_revision = "UL edition"
+source_page = "p. 13"
+source_table = "Equivalent pipe length for FDV deluge valves"
+source_method = "published"
+notes = "Printed as 46 ft (14 m); C not restated in the table."
+
+[[valve]]
+name = "FDV Deluge Valve, 8 in"
+kind = "deluge"
+dn = 200
+equivalent_length_m = 21.9
+basis_c = 120
+source_url = "https://www.raphael-valves.com/fileadmin/user_upload/FDV-PE0-IOM-UL.pdf"
+source_retrieved = "2026-11-13"
+source_document = "FDV-PE0 Electrical Actuation with Local Reset and Pressure Reducing Deluge Valve — IOM"
+source_revision = "UL edition"
+source_page = "p. 13"
+source_table = "Equivalent pipe length for FDV deluge valves"
+source_method = "published"
+notes = "Printed as 72 ft (21.9 m); C not restated in the table."

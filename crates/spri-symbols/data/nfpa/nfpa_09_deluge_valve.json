@@ -1,0 +1,35 @@
+{
+ "id": "nfpa_09_deluge_valve",
+ "library": "nfpa",
+ "description": "Deluge valve",
+ "insertion": "(0,0) = centre of the piping/valve/device; pipe (where drawn) runs along x-axis",
+ "primitives": [
+  {
+   "polyline": [
+    [
+     0.0,
+     1.0417
+    ],
+    [
+     1.7361,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0417
+    ],
+    [
+     -1.7361,
+     0.0
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "context": "on_branch",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "attach": [
+  0,
+  0
+ ]
+}

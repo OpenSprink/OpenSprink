@@ -1,0 +1,810 @@
+{
+ "_comment": "Open Grundfos Fire NKF (electric, VdS) performance curves, digitised from the published data booklet. Motor and impeller data from the same booklet.",
+ "schema_version": 2,
+ "catalog": {
+  "version": "open-1",
+  "active_index": 0,
+  "groups": [
+   "Alle",
+   "Grundfos Fire NKF"
+  ],
+  "pumps": [
+   {
+    "id": 101,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 50-200 ø219 mm",
+    "speed_rpm": 2950,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 609973.63
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 609973.63
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 613896.2899999999
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 614876.955
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 612915.625
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 607031.635
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 596244.32
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 581534.345
+     },
+     {
+      "flow": 0.022222222222222223,
+      "pressure": 561921.0449999999
+     },
+     {
+      "flow": 0.025,
+      "pressure": 536423.755
+     }
+    ],
+    "notes": "Grundfos Fire NKF 50-200, impeller ø219 mm, 2950 rpm, 22 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4050056",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 22,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "37",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 219.0
+   },
+   {
+    "id": 102,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 50-200 ø207 mm",
+    "speed_rpm": 2940,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 550153.065
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 550153.065
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 549172.4
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 546230.4049999999
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 541327.08
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 533481.76
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 521713.77999999997
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 506023.13999999996
+     },
+     {
+      "flow": 0.022222222222222223,
+      "pressure": 485429.175
+     },
+     {
+      "flow": 0.025,
+      "pressure": 459931.88499999995
+     }
+    ],
+    "notes": "Grundfos Fire NKF 50-200, impeller ø207 mm, 2940 rpm, 18.5 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4050056",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 18.5,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "37",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 207.0
+   },
+   {
+    "id": 103,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 50-200 ø194 mm",
+    "speed_rpm": 2940,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 484448.50999999995
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 484448.50999999995
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 482487.18
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 478564.51999999996
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 473661.19499999995
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 465815.875
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 453067.23
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 436395.925
+     },
+     {
+      "flow": 0.022222222222222223,
+      "pressure": 413840.63
+     }
+    ],
+    "notes": "Grundfos Fire NKF 50-200, impeller ø194 mm, 2940 rpm, 15 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4050056",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 15,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "37",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 194.0
+   },
+   {
+    "id": 104,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 50-200 ø170 mm",
+    "speed_rpm": 2930,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 380498.01999999996
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 380498.01999999996
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 377556.02499999997
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 373633.365
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 366768.70999999996
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 355981.39499999996
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 340290.755
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 319696.79
+     }
+    ],
+    "notes": "Grundfos Fire NKF 50-200, impeller ø170 mm, 2930 rpm, 11 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4050056",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 11,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "37",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 170.0
+   },
+   {
+    "id": 105,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 100-200 ø219 mm",
+    "speed_rpm": 2985,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 683523.505
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 687446.1649999999
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 686465.5
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 673716.855
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 652142.225
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 618799.615
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 567805.0349999999
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 501119.81499999994
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 427569.94
+     }
+    ],
+    "notes": "Grundfos Fire NKF 100-200, impeller ø219 mm, 2985 rpm, 75 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 409025",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 75,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "41",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 219.0
+   },
+   {
+    "id": 106,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 100-200 ø215 mm",
+    "speed_rpm": 2985,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 647238.8999999999
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 651161.5599999999
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 646258.235
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 625664.27
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 592321.6599999999
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 547211.07
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 489351.83499999996
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 422666.615
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 347155.41
+     }
+    ],
+    "notes": "Grundfos Fire NKF 100-200, impeller ø215 mm, 2985 rpm, 55 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 409025",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 55,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "41",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 215.0
+   },
+   {
+    "id": 107,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 100-200 ø209 mm",
+    "speed_rpm": 2985,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 595263.6549999999
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 600166.98
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 595263.6549999999
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 571727.695
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 532501.095
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 481506.51499999996
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 417763.29
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 344213.415
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 262818.22
+     }
+    ],
+    "notes": "Grundfos Fire NKF 100-200, impeller ø209 mm, 2985 rpm, 45 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 409025",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 45,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "41",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 209.0
+   },
+   {
+    "id": 108,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 150-400 ø410 mm",
+    "speed_rpm": 1490,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 596244.32
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 596244.32
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 600166.98
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 604089.64
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 606050.97
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 604089.64
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 599186.315
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 591340.995
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 577611.6849999999
+     },
+     {
+      "flow": 0.125,
+      "pressure": 559959.715
+     },
+     {
+      "flow": 0.1388888888888889,
+      "pressure": 537404.4199999999
+     },
+     {
+      "flow": 0.1527777777777778,
+      "pressure": 507003.805
+     }
+    ],
+    "notes": "Grundfos Fire NKF 150-400, impeller ø410 mm, 1490 rpm, 110 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4060069",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 110,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "43",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 410.0
+   },
+   {
+    "id": 109,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 150-400 ø389 mm",
+    "speed_rpm": 1480,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 523675.11
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 523675.11
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 531520.4299999999
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 536423.755
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 536423.755
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 533481.76
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 525636.44
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 512887.795
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 495235.82499999995
+     },
+     {
+      "flow": 0.125,
+      "pressure": 472680.52999999997
+     },
+     {
+      "flow": 0.1388888888888889,
+      "pressure": 444241.245
+     }
+    ],
+    "notes": "Grundfos Fire NKF 150-400, impeller ø389 mm, 1480 rpm, 90 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4060069",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 90,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "43",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 389.0
+   },
+   {
+    "id": 110,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 150-400 ø368 mm",
+    "speed_rpm": 1480,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 465815.875
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 466796.54
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 473661.19499999995
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 476603.18999999994
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 475622.52499999997
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 470719.19999999995
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 459931.88499999995
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 445221.91
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 425608.61
+     },
+     {
+      "flow": 0.125,
+      "pressure": 399130.65499999997
+     }
+    ],
+    "notes": "Grundfos Fire NKF 150-400, impeller ø368 mm, 1480 rpm, 75 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4060069",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 75,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "43",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 368.0
+   },
+   {
+    "id": 111,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 150-400 ø335 mm",
+    "speed_rpm": 1480,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 378536.69
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 379517.355
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 383440.01499999996
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 385401.345
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 381478.685
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 373633.365
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 360884.72
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 342252.08499999996
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 317735.45999999996
+     }
+    ],
+    "notes": "Grundfos Fire NKF 150-400, impeller ø335 mm, 1480 rpm, 55 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4060069",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 55,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "43",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 335.0
+   },
+   {
+    "id": 112,
+    "manufacturer": "Grundfos",
+    "model": "Fire NKF 150-400 ø318 mm",
+    "speed_rpm": 1480,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 335387.43
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 336368.095
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 341271.42
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 341271.42
+     },
+     {
+      "flow": 0.05555555555555555,
+      "pressure": 337348.75999999995
+     },
+     {
+      "flow": 0.06944444444444445,
+      "pressure": 327542.11
+     },
+     {
+      "flow": 0.08333333333333333,
+      "pressure": 312832.135
+     },
+     {
+      "flow": 0.09722222222222222,
+      "pressure": 291257.505
+     },
+     {
+      "flow": 0.1111111111111111,
+      "pressure": 263798.885
+     }
+    ],
+    "notes": "Grundfos Fire NKF 150-400, impeller ø318 mm, 1480 rpm, 45 kW motor (published impeller/motor table). Q-H curve digitised from the published performance chart.",
+    "approval": "VdS P 4060069",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 45,
+    "source": {
+     "url": "https://api.grundfos.com/literature/Grundfosliterature-145307.pdf",
+     "retrieved": "2026-11-12",
+     "document": "Grundfos Data Booklet Fire NKF — fire systems with electrically powered (50 Hz) pumps approved by VdS, CNBOP, OKF and PAVUS",
+     "revision": "Grundfosliterature-145307 (2010-07)",
+     "method": "digitised",
+     "page": "43",
+     "notes": "Q-H curves extracted from the vector paths of the printed performance chart and calibrated to the printed axes; sampled at the published flow tick marks."
+    },
+    "impeller_mm": 318.0
+   }
+  ]
+ }
+}

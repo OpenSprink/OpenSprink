@@ -1,0 +1,63 @@
+{
+ "id": "nfpa_08_dry_pipe_valve",
+ "library": "nfpa",
+ "description": "Dry pipe valve",
+ "insertion": "(0,0) = valve apex (bowtie centre) on the branch line; circle above on stem",
+ "primitives": [
+  {
+   "line": [
+    0.0,
+    0.0,
+    0.0,
+    0.431
+   ]
+  },
+  {
+   "polyline": [
+    [
+     -0.597,
+     0.333
+    ],
+    [
+     -0.597,
+     -0.444
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "polyline": [
+    [
+     0.597,
+     0.333
+    ],
+    [
+     0.597,
+     -0.444
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "circle": [
+    0.0,
+    0.722,
+    0.292
+   ]
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_branch",
+ "attach": [
+  0,
+  0
+ ]
+}

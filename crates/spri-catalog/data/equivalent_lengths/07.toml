@@ -1,0 +1,46 @@
+# Equivalent-length table 07: aquatherm red pipe SDR 7.4 / C 150 - pipe in concrete
+#
+# Source (fitting values): aquatherm red pipe catalogue, edition undated catalogue (retrieved 2026-11-12),
+#   table Equivalent lengths, pp. 20-21. Retrieved 2026-11-12 from https://www.aquatherm.de/fileadmin/user_upload/Global/Downloads/catalogues/aquatherm_red_catalogue.pdf
+#   aquatherm red pipe catalogue, "Equivalent lengths for the aquatherm red sprinkler pipe system", pp. 20-21. C
+#   = 150 (stated in the catalogue). Column mapping: T_ = "Standard tee or cross flow direction branch"; B_ = W_
+#   = "Elbow < 90 deg - 45 deg" (the catalogue has one 90-degree elbow value; the socket value 0.22..1.58 and
+#   the 45-degree row 0.33..4.74 are not part of our model). The table has no valve columns: S_/K_/N_/R_/P_ = 0.
+#   The source table is printed per DN 15-90 with the outer diameter above each column; rows are keyed by that DN
+#   (d25 DN15 ... d125 DN90, the OD in each row's comment), because the calculator looks a pipe up by its nominal
+#   DN. Inner diameters are the catalogue's di column, pp. 54-55.
+#   The catalogue lengths are for C = 150; they are stored converted to the C = 120 basis the calculator's
+#   (C/120)^1.85 correction expects (x (120/150)^1.85 = 0.6619), so a C = 150 pipe gets the printed values back.
+# Units: m (equivalent lengths), mm (inner diameter).
+#
+# Column order of each row:
+#   dn, inner_diameter_mm, tee_m, elbow_welded_m, elbow_m,
+#   gate_m, check_m, wet_alarm_m, dry_alarm_m, deluge_m
+
+id = 7
+slug = "aquatherm_red_sdr74"
+name = "aquatherm red pipe SDR 7.4 / C 150 - pipe in concrete"
+material = "Polypropylen (PP-R)"
+standard = "aquatherm red pipe catalogue"
+edition = "undated catalogue (retrieved 2026-11-12)"
+table = "Equivalent lengths, pp. 20-21"
+source_url = "https://www.aquatherm.de/fileadmin/user_upload/Global/Downloads/catalogues/aquatherm_red_catalogue.pdf"
+retrieved = "2026-11-12"
+units = "m"
+c_factor = 150
+base_c = 120
+dn_semantics = "DN (nominal diameter, mm); the source OD is noted per row"
+columns = ["dn", "inner_diameter_mm", "tee_m", "elbow_welded_m",
+           "elbow_m", "gate_m", "check_m", "wet_alarm_m",
+           "dry_alarm_m", "deluge_m"]
+rows = [
+    [15, 18, 0.65, 0.44, 0.44, 0, 0, 0, 0, 0],  # d25
+    [20, 23.2, 0.89, 0.6, 0.6, 0, 0, 0, 0, 0],  # d32
+    [25, 29, 1.16, 0.79, 0.79, 0, 0, 0, 0, 0],  # d40
+    [32, 36.2, 1.52, 1.04, 1.04, 0, 0, 0, 0, 0],  # d50
+    [40, 45.8, 2.03, 1.38, 1.38, 0, 0, 0, 0, 0],  # d63
+    [50, 54.4, 2.49, 1.7, 1.7, 0, 0, 0, 0, 0],  # d75
+    [65, 65.4, 3.11, 2.12, 2.12, 0, 0, 0, 0, 0],  # d90
+    [80, 79.8, 3.94, 2.69, 2.69, 0, 0, 0, 0, 0],  # d110
+    [90, 90.8, 4.61, 3.14, 3.14, 0, 0, 0, 0, 0],  # d125
+]

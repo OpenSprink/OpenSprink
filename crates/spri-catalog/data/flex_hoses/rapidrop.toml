@@ -1,0 +1,178 @@
+# Flexible sprinkler hoses — Rapidrop
+#
+# Two Rapidrop families publish equivalent lengths:
+#   * RD-SMB  braided flexible sprinkler hose — FM, LPCB and VdS
+#   * RD-SPB  flexible sprinkler connection  — FM, VdS (and CNBOP)
+#
+# VdS publishes two reference-pipe columns for RD-SPB (DN20 26.9x2.0 and
+# DN25 33.7x2.6).  The DN25 value is recorded as `vds`; the DN20 value is in
+# `raw`.  RD-SMB VdS uses DN25 BS EN 10225.
+
+schema_version = 1
+manufacturer = "Rapidrop"
+
+[[model]]
+id = "rd-smb-dn15"
+name = "Rapidrop RD-SMB braided, 1/2 in outlet (K80)"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 780
+equivalent_length_m = { fm = 7.0, vds = 1.56, lpcb = 2.2 }
+max_bends = { fm = 1, lpcb = 1 }
+raw = "FM straight outlet 7.0 m, 90° elbow outlet 8.3 m (K5.6)"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { fm = 9.6, vds = 2.0, lpcb = 5.3 }
+max_bends = { fm = 3, lpcb = 3 }
+raw = "FM straight 9.6 m, elbow 10.2 m"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 12.1, vds = 2.44, lpcb = 6.3 }
+max_bends = { fm = 3, lpcb = 3 }
+raw = "FM straight 12.1 m, elbow 12.2 m"
+
+[[model.length]]
+length_mm = 1540
+equivalent_length_m = { fm = 13.9, vds = 3.08, lpcb = 7.1 }
+max_bends = { fm = 4, lpcb = 3 }
+raw = "FM straight 13.9 m, elbow 15.1 m"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { fm = 15.5, vds = 3.66, lpcb = 7.7 }
+max_bends = { fm = 4, lpcb = 3 }
+raw = "FM straight 15.5 m, elbow 17.8 m"
+
+[model.source]
+url = "https://www.rapidrop.com/media/6549/311-j-ds-rd-smb-flexible-sprinkler-hose-fm-lpcb-vds-cnbop.pdf"
+retrieved = "2026-11-17"
+document = "Rapidrop Data Sheet 3.11 Issue J (18/11/2024), 'Rapidrop Braided Flexible Sprinkler Hose Model RD-SMB'"
+page = "p. 2 (FM, LPCB, VdS pressure loss data)"
+notes = "Standards as printed: 'FM', 'LPCB', 'VdS'. FM = equivalent length of 1 in Schedule 40 pipe; LPCB/VdS = DN25 BS EN 10225 pipe. FM minimum bend radius 165 mm/6.5 in; LPCB/VdS 75 mm/3 in. FM values at K80/K5.6; K115, K160 and K200 columns exist in the source."
+
+[[model]]
+id = "rd-smb-dn20"
+name = "Rapidrop RD-SMB braided, 3/4 in outlet (K115)"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 780
+equivalent_length_m = { fm = 5.1, vds = 1.56 }
+max_bends = { fm = 1 }
+raw = "FM straight 5.1 m, elbow 6.9 m (K8.0); source also lists K160 and K200 columns"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { fm = 7.9, vds = 2.0 }
+max_bends = { fm = 3 }
+raw = "FM straight 7.9 m, elbow 8.1 m"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 10.6, vds = 2.44 }
+max_bends = { fm = 3 }
+raw = "FM straight 10.6 m, elbow 9.4 m"
+
+[[model.length]]
+length_mm = 1540
+equivalent_length_m = { fm = 12.6, vds = 3.08 }
+max_bends = { fm = 4 }
+raw = "FM straight 12.6 m, elbow 12.5 m"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { fm = 14.4, vds = 3.66 }
+max_bends = { fm = 4 }
+raw = "FM straight 14.4 m, elbow 15.2 m"
+
+[model.source]
+url = "https://www.rapidrop.com/media/6549/311-j-ds-rd-smb-flexible-sprinkler-hose-fm-lpcb-vds-cnbop.pdf"
+retrieved = "2026-11-17"
+document = "Rapidrop Data Sheet 3.11 Issue J (18/11/2024), 'Rapidrop Braided Flexible Sprinkler Hose Model RD-SMB'"
+page = "p. 2"
+notes = "FM and VdS. VdS table states 1/2 in & 3/4 in outlet, K57/K80/K115. FM K115 value recorded."
+
+[[model]]
+id = "rd-spb-dn15"
+name = "Rapidrop RD-SPB flexible sprinkler connection, 1/2 in outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 780
+equivalent_length_m = { fm = 12.4, vds = 10.14 }
+max_bends = 1
+raw = "FM 40.9 ft (12.4 m); VdS DN25 10.14 m, VdS DN20 6.24 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { fm = 22.4, vds = 15.86 }
+max_bends = 3
+raw = "FM 73.6 ft (22.4 m); VdS DN25 15.86 m, VdS DN20 9.76 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { fm = 26.8, vds = 20.02 }
+max_bends = 4
+raw = "FM 87.9 ft (26.8 m); VdS DN25 20.02 m, VdS DN20 12.32 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 31.2, vds = 23.79 }
+max_bends = 4
+raw = "FM 102.4 ft (31.2 m); VdS DN25 23.79 m, VdS DN20 14.64 m"
+
+[[model.length]]
+length_mm = 2500
+equivalent_length_m = { vds = 32.5 }
+raw = "VdS DN25 32.5 m, VdS DN20 20 m; no FM data (RD-SPB-05 is VdS/CNBOP only)"
+
+[model.source]
+url = "https://www.rapidrop.com/media/5319/301-e-en-ds-spb-flexible-sprinkler-connection-fm-vds.pdf"
+retrieved = "2026-11-17"
+document = "Rapidrop Data Sheet 3.01 Issue E (07/10/2020), 'Flexible Sprinkler Connection Model RD-SPB'"
+page = "p. 1 (Pressure Loss Data)"
+notes = "Standards as printed: 'FM' (12 bar/175 psi) and 'VdS, CNBOP' (16 bar/232 psi). FM = 1 in Schedule 40 pipe; VdS = DN20 (26.9x2.0) or DN25 (33.7x2.6) pipe. FM values for 1/2 in outlet K5.6."
+
+[[model]]
+id = "rd-spb-dn20"
+name = "Rapidrop RD-SPB flexible sprinkler connection, 3/4 in outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 780
+equivalent_length_m = { fm = 9.4, vds = 10.14 }
+max_bends = 1
+raw = "FM 31.0 ft (9.4 m); VdS DN25 10.14 m, VdS DN20 6.24 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { fm = 20.4, vds = 15.86 }
+max_bends = 3
+raw = "FM 67.0 ft (20.4 m); VdS DN25 15.86 m, VdS DN20 9.76 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { fm = 25.7, vds = 20.02 }
+max_bends = 4
+raw = "FM 84.4 ft (25.7 m); VdS DN25 20.02 m, VdS DN20 12.32 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 31.1, vds = 23.79 }
+max_bends = 4
+raw = "FM 102.1 ft (31.1 m); VdS DN25 23.79 m, VdS DN20 14.64 m"
+
+[[model.length]]
+length_mm = 2500
+equivalent_length_m = { vds = 32.5 }
+raw = "VdS DN25 32.5 m, VdS DN20 20 m; no FM data"
+
+[model.source]
+url = "https://www.rapidrop.com/media/5319/301-e-en-ds-spb-flexible-sprinkler-connection-fm-vds.pdf"
+retrieved = "2026-11-17"
+document = "Rapidrop Data Sheet 3.01 Issue E (07/10/2020), 'Flexible Sprinkler Connection Model RD-SPB'"
+page = "p. 1"
+notes = "FM (K8.0) and VdS. VdS does not split by outlet size."

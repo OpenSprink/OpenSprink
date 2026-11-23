@@ -1,0 +1,41 @@
+{
+ "id": "std_10_check_valve",
+ "library": "standard",
+ "description": "Check valve (triangle against a seat bar)",
+ "name_de": "Rückschlagklappe (Dreieck an einer Sitzleiste)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "polyline": [
+    [
+     -0.45,
+     0.4
+    ],
+    [
+     0.45,
+     0.0
+    ],
+    [
+     -0.45,
+     -0.4
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "line": [
+    0.45,
+    0.5,
+    0.45,
+    -0.5
+   ]
+  }
+ ]
+}

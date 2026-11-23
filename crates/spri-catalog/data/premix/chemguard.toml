@@ -1,0 +1,27 @@
+# Open foam-premix data: Chemguard (Johnson Controls), transcribed from the
+# public 2 % high-expansion C2 data sheet.
+schema = 1
+manufacturer = "Chemguard"
+
+[[product]]
+name = "Chemguard C2 2% High Expansion Foam Concentrate"
+concentrate_type = "high-expansion foam concentrate"
+mixing_ratio_percent = 2.0
+mixing_ratio_note = "2 % high-expansion foam liquid concentrate"
+density_kg_m3 = 1022.0
+density_temperature_c = 25.0
+density_note = "specific gravity 1.022 at 25 °C"
+viscosity_basis = "dynamic"
+viscosity_newtonian = true
+viscosity_note = "100 cP at 25 °C; shear rate not stated in the data sheet"
+viscosity_temperature_c = [25.0]
+viscosity_shear_rate_1_s = [0.0]
+viscosity_pa_s = [0.100]
+
+[product.source]
+url = "https://www.chemguard.com/pdf/fire-suppression/datasheets/D10D03030.pdf"
+retrieved = "2026-11-12"
+document = "2% High Expansion Foam Concentrate C2 — data sheet D10D03030"
+revision = "D10D03030 (undated)"
+method = "table"
+table = "Typical properties"

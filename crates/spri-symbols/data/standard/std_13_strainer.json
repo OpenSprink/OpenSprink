@@ -1,0 +1,46 @@
+{
+ "id": "std_13_strainer",
+ "library": "standard",
+ "description": "Strainer (diamond with a screen line)",
+ "name_de": "Schmutzfänger (Raute mit Sieblinie)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "polyline": [
+    [
+     -0.55,
+     0.0
+    ],
+    [
+     0.0,
+     0.45
+    ],
+    [
+     0.55,
+     0.0
+    ],
+    [
+     0.0,
+     -0.45
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "line": [
+    0.0,
+    0.45,
+    0.0,
+    -0.45
+   ],
+   "dashed": true
+  }
+ ]
+}

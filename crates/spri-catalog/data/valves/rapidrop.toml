@@ -1,0 +1,67 @@
+# Valve equivalent lengths — Rapidrop Global
+#
+# The Model C alarm valve data sheet prints the frictional loss in terms of
+# equivalent length of pipe (C 120) for DN80-DN200.
+
+schema = 1
+manufacturer = "Rapidrop"
+
+[[valve]]
+name = "Alarm Valve Model C, DN80"
+kind = "wet_alarm"
+dn = 80
+equivalent_length_m = 4.7
+basis_c = 120
+source_url = "https://www.rapidrop.com/media/6335/511-d-ds-model-c-alarm-valve-fm-ul.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Rapidrop Alarm Valve Model C — Data Sheet 5.11"
+source_revision = "Data Sheet 5.11 Issue D, 04/03/2022"
+source_page = "p. 4"
+source_table = "Frictional loss in terms of equivalent length of pipe (C120)"
+source_method = "published"
+notes = "Printed as 4.7 m for DN80."
+
+[[valve]]
+name = "Alarm Valve Model C, DN100"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 6.1
+basis_c = 120
+source_url = "https://www.rapidrop.com/media/6335/511-d-ds-model-c-alarm-valve-fm-ul.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Rapidrop Alarm Valve Model C — Data Sheet 5.11"
+source_revision = "Data Sheet 5.11 Issue D, 04/03/2022"
+source_page = "p. 4"
+source_table = "Frictional loss in terms of equivalent length of pipe (C120)"
+source_method = "published"
+notes = "Printed as 6.1 m for DN100."
+
+[[valve]]
+name = "Alarm Valve Model C, DN150"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 7.0
+basis_c = 120
+source_url = "https://www.rapidrop.com/media/6335/511-d-ds-model-c-alarm-valve-fm-ul.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Rapidrop Alarm Valve Model C — Data Sheet 5.11"
+source_revision = "Data Sheet 5.11 Issue D, 04/03/2022"
+source_page = "p. 4"
+source_table = "Frictional loss in terms of equivalent length of pipe (C120)"
+source_method = "published"
+notes = "Printed as 7.0 m for DN150."
+
+[[valve]]
+name = "Alarm Valve Model C, DN200"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 7.5
+basis_c = 120
+source_url = "https://www.rapidrop.com/media/6335/511-d-ds-model-c-alarm-valve-fm-ul.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Rapidrop Alarm Valve Model C — Data Sheet 5.11"
+source_revision = "Data Sheet 5.11 Issue D, 04/03/2022"
+source_page = "p. 4"
+source_table = "Frictional loss in terms of equivalent length of pipe (C120)"
+source_method = "published"
+notes = "Printed as 7.5 m for DN200."

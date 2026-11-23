@@ -1,0 +1,157 @@
+# Pipe inner diameters — EN 10220 seamless steel, normal wall (DIN 2448 series)
+#
+# The seamless series is the DIN 2448 dimension series that EN 10220 replaced.
+# Sikla's public "Rohre (Abmessungen und Gewichte)" table, edition 2019-10,
+# prints it as `Normalwanddicke e` for seamless EN 10220 pipe on p. 17.2.
+#
+# This is the seamless counterpart of `en10220_normal_wall.toml` (welded,
+# p. 17.3). Its inside diameters are the familiar sprinkler bores for
+# seamless pipe: DN50 60.3 x 2.9 -> 54.5, DN100 114.3 x 3.6 -> 107.1,
+# DN150 168.3 x 4.5 -> 159.3, DN200 219.1 x 5.9 -> 207.3.
+#
+# The Sikla table is printed by outside diameter; `dn` is the standard
+# DN/OD assignment (DN20 = 26.9, DN25 = 33.7, ... DN600 = 610.0).
+
+schema = 1
+manufacturer = "Sikla"
+standard = "EN 10220"
+series = "normal wall (DIN 2458, seamless)"
+source_url = "https://www.sikla.de/fast/600/17%20Rohre%20(Abmessungen%20und%20Gewichte).pdf"
+source_retrieved = "2026-11-14"
+source_document = "Sikla Rohre (Abmessungen und Gewichte)"
+source_revision = "2019-10"
+source_page = "p. 17.2"
+source_table = "Siederohr Stahl DIN EN 10220, nahtlos [Ersatz für DIN 2448] — Normalwanddicke e"
+source_method = "table"
+
+[[pipe]]
+dn = 6
+od_mm = 10.2
+wall_mm = 1.6
+id_mm = 7.0
+
+[[pipe]]
+dn = 8
+od_mm = 13.5
+wall_mm = 1.8
+id_mm = 9.9
+
+[[pipe]]
+dn = 10
+od_mm = 17.2
+wall_mm = 1.8
+id_mm = 13.6
+
+[[pipe]]
+dn = 15
+od_mm = 21.3
+wall_mm = 2.0
+id_mm = 17.3
+
+[[pipe]]
+dn = 20
+od_mm = 26.9
+wall_mm = 2.3
+id_mm = 22.3
+
+[[pipe]]
+dn = 25
+od_mm = 33.7
+wall_mm = 2.6
+id_mm = 28.5
+
+[[pipe]]
+dn = 32
+od_mm = 42.4
+wall_mm = 2.6
+id_mm = 37.2
+
+[[pipe]]
+dn = 40
+od_mm = 48.3
+wall_mm = 2.6
+id_mm = 43.1
+
+[[pipe]]
+dn = 50
+od_mm = 60.3
+wall_mm = 2.9
+id_mm = 54.5
+
+[[pipe]]
+dn = 65
+od_mm = 76.1
+wall_mm = 2.9
+id_mm = 70.3
+
+[[pipe]]
+dn = 80
+od_mm = 88.9
+wall_mm = 3.2
+id_mm = 82.5
+
+[[pipe]]
+dn = 100
+od_mm = 114.3
+wall_mm = 3.6
+id_mm = 107.1
+
+[[pipe]]
+dn = 125
+od_mm = 139.7
+wall_mm = 4.0
+id_mm = 131.7
+
+[[pipe]]
+dn = 150
+od_mm = 168.3
+wall_mm = 4.5
+id_mm = 159.3
+
+[[pipe]]
+dn = 200
+od_mm = 219.1
+wall_mm = 5.9
+id_mm = 207.3
+
+[[pipe]]
+dn = 250
+od_mm = 273.0
+wall_mm = 6.3
+id_mm = 260.4
+
+[[pipe]]
+dn = 300
+od_mm = 323.9
+wall_mm = 7.1
+id_mm = 309.7
+
+[[pipe]]
+dn = 350
+od_mm = 355.6
+wall_mm = 8.0
+id_mm = 339.6
+
+[[pipe]]
+dn = 400
+od_mm = 406.4
+wall_mm = 8.8
+id_mm = 388.8
+
+[[pipe]]
+dn = 450
+od_mm = 457.0
+wall_mm = 10.0
+id_mm = 437.0
+
+[[pipe]]
+dn = 500
+od_mm = 508.0
+wall_mm = 11.0
+id_mm = 486.0
+
+[[pipe]]
+dn = 600
+od_mm = 610.0
+wall_mm = 12.5
+id_mm = 585.0

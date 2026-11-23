@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Known issues and calculation warnings
+    url: https://github.com/OpenSprink/OpenSprink/blob/main/KNOWN_ISSUES.md
+    about: Check whether the problem is already known before reporting it.

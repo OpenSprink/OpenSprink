@@ -1,0 +1,74 @@
+{
+ "id": "nfpa_12_butterfly_valve",
+ "library": "nfpa",
+ "description": "Indicating butterfly valve",
+ "insertion": "(0,0) = centre of the symbol body; a pipe, where drawn, runs along the x-axis",
+ "primitives": [
+  {
+   "line": [
+    -0.493,
+    0.361,
+    -0.493,
+    -0.361
+   ]
+  },
+  {
+   "line": [
+    0.493,
+    0.361,
+    0.493,
+    -0.361
+   ]
+  },
+  {
+   "line": [
+    -0.493,
+    0.361,
+    0.493,
+    -0.361
+   ]
+  },
+  {
+   "line": [
+    -0.493,
+    -0.361,
+    0.493,
+    0.361
+   ]
+  },
+  {
+   "line": [
+    0.0,
+    0.0,
+    0.0,
+    0.889
+   ]
+  },
+  {
+   "solid": [
+    [
+     0.0,
+     0.889
+    ],
+    [
+     0.34,
+     0.889
+    ],
+    [
+     0.34,
+     0.625
+    ],
+    [
+     0.0,
+     0.625
+    ]
+   ]
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ]
+}

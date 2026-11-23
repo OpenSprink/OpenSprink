@@ -1,0 +1,219 @@
+# Flexible sprinkler hoses — SprinkFlex
+#
+# Source: SprinkFlex (National Fire / ASC) submittal FP-12.21, figures HB-7
+# (braided) and HN-7 (non-braided).  UL and FM publish values per assembly
+# length; the UL table gives the same value for 1/2 in and 3/4 in outlets,
+# while FM differs slightly between the two outlet sizes.
+
+schema_version = 1
+manufacturer = "SprinkFlex"
+
+[[model]]
+id = "sprinkflex-hb7-dn15"
+name = "SprinkFlex Fig. HB-7 braided, 1/2 in outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 8.5, fm = 5.7 }
+max_bends = { ul = 2, fm = 1 }
+raw = "28 in; UL 28 ft (8.5 m); FM 18.6 ft (5.7 m)"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 15.8, fm = 7.5 }
+max_bends = { ul = 3, fm = 1 }
+raw = "40 in; UL 52 ft (15.8 m); FM 24.6 ft (7.5 m)"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.5, fm = 8.6 }
+max_bends = { ul = 3, fm = 3 }
+raw = "48 in; UL 64 ft (19.5 m); FM 28.5 ft (8.6 m)"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 21.9, fm = 10.4 }
+max_bends = { ul = 3, fm = 3 }
+raw = "59 in; UL 72 ft (21.9 m); FM 34.4 ft (10.4 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 28.7, fm = 12.3 }
+max_bends = { ul = 3, fm = 4 }
+raw = "71 in; UL 94 ft (28.7 m); FM 40.4 ft (12.3 m)"
+
+[model.source]
+url = "https://www.asc-es.com/resource/SprinkFlex%20Hose%20-%20Braided%20Submittal"
+retrieved = "2026-11-17"
+document = "SprinkFlex Flexible Sprinkler Hose Solutions submittal FP-12.21, Fig. HB-7 (FP-SUB-HB-7-v01 20211217)"
+page = "p. 2"
+notes = "Standards as printed: 'cULus Listing per UL 2443' and 'FM Approval (Listing) per FM 1637'. Equivalent length of NPS 1 (DN25) Schedule 40 pipe. FM footnotes: max K5.6 for 1/2 in and max K8.0 for 3/4 in."
+
+[[model]]
+id = "sprinkflex-hb7-dn20"
+name = "SprinkFlex Fig. HB-7 braided, 3/4 in outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 8.5, fm = 5.7 }
+max_bends = { ul = 2, fm = 1 }
+raw = "28 in; UL 28 ft (8.5 m); FM 18.8 ft (5.7 m)"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 15.8, fm = 7.6 }
+max_bends = { ul = 3, fm = 1 }
+raw = "40 in; UL 52 ft (15.8 m); FM 24.8 ft (7.6 m)"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.5, fm = 8.7 }
+max_bends = { ul = 3, fm = 3 }
+raw = "48 in; UL 64 ft (19.5 m); FM 28.7 ft (8.7 m)"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 21.9, fm = 10.5 }
+max_bends = { ul = 3, fm = 3 }
+raw = "59 in; UL 72 ft (21.9 m); FM 34.6 ft (10.5 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 28.7, fm = 12.4 }
+max_bends = { ul = 3, fm = 4 }
+raw = "71 in; UL 94 ft (28.7 m); FM 40.6 ft (12.4 m)"
+
+[model.source]
+url = "https://www.asc-es.com/resource/SprinkFlex%20Hose%20-%20Braided%20Submittal"
+retrieved = "2026-11-17"
+document = "SprinkFlex Flexible Sprinkler Hose Solutions submittal FP-12.21, Fig. HB-7"
+page = "p. 2"
+notes = "cULus (UL 2443) and FM (FM 1637). Equivalent length of NPS 1 (DN25) Schedule 40 pipe."
+
+[[model]]
+id = "sprinkflex-hb7-elbow-dn15"
+name = "SprinkFlex Fig. HB-7 braided with HBC-7 elbow outlet, 1/2 in"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 10.1, fm = 6.3 }
+max_bends = { ul = 2, fm = 1 }
+raw = "28 in; UL 33 ft (10.1 m); FM 20.6 ft (6.3 m)"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 17.1, fm = 8.1 }
+max_bends = { ul = 3, fm = 1 }
+raw = "40 in; UL 56 ft (17.1 m); FM 26.6 ft (8.1 m)"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 20.4, fm = 9.3 }
+max_bends = { ul = 3, fm = 3 }
+raw = "48 in; UL 67 ft (20.4 m); FM 30.5 ft (9.3 m)"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 23.2, fm = 11.1 }
+max_bends = { ul = 3, fm = 3 }
+raw = "59 in; UL 76 ft (23.2 m); FM 36.4 ft (11.1 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 29.6, fm = 12.9 }
+max_bends = { ul = 3, fm = 4 }
+raw = "71 in; UL 97 ft (29.6 m); FM 42.4 ft (12.9 m)"
+
+[model.source]
+url = "https://www.asc-es.com/resource/SprinkFlex%20Hose%20-%20Braided%20Submittal"
+retrieved = "2026-11-17"
+document = "SprinkFlex Flexible Sprinkler Hose Solutions submittal FP-12.21, Fig. HB-7 with HBC-7 & HBC/SFBC elbow outlets"
+page = "p. 3"
+notes = "cULus (UL 2443) and FM (FM 1637). Elbow-outlet configuration."
+
+[[model]]
+id = "sprinkflex-hb7-elbow-dn20"
+name = "SprinkFlex Fig. HB-7 braided with HBC-7 elbow outlet, 3/4 in"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 10.1, fm = 6.3 }
+max_bends = { ul = 2, fm = 1 }
+raw = "28 in; UL 33 ft (10.1 m); FM 20.8 ft (6.3 m)"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 17.1, fm = 8.2 }
+max_bends = { ul = 3, fm = 1 }
+raw = "40 in; UL 56 ft (17.1 m); FM 26.8 ft (8.2 m)"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 20.4, fm = 9.4 }
+max_bends = { ul = 3, fm = 3 }
+raw = "48 in; UL 67 ft (20.4 m); FM 30.7 ft (9.4 m)"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 23.2, fm = 11.2 }
+max_bends = { ul = 3, fm = 3 }
+raw = "59 in; UL 76 ft (23.2 m); FM 36.6 ft (11.2 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 29.6, fm = 13.0 }
+max_bends = { ul = 3, fm = 4 }
+raw = "71 in; UL 97 ft (29.6 m); FM 42.6 ft (13.0 m)"
+
+[model.source]
+url = "https://www.asc-es.com/resource/SprinkFlex%20Hose%20-%20Braided%20Submittal"
+retrieved = "2026-11-17"
+document = "SprinkFlex Flexible Sprinkler Hose Solutions submittal FP-12.21, Fig. HB-7 with elbow outlets"
+page = "p. 3"
+notes = "cULus (UL 2443) and FM (FM 1637)."
+
+[[model]]
+id = "sprinkflex-hn7"
+name = "SprinkFlex Fig. HN-7 non-braided"
+nominal_size = "DN 25 hose / DN 15 or DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 8.5 }
+max_bends = 2
+raw = "28 in; UL 28 ft (8.5 m); same value for 1/2 in and 3/4 in outlet"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 15.8 }
+max_bends = 3
+raw = "40 in; UL 52 ft (15.8 m)"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.5 }
+max_bends = 3
+raw = "48 in; UL 64 ft (19.5 m)"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 21.9 }
+max_bends = 3
+raw = "59 in; UL 72 ft (21.9 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 28.7 }
+max_bends = 3
+raw = "71 in; UL 94 ft (28.7 m)"
+
+[model.source]
+url = "https://www.asc-es.com/resource/SprinkFlex%20Hose%20-%20Non-Braided%20Submittal"
+retrieved = "2026-11-17"
+document = "SprinkFlex Flexible Sprinkler Hose Solutions submittal FP-12.21, Fig. HN-7 (FP-SUB-HN-7-v01 20211206)"
+page = "p. 6"
+notes = "cULus Listing per UL 2443 only (no FM data for HN-7). Equivalent length of NPS 1 (DN25) Schedule 40 pipe. UL values identical for 1/2 in and 3/4 in outlet."

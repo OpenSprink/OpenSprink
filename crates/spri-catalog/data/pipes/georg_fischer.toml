@@ -1,0 +1,96 @@
+# Pipe inner diameters — Georg Fischer (EN 10255 threaded steel pipe)
+#
+# Transcribed from the Georg Fischer malleable cast iron fittings technical
+# catalogue, section "Pipe threads (EN 10226/ISO 7) and threaded pipes
+# (EN 10255/ISO 65) — The most important dimensions", p. 74. The catalogue
+# prints outside diameter, medium-duty wall and inside diameter, and
+# heavy-duty wall and inside diameter. Inside diameter is printed directly;
+# `od_mm - 2 * wall_mm` agrees with it to the printed rounding.
+#
+# GF prints DN25 as 33.7 x 3.2 -> 27.3 mm inside diameter. This is the
+# 27.30 mm value that sprinkler practice uses.
+# GF's table ends at DN100 (4 in), so this file covers DN6-DN100 only.
+
+schema = 1
+manufacturer = "Georg Fischer"
+standard = "EN 10255"
+series = "medium"
+source_url = "https://www.gfps.com/com/en/products-solutions/systems/malleable-cast-iron-fittings.html"
+source_retrieved = "2026-11-13"
+source_document = "Georg Fischer Malleable cast iron fittings — Technical Catalogue 2016"
+source_revision = "Technical Catalogue 2016"
+source_page = "p. 74"
+source_table = "Pipe threads (EN 10226/ISO 7) and threaded pipes (EN 10255/ISO 65) — Medium duty"
+source_method = "table"
+
+[[pipe]]
+dn = 6
+od_mm = 10.2
+wall_mm = 2.0
+id_mm = 6.2
+
+[[pipe]]
+dn = 8
+od_mm = 13.5
+wall_mm = 2.3
+id_mm = 8.9
+
+[[pipe]]
+dn = 10
+od_mm = 17.2
+wall_mm = 2.3
+id_mm = 12.6
+
+[[pipe]]
+dn = 15
+od_mm = 21.3
+wall_mm = 2.6
+id_mm = 16.1
+
+[[pipe]]
+dn = 20
+od_mm = 26.9
+wall_mm = 2.6
+id_mm = 21.7
+
+[[pipe]]
+dn = 25
+od_mm = 33.7
+wall_mm = 3.2
+id_mm = 27.3
+
+[[pipe]]
+dn = 32
+od_mm = 42.4
+wall_mm = 3.2
+id_mm = 36.0
+
+[[pipe]]
+dn = 40
+od_mm = 48.3
+wall_mm = 3.2
+id_mm = 41.8
+
+[[pipe]]
+dn = 50
+od_mm = 60.3
+wall_mm = 3.6
+id_mm = 53.1
+
+[[pipe]]
+dn = 65
+od_mm = 76.1
+wall_mm = 3.6
+id_mm = 68.9
+
+[[pipe]]
+dn = 80
+od_mm = 88.9
+wall_mm = 4.0
+id_mm = 80.9
+
+[[pipe]]
+dn = 100
+od_mm = 114.3
+wall_mm = 4.5
+id_mm = 105.3

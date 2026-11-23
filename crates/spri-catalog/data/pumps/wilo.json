@@ -1,0 +1,450 @@
+{
+ "_comment": "Open Wilo SiFire EN selection-table curves (EN 12845).",
+ "schema_version": 2,
+ "catalog": {
+  "version": "open-1",
+  "active_index": 0,
+  "groups": [
+   "Alle",
+   "Wilo SiFire EN"
+  ],
+  "pumps": [
+   {
+    "id": 201,
+    "manufacturer": "Wilo",
+    "model": "SiFire-EN-32/200-193-5.5E ø193 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 470719.19999999995
+     },
+     {
+      "flow": 0.001388888888888889,
+      "pressure": 460912.55
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 441299.25
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 421685.94999999995
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 382459.35
+     },
+     {
+      "flow": 0.006388888888888889,
+      "pressure": 353039.39999999997
+     },
+     {
+      "flow": 0.006944444444444444,
+      "pressure": 333426.1
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 264779.55
+     }
+    ],
+    "notes": "Wilo SiFire-EN-32/200-193-5.5E, impeller ø193 mm, 5.5 kW motor, 2900 rpm. EN 12845 fire-fighting pump set; Q-H values from the published selection table.",
+    "approval": "EN 12845",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 5.5,
+    "source": {
+     "url": "https://wilo.com/za/en/Catalogue/en/products/sifire-en_id674",
+     "retrieved": "2026-11-12",
+     "document": "Wilo-SiFire EN — Fire extinguishing systems, Range Leaflet, 50 Hz",
+     "revision": "Edition 2014",
+     "method": "table",
+     "table": "Selection table SiFire Electric (Q/H columns)",
+     "notes": "Values copied from the published selection table. The table is the EN 12845 pump-set performance table; head is the main-pump head as printed. No approval number is printed in this leaflet."
+    },
+    "impeller_mm": 193.0
+   },
+   {
+    "id": 202,
+    "manufacturer": "Wilo",
+    "model": "SiFire-EN-32/200-210-7.5E ø210 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 568785.7
+     },
+     {
+      "flow": 0.001388888888888889,
+      "pressure": 558979.0499999999
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 549172.4
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 529559.1
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 490332.5
+     },
+     {
+      "flow": 0.006388888888888889,
+      "pressure": 470719.19999999995
+     },
+     {
+      "flow": 0.006944444444444444,
+      "pressure": 451105.89999999997
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 392266.0
+     }
+    ],
+    "notes": "Wilo SiFire-EN-32/200-210-7.5E, impeller ø210 mm, 7.5 kW motor, 2900 rpm. EN 12845 fire-fighting pump set; Q-H values from the published selection table.",
+    "approval": "EN 12845",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 7.5,
+    "source": {
+     "url": "https://wilo.com/za/en/Catalogue/en/products/sifire-en_id674",
+     "retrieved": "2026-11-12",
+     "document": "Wilo-SiFire EN — Fire extinguishing systems, Range Leaflet, 50 Hz",
+     "revision": "Edition 2014",
+     "method": "table",
+     "table": "Selection table SiFire Electric (Q/H columns)",
+     "notes": "Values copied from the published selection table. The table is the EN 12845 pump-set performance table; head is the main-pump head as printed. No approval number is printed in this leaflet."
+    },
+    "impeller_mm": 210.0
+   },
+   {
+    "id": 203,
+    "manufacturer": "Wilo",
+    "model": "SiFire-EN-32/250-235-22E ø235 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 715885.45
+     },
+     {
+      "flow": 0.001388888888888889,
+      "pressure": 715885.45
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 715885.45
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 715885.45
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 706078.7999999999
+     },
+     {
+      "flow": 0.01,
+      "pressure": 676658.85
+     },
+     {
+      "flow": 0.011666666666666667,
+      "pressure": 657045.5499999999
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 647238.8999999999
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 568785.7
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 500139.14999999997
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 460912.55
+     },
+     {
+      "flow": 0.022222222222222223,
+      "pressure": 421685.94999999995
+     },
+     {
+      "flow": 0.02361111111111111,
+      "pressure": 362846.05
+     }
+    ],
+    "notes": "Wilo SiFire-EN-32/250-235-22E, impeller ø235 mm, 22.0 kW motor, 2900 rpm. EN 12845 fire-fighting pump set; Q-H values from the published selection table.",
+    "approval": "EN 12845",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 22.0,
+    "source": {
+     "url": "https://wilo.com/za/en/Catalogue/en/products/sifire-en_id674",
+     "retrieved": "2026-11-12",
+     "document": "Wilo-SiFire EN — Fire extinguishing systems, Range Leaflet, 50 Hz",
+     "revision": "Edition 2014",
+     "method": "table",
+     "table": "Selection table SiFire Electric (Q/H columns)",
+     "notes": "Values copied from the published selection table. The table is the EN 12845 pump-set performance table; head is the main-pump head as printed. No approval number is printed in this leaflet."
+    },
+    "impeller_mm": 235.0
+   },
+   {
+    "id": 204,
+    "manufacturer": "Wilo",
+    "model": "SiFire-EN-40/200-200-11E ø200 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 539365.75
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 539365.75
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 539365.75
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 529559.1
+     },
+     {
+      "flow": 0.006944444444444444,
+      "pressure": 519752.44999999995
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 509945.8
+     },
+     {
+      "flow": 0.009722222222222222,
+      "pressure": 500139.14999999997
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 480525.85
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 451105.89999999997
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 421685.94999999995
+     },
+     {
+      "flow": 0.014444444444444444,
+      "pressure": 411879.3
+     },
+     {
+      "flow": 0.015277777777777777,
+      "pressure": 382459.35
+     }
+    ],
+    "notes": "Wilo SiFire-EN-40/200-200-11E, impeller ø200 mm, 11.0 kW motor, 2900 rpm. EN 12845 fire-fighting pump set; Q-H values from the published selection table.",
+    "approval": "EN 12845",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 11.0,
+    "source": {
+     "url": "https://wilo.com/za/en/Catalogue/en/products/sifire-en_id674",
+     "retrieved": "2026-11-12",
+     "document": "Wilo-SiFire EN — Fire extinguishing systems, Range Leaflet, 50 Hz",
+     "revision": "Edition 2014",
+     "method": "table",
+     "table": "Selection table SiFire Electric (Q/H columns)",
+     "notes": "Values copied from the published selection table. The table is the EN 12845 pump-set performance table; head is the main-pump head as printed. No approval number is printed in this leaflet."
+    },
+    "impeller_mm": 200.0
+   },
+   {
+    "id": 205,
+    "manufacturer": "Wilo",
+    "model": "SiFire-EN-40/250-235-18.5E ø235 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 735498.75
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 735498.75
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 715885.45
+     },
+     {
+      "flow": 0.006944444444444444,
+      "pressure": 696272.1499999999
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 676658.85
+     },
+     {
+      "flow": 0.010277777777777778,
+      "pressure": 647238.8999999999
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 637432.25
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 608012.2999999999
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 588399.0
+     },
+     {
+      "flow": 0.015277777777777777,
+      "pressure": 549172.4
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 519752.44999999995
+     },
+     {
+      "flow": 0.018055555555555554,
+      "pressure": 470719.19999999995
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 421685.94999999995
+     }
+    ],
+    "notes": "Wilo SiFire-EN-40/250-235-18.5E, impeller ø235 mm, 18.5 kW motor, 2900 rpm. EN 12845 fire-fighting pump set; Q-H values from the published selection table.",
+    "approval": "EN 12845",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 18.5,
+    "source": {
+     "url": "https://wilo.com/za/en/Catalogue/en/products/sifire-en_id674",
+     "retrieved": "2026-11-12",
+     "document": "Wilo-SiFire EN — Fire extinguishing systems, Range Leaflet, 50 Hz",
+     "revision": "Edition 2014",
+     "method": "table",
+     "table": "Selection table SiFire Electric (Q/H columns)",
+     "notes": "Values copied from the published selection table. The table is the EN 12845 pump-set performance table; head is the main-pump head as printed. No approval number is printed in this leaflet."
+    },
+    "impeller_mm": 235.0
+   },
+   {
+    "id": 206,
+    "manufacturer": "Wilo",
+    "model": "SiFire-EN-50/160-170-11E ø170 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 392266.0
+     },
+     {
+      "flow": 0.002777777777777778,
+      "pressure": 392266.0
+     },
+     {
+      "flow": 0.005555555555555556,
+      "pressure": 392266.0
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 382459.35
+     },
+     {
+      "flow": 0.011111111111111112,
+      "pressure": 372652.69999999995
+     },
+     {
+      "flow": 0.013888888888888888,
+      "pressure": 362846.05
+     },
+     {
+      "flow": 0.015277777777777777,
+      "pressure": 353039.39999999997
+     },
+     {
+      "flow": 0.018055555555555554,
+      "pressure": 323619.44999999995
+     },
+     {
+      "flow": 0.019444444444444445,
+      "pressure": 313812.8
+     },
+     {
+      "flow": 0.022222222222222223,
+      "pressure": 284392.85
+     },
+     {
+      "flow": 0.025,
+      "pressure": 254972.9
+     },
+     {
+      "flow": 0.027777777777777776,
+      "pressure": 225552.94999999998
+     },
+     {
+      "flow": 0.030555555555555555,
+      "pressure": 186326.34999999998
+     }
+    ],
+    "notes": "Wilo SiFire-EN-50/160-170-11E, impeller ø170 mm, 11.0 kW motor, 2900 rpm. EN 12845 fire-fighting pump set; Q-H values from the published selection table.",
+    "approval": "EN 12845",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 11.0,
+    "source": {
+     "url": "https://wilo.com/za/en/Catalogue/en/products/sifire-en_id674",
+     "retrieved": "2026-11-12",
+     "document": "Wilo-SiFire EN — Fire extinguishing systems, Range Leaflet, 50 Hz",
+     "revision": "Edition 2014",
+     "method": "table",
+     "table": "Selection table SiFire Electric (Q/H columns)",
+     "notes": "Values copied from the published selection table. The table is the EN 12845 pump-set performance table; head is the main-pump head as printed. No approval number is printed in this leaflet."
+    },
+    "impeller_mm": 170.0
+   }
+  ]
+ }
+}

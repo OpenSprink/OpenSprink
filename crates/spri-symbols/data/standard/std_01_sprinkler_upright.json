@@ -1,0 +1,24 @@
+{
+ "id": "std_01_sprinkler_upright",
+ "library": "standard",
+ "description": "Upright sprinkler (open circle)",
+ "name_de": "Sprinkler stehend (offener Kreis)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_branch",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "filled": false
+  }
+ ]
+}

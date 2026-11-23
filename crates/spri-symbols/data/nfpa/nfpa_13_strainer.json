@@ -1,0 +1,83 @@
+{
+ "id": "nfpa_13_strainer",
+ "library": "nfpa",
+ "description": "Screen/strainer",
+ "insertion": "(0,0) = centre of the symbol body; a pipe, where drawn, runs along the x-axis",
+ "primitives": [
+  {
+   "polyline": [
+    [
+     -0.4358,
+     -0.9722
+    ],
+    [
+     0.4358,
+     -0.9722
+    ],
+    [
+     0.4358,
+     0.9722
+    ],
+    [
+     -0.4358,
+     0.9722
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "line": [
+    0.4358,
+    -0.637,
+    0.1006,
+    -0.9722
+   ]
+  },
+  {
+   "line": [
+    0.4358,
+    -0.1676,
+    -0.3688,
+    -0.9722
+   ]
+  },
+  {
+   "line": [
+    -0.4358,
+    -0.5699,
+    0.4358,
+    0.3017
+   ]
+  },
+  {
+   "line": [
+    -0.4358,
+    -0.1006,
+    0.4358,
+    0.7711
+   ]
+  },
+  {
+   "line": [
+    -0.4358,
+    0.3688,
+    0.1676,
+    0.9722
+   ]
+  },
+  {
+   "line": [
+    -0.4358,
+    0.8381,
+    -0.3017,
+    0.9722
+   ]
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "nfpa_01_sprinkler_upright",
+ "library": "nfpa",
+ "description": "Upright sprinkler",
+ "insertion": "(0,0) = centre of the sprinkler head; a dashed screened line marks the branch/piping it attaches to",
+ "primitives": [
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ ],
+ "context": "on_branch",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "attach": [
+  0,
+  0
+ ]
+}

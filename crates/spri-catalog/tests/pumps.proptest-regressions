@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc f0c197f4db64c569e66325ae8ef63483f9859c62f00d2bc52263d58e9f05b8b5 # shrinks to catalog = PumpCatalog { dialect: Legacy, encoding: Cp1252, line_ending: CrLf, version: "0", charset: None, active_index: 0, blank_before_allgem: 0, blank_before_groups: 0, groups: [], pumps: [] }

@@ -1,0 +1,28 @@
+# Open foam-premix data: SKUM (Johnson Controls), transcribed from the public
+# NFF-331 data sheet. Values are printed at fixed shear rates; the product is
+# pseudoplastic/thixotropic, so the shear rate is part of every point.
+schema = 1
+manufacturer = "SKUM"
+
+[[product]]
+name = "SKUM NFF-331 3%x3% Non-Fluorinated Foam Concentrate"
+concentrate_type = "alcohol-resistant synthetic fluorine-free foam (AR-SFFF)"
+mixing_ratio_percent = 3.0
+mixing_ratio_note = "3 % on hydrocarbon fuels and 3 % on polar-solvent fuels"
+density_kg_m3 = 1120.0
+density_temperature_c = 20.0
+density_note = "1.12 ± 0.02 g/ml"
+viscosity_basis = "dynamic"
+viscosity_newtonian = false
+viscosity_note = "EN 1568:2018 protocol values at 20 °C"
+viscosity_temperature_c = [20.0, 20.0]
+viscosity_shear_rate_1_s = [375.0, 75.0]
+viscosity_pa_s = [0.190, 0.440]
+
+[product.source]
+url = "https://www.skum.com/pdfs/FDS-2023002_SKUM_NFF-331_Foam_Concentrate.pdf"
+retrieved = "2026-11-12"
+document = "SKUM NFF-331 3%x3% Non-Fluorinated Foam Concentrate — Data Sheet FDS-2023002"
+revision = "FDS-2023002 (rev. 2024)"
+method = "table"
+table = "Typical physiochemical properties"

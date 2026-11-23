@@ -1,0 +1,180 @@
+# Flexible sprinkler hoses — HD Fire Protect
+#
+# Source: HD Fire 'Sprinkler Flexible Drop' technical data HD 242 (July 2025).
+# The braided HD-28B table has separate UL and FM columns; the unbraided HD-UB
+# table prints a single equivalent-length column without naming the standard
+# (the datasheet states UL Listed / FM Approved), so those values are recorded
+# under `ul` and flagged in `notes`.
+#
+# Feet converted to metres (1 ft = 0.3048 m); the printed feet value is in `raw`.
+
+schema_version = 1
+manufacturer = "HD Fire"
+
+[[model]]
+id = "hd-28b-dn15"
+name = "HD Fire HD-28B braided flexible drop, 1 in x 1/2 in"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 5.49, fm = 6.98 }
+max_bends = { ul = 3, fm = 1 }
+raw = "UL 18 ft; FM 22.9 ft; UL min bend radius 3 in, FM 9 in"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 7.01, fm = 10.55 }
+max_bends = { ul = 5, fm = 2 }
+raw = "UL 23 ft; FM 34.6 ft"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 8.84, fm = 12.50 }
+max_bends = { ul = 7, fm = 3 }
+raw = "UL 29 ft; FM 41.0 ft"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 11.89, fm = 15.36 }
+max_bends = { ul = 9, fm = 4 }
+raw = "UL 39 ft; FM 50.4 ft"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 15.24, fm = 17.83 }
+max_bends = { ul = 12, fm = 4 }
+raw = "UL 50 ft; FM 58.5 ft"
+
+[model.source]
+url = "https://www.hdfire.com/wp-content/uploads/2024/07/flexible_sprinkler_drop.pdf"
+retrieved = "2026-11-17"
+document = "HD Fire Protect 'Sprinkler Flexible Drop' technical data HD 242 (July 2025)"
+page = "p. 1, 'Technical Details for Braided Flexible Drop'"
+notes = "Standards as printed: 'UL' (200 psi) and 'FM' (175 psi). Equivalent length of 1 in Schedule 40 steel pipe. UL min bend radius 3 in, FM 9 in."
+
+[[model]]
+id = "hd-28b-dn20"
+name = "HD Fire HD-28B braided flexible drop, 1 in x 3/4 in"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 6.10, fm = 4.79 }
+max_bends = { ul = 3, fm = 1 }
+raw = "UL 20 ft; FM 15.7 ft"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 7.32, fm = 8.20 }
+max_bends = { ul = 5, fm = 2 }
+raw = "UL 24 ft; FM 26.9 ft"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 9.45, fm = 10.61 }
+max_bends = { ul = 7, fm = 3 }
+raw = "UL 31 ft; FM 34.8 ft"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 12.19, fm = 13.35 }
+max_bends = { ul = 9, fm = 4 }
+raw = "UL 40 ft; FM 43.8 ft"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 21.34, fm = 16.28 }
+max_bends = { ul = 12, fm = 4 }
+raw = "UL 70 ft; FM 53.4 ft (UL value as printed; much higher than the 1500 mm row)"
+
+[model.source]
+url = "https://www.hdfire.com/wp-content/uploads/2024/07/flexible_sprinkler_drop.pdf"
+retrieved = "2026-11-17"
+document = "HD Fire Protect 'Sprinkler Flexible Drop' technical data HD 242 (July 2025)"
+page = "p. 1"
+notes = "UL and FM."
+
+[[model]]
+id = "hd-ub-dn15"
+name = "HD Fire HD-UB unbraided flexible drop, 1 in x 1/2 in"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 9.75 }
+max_bends = 2
+raw = "32 ft; min bend radius 4 in"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 16.76 }
+max_bends = 3
+raw = "55 ft"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.51 }
+max_bends = 3
+raw = "64 ft"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 22.86 }
+max_bends = 3
+raw = "75 ft"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 24.69 }
+max_bends = 3
+raw = "81 ft"
+
+[model.source]
+url = "https://www.hdfire.com/wp-content/uploads/2024/07/flexible_sprinkler_drop.pdf"
+retrieved = "2026-11-17"
+document = "HD Fire Protect 'Sprinkler Flexible Drop' technical data HD 242 (July 2025)"
+page = "p. 2, 'Technical Details for Unbraided Flexible Drop'"
+notes = "The unbraided table prints one 'Equivalent Length of 1 in Schedule 40 Steel Pipe (C=120), ft' column and does not name the approval body; the datasheet states 'UL Listed / FM Approved', so the values are recorded under ul with this caveat."
+
+[[model]]
+id = "hd-ub-dn20"
+name = "HD Fire HD-UB unbraided flexible drop, 1 in x 3/4 in"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 9.45 }
+max_bends = 2
+raw = "31 ft"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 15.24 }
+max_bends = 3
+raw = "50 ft"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 17.37 }
+max_bends = 3
+raw = "57 ft"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 20.73 }
+max_bends = 3
+raw = "68 ft"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 24.08 }
+max_bends = 3
+raw = "79 ft"
+
+[model.source]
+url = "https://www.hdfire.com/wp-content/uploads/2024/07/flexible_sprinkler_drop.pdf"
+retrieved = "2026-11-17"
+document = "HD Fire Protect 'Sprinkler Flexible Drop' technical data HD 242 (July 2025)"
+page = "p. 2"
+notes = "Single equivalent-length column, standard not named in the table (see hd-ub-dn15 note)."

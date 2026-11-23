@@ -1,0 +1,67 @@
+# Valve equivalent lengths — HD Fire Protect
+#
+# HD Fire's Model H alarm valve sheet prints the frictional loss in terms of
+# equivalent length of pipe (C 120) for DN80-DN200.
+
+schema = 1
+manufacturer = "HD Fire"
+
+[[valve]]
+name = "Alarm Valve Model H, 3 in"
+kind = "wet_alarm"
+dn = 80
+equivalent_length_m = 4.7
+basis_c = 120
+source_url = "https://www.hdfire.com/wp-content/uploads/2024/07/HD_247_Alarm_Valve_Model-H-2.pdf"
+source_retrieved = "2026-11-13"
+source_document = "HD Fire Alarm Valve Model H (Ductile Iron) — Technical Data HD 247"
+source_revision = "HD 247, July 2025"
+source_page = "p. 1"
+source_table = "Technical Data — Frictional Loss"
+source_method = "published"
+notes = "Printed as 4.7 m for 80 NB."
+
+[[valve]]
+name = "Alarm Valve Model H, 4 in"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 6.1
+basis_c = 120
+source_url = "https://www.hdfire.com/wp-content/uploads/2024/07/HD_247_Alarm_Valve_Model-H-2.pdf"
+source_retrieved = "2026-11-13"
+source_document = "HD Fire Alarm Valve Model H (Ductile Iron) — Technical Data HD 247"
+source_revision = "HD 247, July 2025"
+source_page = "p. 1"
+source_table = "Technical Data — Frictional Loss"
+source_method = "published"
+notes = "Printed as 6.1 m for 100 NB."
+
+[[valve]]
+name = "Alarm Valve Model H, 6 in"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 7.0
+basis_c = 120
+source_url = "https://www.hdfire.com/wp-content/uploads/2024/07/HD_247_Alarm_Valve_Model-H-2.pdf"
+source_retrieved = "2026-11-13"
+source_document = "HD Fire Alarm Valve Model H (Ductile Iron) — Technical Data HD 247"
+source_revision = "HD 247, July 2025"
+source_page = "p. 1"
+source_table = "Technical Data — Frictional Loss"
+source_method = "published"
+notes = "Printed as 7.0 m for 150 NB."
+
+[[valve]]
+name = "Alarm Valve Model H, 8 in"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 7.5
+basis_c = 120
+source_url = "https://www.hdfire.com/wp-content/uploads/2024/07/HD_247_Alarm_Valve_Model-H-2.pdf"
+source_retrieved = "2026-11-13"
+source_document = "HD Fire Alarm Valve Model H (Ductile Iron) — Technical Data HD 247"
+source_revision = "HD 247, July 2025"
+source_page = "p. 1"
+source_table = "Technical Data — Frictional Loss"
+source_method = "published"
+notes = "Printed as 7.5 m for 200 NB."

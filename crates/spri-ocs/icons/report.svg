@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Calculation report">
+  <path d="M6 2.5h8l4 4v15H6z" stroke="#B4B6B9" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M14 2.5v4h4" stroke="#B4B6B9" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="8.5" y1="11" x2="15.5" y2="11" stroke="#6DB7ED" stroke-width="1.625" stroke-linecap="round"/>
+  <line x1="8.5" y1="14.5" x2="15.5" y2="14.5" stroke="#6DB7ED" stroke-width="1.625" stroke-linecap="round"/>
+  <line x1="8.5" y1="18" x2="13" y2="18" stroke="#6DB7ED" stroke-width="1.625" stroke-linecap="round"/>
+</svg>

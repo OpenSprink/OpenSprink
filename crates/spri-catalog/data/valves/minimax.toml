@@ -1,0 +1,160 @@
+# Valve equivalent lengths — Minimax / Viking EMEA
+#
+# The NMX wet alarm valve and TMX dry pipe valve sheets print the equivalent
+# length on the Hazen-Williams C = 120 basis, with the pipe size used. The
+# FSX filling/drainage station sheet prints the same kind of value for the
+# station (DN50/80/100). The wet, dry and deluge sheets are the public
+# source values for those product families.
+
+schema = 1
+manufacturer = "Minimax"
+
+[[valve]]
+name = "Wet pipe alarm valve set AVW/NMX-GG, DN80"
+kind = "wet_alarm"
+dn = 80
+equivalent_length_m = 4.6
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2024/09/7162_Wet-pipe-alarm-valve-set-AVW_NMX-GG_Product-Sheet_M2_0400_001_English_German.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Nassalarmventil-Set AVW/NMX-GG — Product Sheet M2-04-01 part 1"
+source_revision = "amendment 02.22"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 4.6 m (pipe 88.9 x 2.9)."
+
+[[valve]]
+name = "Wet pipe alarm valve set AVW/NMX-GG, DN100"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 5.4
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2024/09/7162_Wet-pipe-alarm-valve-set-AVW_NMX-GG_Product-Sheet_M2_0400_001_English_German.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Nassalarmventil-Set AVW/NMX-GG — Product Sheet M2-04-01 part 1"
+source_revision = "amendment 02.22"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 5.4 m (pipe 114.3 x 3.2)."
+
+[[valve]]
+name = "Wet pipe alarm valve set AVW/NMX-GG, DN150"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 9.6
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2024/09/7162_Wet-pipe-alarm-valve-set-AVW_NMX-GG_Product-Sheet_M2_0400_001_English_German.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Nassalarmventil-Set AVW/NMX-GG — Product Sheet M2-04-01 part 1"
+source_revision = "amendment 02.22"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 9.6 m (pipe 168.3 x 4.0)."
+
+[[valve]]
+name = "Wet pipe alarm valve set AVW/NMX-GG, DN200"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 11.2
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2024/09/7162_Wet-pipe-alarm-valve-set-AVW_NMX-GG_Product-Sheet_M2_0400_001_English_German.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Nassalarmventil-Set AVW/NMX-GG — Product Sheet M2-04-01 part 1"
+source_revision = "amendment 02.22"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 11.2 m (pipe 219.1 x 4.5)."
+
+[[valve]]
+name = "Dry pipe alarm valve set TMX GG, DN80"
+kind = "dry_alarm"
+dn = 80
+equivalent_length_m = 7.3
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2025/01/26594_Dry-pipe-alarm-valve-set-TMX-GG_-FM_English_German_M2_0411_008-1.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Trockenalarmventil-Set TMX GG, FM — Product Sheet M2-04-11 part 2"
+source_revision = "amendment 02.23"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 7.3 m (pipe 88.9 x 2.9)."
+
+[[valve]]
+name = "Dry pipe alarm valve set TMX GG, DN100"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 7.89
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2025/01/26594_Dry-pipe-alarm-valve-set-TMX-GG_-FM_English_German_M2_0411_008-1.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Trockenalarmventil-Set TMX GG, FM — Product Sheet M2-04-11 part 2"
+source_revision = "amendment 02.23"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 7.89 m (pipe 114.3 x 3.2)."
+
+[[valve]]
+name = "Dry pipe alarm valve set TMX GG, DN150"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 11.59
+basis_c = 120
+source_url = "https://www.viking-emea.com/app/uploads/2025/01/26594_Dry-pipe-alarm-valve-set-TMX-GG_-FM_English_German_M2_0411_008-1.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Trockenalarmventil-Set TMX GG, FM — Product Sheet M2-04-11 part 2"
+source_revision = "amendment 02.23"
+source_page = "p. 2"
+source_table = "Technische Daten — Äquivalentlänge (Hazen-Williams C120)"
+source_method = "published"
+notes = "Printed as 11.59 m (pipe 168.3 x 4.0)."
+
+[[valve]]
+name = "Filling/drainage station maximat FSX LWT, DN50"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 3.1
+basis_c = 120
+source_url = "https://www.minimax-mobile.com/fileadmin/user_upload/public/mm/Downloads/Prospekte_LWT/PB12LWTe-FSX_Sept._2018.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Filling and drainage station maximat FSX LWT DN 50/80/100"
+source_revision = "PB12LWT, January 2018"
+source_page = "p. 2"
+source_table = "Technical data — equivalent length"
+source_method = "published"
+notes = "Printed as 3.1 m (pipe 60.3 x 2.9); the station is the Minimax water-spray/deluge station (SPV-FSX)."
+
+[[valve]]
+name = "Filling/drainage station maximat FSX LWT, DN80"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 7.1
+basis_c = 120
+source_url = "https://www.minimax-mobile.com/fileadmin/user_upload/public/mm/Downloads/Prospekte_LWT/PB12LWTe-FSX_Sept._2018.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Filling and drainage station maximat FSX LWT DN 50/80/100"
+source_revision = "PB12LWT, January 2018"
+source_page = "p. 2"
+source_table = "Technical data — equivalent length"
+source_method = "published"
+notes = "Printed as 7.1 m (pipe 88.9 x 2.9); the station is the Minimax water-spray/deluge station (SPV-FSX)."
+
+[[valve]]
+name = "Filling/drainage station maximat FSX LWT, DN100"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 12.0
+basis_c = 120
+source_url = "https://www.minimax-mobile.com/fileadmin/user_upload/public/mm/Downloads/Prospekte_LWT/PB12LWTe-FSX_Sept._2018.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Filling and drainage station maximat FSX LWT DN 50/80/100"
+source_revision = "PB12LWT, January 2018"
+source_page = "p. 2"
+source_table = "Technical data — equivalent length"
+source_method = "published"
+notes = "Printed as 12 m (pipe 114.0 x 3.2); the station is the Minimax water-spray/deluge station (SPV-FSX)."

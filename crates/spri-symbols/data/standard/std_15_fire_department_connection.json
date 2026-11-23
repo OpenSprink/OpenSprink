@@ -1,0 +1,40 @@
+{
+ "id": "std_15_fire_department_connection",
+ "library": "standard",
+ "description": "Fire department connection (Y shape)",
+ "name_de": "Feuerwehreinspeisung (Y-Form)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "line": [
+    0.0,
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "line": [
+    0.0,
+    0.0,
+    -0.5,
+    0.55
+   ]
+  },
+  {
+   "line": [
+    0.0,
+    0.0,
+    -0.5,
+    -0.55
+   ]
+  }
+ ]
+}

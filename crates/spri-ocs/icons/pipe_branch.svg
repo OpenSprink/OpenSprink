@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="pipe_branch">
+  <path d="M3 18 21 6" stroke="#5FC46A" stroke-width="1.625" stroke-linecap="round"/>
+  <circle cx="3" cy="18" r="1.6" fill="#B4B6B9"/>
+  <circle cx="21" cy="6" r="1.6" fill="#B4B6B9"/>
+</svg>

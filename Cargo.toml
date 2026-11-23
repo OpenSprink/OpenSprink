@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["crates/spri-model", "crates/spri-hydraulics", "crates/spri-catalog", "crates/spri-calc", "crates/spri-design", "crates/spri-io", "crates/spri-cli", "crates/spri-ocs", "crates/spri-geom", "crates/spri-symbols"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+spri-model = { path = "crates/spri-model" }
+spri-hydraulics = { path = "crates/spri-hydraulics" }
+spri-catalog = { path = "crates/spri-catalog" }
+spri-calc = { path = "crates/spri-calc" }
+spri-design = { path = "crates/spri-design" }
+spri-geom = { path = "crates/spri-geom" }
+spri-symbols = { path = "crates/spri-symbols" }
+spri-io = { path = "crates/spri-io" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+thiserror = "1"
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+faer = "0.19"
+cfb = "0.10"
+encoding_rs = "0.8"
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+approx = "0.5"
+proptest = "1"
+insta = { version = "1", features = ["json"] }
+
+# Smaller debug info keeps local test builds fast and the target directory small.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work (crash, command, dialog, drawing, import/export) — not a wrong calculation result.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a wrong or suspicious **calculation result** please use the *Calculation error*
+        form instead. Do not upload confidential project data.
+  - type: input
+    id: version
+    attributes:
+      label: Open Sprink version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: ocs-version
+    attributes:
+      label: Open CAD Studio version and operating system
+      placeholder: 2026.48 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, dialog settings, and a small drawing if possible.

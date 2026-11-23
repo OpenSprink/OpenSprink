@@ -1,0 +1,22 @@
+---
+source: crates/spri-hydraulics/tests/networks.rs
+assertion_line: 661
+expression: counts
+---
+{
+  "grid_3x3": [
+    3
+  ],
+  "loop": [
+    4
+  ],
+  "parallel": [
+    3
+  ],
+  "series": [
+    2
+  ],
+  "tree_8_emitters": [
+    5
+  ]
+}

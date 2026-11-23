@@ -1,0 +1,227 @@
+name: release-ocs-plugin
+
+# When a GitHub Release is published, build the plugin library for every
+# platform the Open CAD Studio Plugin Manager installs on and attach one asset
+# per platform plus `plugin.toml` to that release. The host matches assets by
+# name:
+#
+#   spri-ocs-linux-x86_64.so      spri-ocs-linux-aarch64.so
+#   spri-ocs-windows-x86_64.dll   spri-ocs-windows-aarch64.dll
+#   spri-ocs-macos-x86_64.dylib   spri-ocs-macos-aarch64.dylib
+#   plugin.toml
+#
+# The plugin API crate comes from the git revision pinned in
+# crates/spri-ocs/Cargo.toml, so no host checkout is needed.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach the assets to (e.g. v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RELEASE_TAG: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+  CARGO_TERM_COLOR: always
+  # Match the OCS release workflow's stack headroom for build scripts.
+  RUST_MIN_STACK: "67108864"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Native runners, like OpenCADStudio/.github/workflows/release.yml.
+          - os: ubuntu-22.04
+            platform: linux-x86_64
+            target: x86_64-unknown-linux-gnu
+            ext: so
+          - os: ubuntu-22.04-arm
+            platform: linux-aarch64
+            target: aarch64-unknown-linux-gnu
+            ext: so
+          # ARM64 is cross-built on the x64 runner, which carries the MSVC
+          # ARM64 tools, exactly as the host's own release does.
+          - os: windows-latest
+            platform: windows-x86_64
+            target: x86_64-pc-windows-msvc
+            ext: dll
+          - os: windows-latest
+            platform: windows-aarch64
+            target: aarch64-pc-windows-msvc
+            ext: dll
+          # Both macOS builds run on the Apple Silicon runner; Intel is
+          # cross-built, again as the host's release workflow does.
+          - os: macos-15
+            platform: macos-aarch64
+            target: aarch64-apple-darwin
+            ext: dylib
+          - os: macos-15
+            platform: macos-x86_64
+            target: x86_64-apple-darwin
+            ext: dylib
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout spri
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Locate workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(cd "$GITHUB_WORKSPACE" && pwd)"
+          if command -v cygpath >/dev/null 2>&1; then
+            echo "SPRI_ROOT=$(cygpath -w "$root")" >> "$GITHUB_ENV"
+          else
+            echo "SPRI_ROOT=$root" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          # Plugins run in their own runner process and talk to the host over
+          # serialized IPC messages, so the compiler need not match the host's.
+          targets: ${{ matrix.target }}
+
+      - name: Build spri-ocs
+        shell: bash
+        working-directory: ${{ env.SPRI_ROOT }}
+        run: |
+          set -euo pipefail
+          cargo build --release -p spri-ocs --target "${{ matrix.target }}"
+
+      - name: Package the platform asset
+        shell: bash
+        working-directory: ${{ env.SPRI_ROOT }}
+        run: |
+          set -euo pipefail
+          bash scripts/package-ocs-plugin.sh \
+            --no-build \
+            --target "${{ matrix.target }}" \
+            --platform "${{ matrix.platform }}" \
+            --out dist/ocs-plugin
+          test -f "dist/ocs-plugin/spri-ocs-${{ matrix.platform }}.${{ matrix.ext }}"
+
+      - name: Upload platform asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: spri-ocs-${{ matrix.platform }}
+          path: ${{ env.SPRI_ROOT }}/dist/ocs-plugin/spri-ocs-${{ matrix.platform }}.${{ matrix.ext }}
+          if-no-files-found: error
+          retention-days: 7
+
+  # One `plugin.toml` for the release, with the template placeholders filled.
+  # The release list reads this asset before offering Install and requires it
+  # on every release (marketplace.rs:68-70, 219-274), including bundle releases.
+  manifest:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout spri
+        uses: actions/checkout@v4
+
+      - name: Locate workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(cd "$GITHUB_WORKSPACE" && pwd)"
+          if [ ! -f "$root/Cargo.toml" ] && [ -f "$root/spri/Cargo.toml" ]; then
+            root="$root/spri"
+          fi
+          if command -v cygpath >/dev/null 2>&1; then
+            echo "SPRI_ROOT=$(cygpath -w "$root")" >> "$GITHUB_ENV"
+          else
+            echo "SPRI_ROOT=$root" >> "$GITHUB_ENV"
+          fi
+
+      - name: Write plugin.toml
+        shell: bash
+        working-directory: ${{ env.SPRI_ROOT }}
+        run: bash scripts/package-ocs-plugin.sh --manifest-only --out dist/plugin-manifest
+
+      - name: Upload plugin.toml
+        uses: actions/upload-artifact@v4
+        with:
+          name: spri-ocs-plugin-toml
+          path: ${{ env.SPRI_ROOT }}/dist/plugin-manifest/plugin.toml
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: [build, manifest]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout spri
+        uses: actions/checkout@v4
+
+      - name: Locate workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(cd "$GITHUB_WORKSPACE" && pwd)"
+          if [ ! -f "$root/Cargo.toml" ] && [ -f "$root/spri/Cargo.toml" ]; then
+            root="$root/spri"
+          fi
+          if command -v cygpath >/dev/null 2>&1; then
+            echo "SPRI_ROOT=$(cygpath -w "$root")" >> "$GITHUB_ENV"
+          else
+            echo "SPRI_ROOT=$root" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download release assets
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: spri-ocs-*
+          merge-multiple: false
+
+      - name: Verify every platform package against marketplace rules
+        shell: bash
+        working-directory: ${{ env.SPRI_ROOT }}
+        run: |
+          set -euo pipefail
+          printf 'artifacts:\n'; find "${GITHUB_WORKSPACE}/artifacts" -type f -printf '  %p\n'
+          failed=0
+          for dir in "${GITHUB_WORKSPACE}"/artifacts/spri-ocs-*/; do
+            [ -d "$dir" ] || continue
+            name="$(basename "$dir")"          # spri-ocs-linux-x86_64
+            [ "$name" = "spri-ocs-plugin-toml" ] && continue
+            platform="${name#spri-ocs-}"
+            out="dist/check/$platform"
+            mkdir -p "$out"
+            cp -f "${GITHUB_WORKSPACE}/artifacts/spri-ocs-plugin-toml/plugin.toml" "$out/plugin.toml"
+            cp -f "$dir"/* "$out/"
+            if ! bash scripts/verify-ocs-package.sh --dist "$out" --platform "$platform"; then
+              failed=1
+            fi
+          done
+          [ "$failed" -eq 0 ]
+
+      - name: Attach assets to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: ${{ env.RELEASE_TAG }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            artifacts/spri-ocs-plugin-toml/plugin.toml
+            artifacts/spri-ocs-linux-x86_64/*.so
+            artifacts/spri-ocs-linux-aarch64/*.so
+            artifacts/spri-ocs-windows-x86_64/*.dll
+            artifacts/spri-ocs-windows-aarch64/*.dll
+            artifacts/spri-ocs-macos-x86_64/*.dylib
+            artifacts/spri-ocs-macos-aarch64/*.dylib

@@ -1,0 +1,160 @@
+# Flexible sprinkler hoses — FlexHead
+#
+# Source: FlexHead 'Flexible Fire Sprinkler Connections' submittal package
+# (Armstrong Ceilings PDF, 2018 copyright on the NFPA excerpt).  UL and FM
+# publish equivalent lengths in feet of 1 in Schedule 40 pipe; the source also
+# prints metres, which are used here.
+#
+# IMPORTANT: FlexHead states that its FM equivalent lengths INCLUDE the
+# sprinkler-head friction loss ("FM equivalent length calculation includes
+# Sprinkler Head Friction Loss").  UL values do not carry that note.
+#
+# Only the SuperFlex (SF) and standard tall (T) series are transcribed; the
+# elbow (ET) and high-pressure (H) series in the same document are not.
+
+schema_version = 1
+manufacturer = "FlexHead"
+
+[[model]]
+id = "flexhead-sf-dn15"
+name = "FlexHead SuperFlex 1 in ID, 1/2 in outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { ul = 9.1, fm = 4.9 }
+max_bends = { ul = 5, fm = 2 }
+raw = "36 in; UL 30 ft (9.1 m); FM 5.6k 16.2 ft (4.9 m); FM 8.0k 16.9 ft (5.1 m); FM 11.2k 11.5 ft (3.5 m)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { ul = 14.3, fm = 8.7 }
+max_bends = { ul = 8, fm = 3 }
+raw = "48 in; UL 47 ft (14.3 m); FM 5.6k 28.7 ft (8.7 m); FM 8.0k 29.3 ft (8.9 m); FM 11.2k 15.4 ft (4.7 m)"
+
+[[model.length]]
+length_mm = 1828
+equivalent_length_m = { ul = 21.6, fm = 16.4 }
+max_bends = { ul = 12, fm = 4 }
+raw = "72 in; UL 71 ft (21.6 m); FM 5.6k 53.9 ft (16.4 m); FM 8.0k 54.3 ft (16.5 m); FM 11.2k 23.2 ft (7 m)"
+
+[model.source]
+url = "https://connectportal.asc-es.com/fire-protection-and-fabrication-products/flexible-sprinkler-hoses/flexhead/20xxsf-flexhead-superflex-hose/"
+retrieved = "2026-11-17"
+document = "FlexHead Flexible Fire Sprinkler Connections submittal package, 'Friction Loss Data & Specifications'"
+page = "p. 10 (PDF p. 12)"
+notes = "UL Listed and FM Approved. UL at 2 in/50.8 mm bend radius, FM at 7 in/178 mm. FM values include sprinkler-head friction loss. Source table gives 5.6k/8.0k/11.2k/14.0k/16.8k/22.4k columns; only the K columns with data are transcribed."
+
+[[model]]
+id = "flexhead-sf-dn20"
+name = "FlexHead SuperFlex 1 in ID, 3/4 in outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { ul = 8.8, fm = 6.5 }
+max_bends = { ul = 5, fm = 2 }
+raw = "36 in; UL 29 ft (8.8 m); FM 8.0k 21.5 ft (6.5 m); FM 11.2k 21.6 ft (6.5 m); FM 14.0k 21.8 ft (6.6 m); FM 16.8k 22 ft (6.7 m)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { ul = 13.4, fm = 9.2 }
+max_bends = { ul = 8, fm = 3 }
+raw = "48 in; UL 44 ft (13.4 m); FM 8.0k 30.5 ft (9.2 m); FM 11.2k 30.6 ft (9.3 m); FM 14.0k 31.1 ft (9.4 m); FM 16.8k 30.8 ft (9.3 m)"
+
+[[model.length]]
+length_mm = 1828
+equivalent_length_m = { ul = 21.3, fm = 14.7 }
+max_bends = { ul = 12, fm = 4 }
+raw = "72 in; UL 70 ft (21.3 m); FM 8.0k 48.5 ft (14.7 m); FM 11.2k 48.8 ft (14.8 m); FM 14.0k 49.9 ft (15.2 m); FM 16.8k 48.6 ft (14.8 m)"
+
+[model.source]
+url = "https://connectportal.asc-es.com/fire-protection-and-fabrication-products/flexible-sprinkler-hoses/flexhead/20xxsf-flexhead-superflex-hose/"
+retrieved = "2026-11-17"
+document = "FlexHead Flexible Fire Sprinkler Connections submittal package"
+page = "p. 10 (PDF p. 12)"
+notes = "UL and FM. FM values include sprinkler-head friction loss."
+
+[[model]]
+id = "flexhead-t-dn15"
+name = "FlexHead standard tall 1 in ID, 1/2 in outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 3.4, fm = 5.6 }
+max_bends = { ul = 3, fm = 1 }
+raw = "24 in; UL 11 ft (3.4 m); FM 5.6k 18.4 ft (5.6 m); FM 8.0k 7.7 ft (2.3 m); FM 11.2k 7.6 ft (2.3 m)"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { ul = 4.9, fm = 8.1 }
+max_bends = { ul = 3, fm = 2 }
+raw = "36 in; UL 16 ft (4.9 m); FM 5.6k 26.6 ft (8.1 m); FM 8.0k 11.5 ft (3.5 m); FM 11.2k 11.5 ft (3.5 m)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { ul = 7.3, fm = 9.2 }
+max_bends = { ul = 4, fm = 3 }
+raw = "48 in; UL 24 ft (7.3 m); FM 5.6k 30.3 ft (9.2 m); FM 8.0k 15.3 ft (4.6 m); FM 11.2k 15.4 ft (4.7 m)"
+
+[[model.length]]
+length_mm = 1524
+equivalent_length_m = { ul = 8.8, fm = 10.9 }
+max_bends = { ul = 4, fm = 4 }
+raw = "60 in; UL 29 ft (8.8 m); FM 5.6k 35.8 ft (10.9 m); FM 8.0k 19.1 ft (5.8 m); FM 11.2k 19.3 ft (5.8 m)"
+
+[[model.length]]
+length_mm = 1828
+equivalent_length_m = { ul = 10.7, fm = 13.9 }
+max_bends = { ul = 4, fm = 4 }
+raw = "72 in; UL 35 ft (10.7 m); FM 5.6k 45.6 ft (13.9 m); FM 8.0k 23.0 ft (7 m); FM 11.2k 23.2 ft (7 m)"
+
+[model.source]
+url = "https://connectportal.asc-es.com/fire-protection-and-fabrication-products/flexible-sprinkler-hoses/flexhead/20xxt-flexhead-tall-hose/"
+retrieved = "2026-11-17"
+document = "FlexHead Flexible Fire Sprinkler Connections submittal package"
+page = "p. 10 (PDF p. 12)"
+notes = "UL and FM. FM at 8 in/200 mm bend radius, UL at 3 in/76.2 mm. FM values include sprinkler-head friction loss. The source table is non-monotonic between K columns (as printed)."
+
+[[model]]
+id = "flexhead-t-dn20"
+name = "FlexHead standard tall 1 in ID, 3/4 in outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 3.7, fm = 2.2 }
+max_bends = { ul = 3, fm = 1 }
+raw = "24 in; UL 12 ft (3.7 m); FM 8.0k 7.3 ft (2.2 m); FM 11.2k 5.9 ft (1.8 m); FM 14.0k 14.7 ft (4.5 m); FM 16.8k 7.1 ft (2.1 m)"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { ul = 5.5, fm = 6.5 }
+max_bends = { ul = 3, fm = 2 }
+raw = "36 in; UL 18 ft (5.5 m); FM 8.0k 21.5 ft (6.5 m); FM 11.2k 10.4 ft (3.1 m); FM 14.0k 21.8 ft (6.6 m); FM 16.8k 10.9 ft (3.3 m)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { ul = 7.0, fm = 9.3 }
+max_bends = { ul = 4, fm = 3 }
+raw = "48 in; UL 23 ft (7 m); FM 8.0k 30.5 ft (9.3 m); FM 11.2k 14.9 ft (4.5 m); FM 14.0k 29 ft (8.8 m); FM 16.8k 14.8 ft (4.5 m)"
+
+[[model.length]]
+length_mm = 1524
+equivalent_length_m = { ul = 8.8, fm = 12.0 }
+max_bends = { ul = 4, fm = 4 }
+raw = "60 in; UL 29 ft (8.8 m); FM 8.0k 39.5 ft (12 m); FM 11.2k 19.4 ft (4.5 m); FM 14.0k 36.1 ft (11 m); FM 16.8k 18.7 ft (5.6 m)"
+
+[[model.length]]
+length_mm = 1828
+equivalent_length_m = { ul = 9.8, fm = 14.7 }
+max_bends = { ul = 4, fm = 4 }
+raw = "72 in; UL 32 ft (9.8 m); FM 8.0k 48.5 ft (14.7 m); FM 11.2k 24.0 ft (7.3 m); FM 14.0k 43.2 ft (13.1 m); FM 16.8k 22.6 ft (6.8 m)"
+
+[model.source]
+url = "https://connectportal.asc-es.com/fire-protection-and-fabrication-products/flexible-sprinkler-hoses/flexhead/20xxt-flexhead-tall-hose/"
+retrieved = "2026-11-17"
+document = "FlexHead Flexible Fire Sprinkler Connections submittal package"
+page = "p. 10 (PDF p. 12)"
+notes = "UL and FM. FM values include sprinkler-head friction loss."

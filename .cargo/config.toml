@@ -1,0 +1,9 @@
+# Load limits for this workspace: a full parallel build and test run can make a
+# desktop machine unresponsive. An explicit CARGO_BUILD_JOBS or
+# RUST_TEST_THREADS overrides these.
+[build]
+jobs = 4
+
+[env]
+# Each test binary otherwise starts one thread per core (12).
+RUST_TEST_THREADS = { value = "4", force = false }

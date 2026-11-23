@@ -1,0 +1,29 @@
+# Open foam-premix data: Angus Fire, transcribed from the public Tridol S 3
+# data page. Viscosity is printed at two temperatures (Newtonian liquid).
+schema = 1
+manufacturer = "Angus Fire"
+
+[[product]]
+name = "Tridol S 3 Synthetic AFFF Concentrate"
+concentrate_type = "aqueous film-forming foam (AFFF)"
+mixing_ratio_percent = 3.0
+mixing_ratio_note = "3 parts concentrate to 97 parts water"
+density_kg_m3 = 1017.0
+density_min_kg_m3 = 1007.0
+density_max_kg_m3 = 1027.0
+density_temperature_c = 20.0
+density_note = "specific gravity 1.007–1.027 at 20 °C; 1017 kg/m³ is the midpoint"
+viscosity_basis = "kinematic"
+viscosity_newtonian = true
+viscosity_note = "3.0 mm²/s at 20 °C and 6.0 mm²/s at 0 °C"
+viscosity_temperature_c = [20.0, 0.0]
+viscosity_shear_rate_1_s = [0.0, 0.0]
+viscosity_mm2_s = [3.0, 6.0]
+
+[product.source]
+url = "https://firesystemsproducts.com.au/media/specs/Angus%20Tridol%20S%203%20Datapage.pdf"
+retrieved = "2026-11-12"
+document = "Tridol S 3 Synthetic Aqueous Film-Forming Foam (AFFF) Concentrate — datapage"
+revision = "datapage (undated, retrieved 2026-11-12)"
+method = "table"
+table = "Physico-chemical properties"

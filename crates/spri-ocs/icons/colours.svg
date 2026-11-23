@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Result colours">
+  <line x1="3" y1="18" x2="8" y2="13" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="8" y1="13" x2="13" y2="15" stroke="#14B8A6" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="13" y1="15" x2="17" y2="9" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="17" y1="9" x2="21" y2="5" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

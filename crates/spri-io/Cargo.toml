@@ -1,0 +1,22 @@
+[package]
+name = "spri-io"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+spri-model.workspace = true
+spri-catalog.workspace = true
+spri-hydraulics.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+cfb.workspace = true
+encoding_rs.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+approx.workspace = true
+proptest.workspace = true
+insta.workspace = true

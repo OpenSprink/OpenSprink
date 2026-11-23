@@ -1,0 +1,49 @@
+# Equivalent-length table 09: Geberit Mapress stainless steel / C 140 - VdS CEA 4001 fittings
+#
+# Source (fitting values): VdS CEA 4001 / Geberit Mapress, edition 2010-11 (04),
+#   VdS equivalent-length table. Published by VdS Schadenverhütung GmbH, https://shop.vds.de/publikation/vds-cea-4001
+#   VdS CEA 4001:2010-11 (04), equivalent-length table ("Aequivalentlaenge von Formstuecken und
+#   Ventilen", C=120). Printed columns DN 20-250; DN125 is not printed and is linearly interpolated per footnote
+#   1. T_ = "Standard-T- oder Kreuzstueck verschraubt (Stroemung durch Abzweig)"; B_ = "90 Grad geschweisster
+#   Bogen (r/d = 1,5)"; W_ = "90 Grad Gewindebogen (Standard)"; S_ = "Schieberventil - Durchgang"; K_ =
+#   "Alarmventil oder Rueckschlagklappe (Tellerventil)". The VdS table has no separate wet/dry/deluge valve columns:
+#   N_/R_/P_ are 0 for this series: the published pipe/fitting source defines no valve
+#   columns (the alarm-valve product data is carried by tables 01-05). The printed 45-degree
+#   threaded elbow row is not part of our 11-column model.
+#   Dimensions: Geberit Mapress Stainless Steel, nominal width DN x s: DN20 22.0x1.2, DN25 28.0x1.2, DN32
+#   35.0x1.5, DN40 42.0x1.5, DN50 54.0x1.5, DN65 76.1x2.0, DN80 88.9x2.0, DN100 108.0x2.0 (Geberit Global
+#   product page, https://www.geberit-global.com/sanitary-piping-systems/water-supply-systems/geberit-
+#   mapress/geberit-mapress-stainless-steel/). Mapress starts at DN10, but the VdS table starts at DN20; DN10/DN12/DN15
+#   are therefore not in this table.
+# Units: m (equivalent lengths), mm (inner diameter).
+#
+# Column order of each row:
+#   dn, inner_diameter_mm, tee_m, elbow_welded_m, elbow_m,
+#   gate_m, check_m, wet_alarm_m, dry_alarm_m, deluge_m
+
+id = 9
+slug = "mapress_stainless"
+name = "Geberit Mapress stainless steel / C 140 - VdS CEA 4001 fittings"
+material = "Stainless steel"
+standard = "VdS CEA 4001 / Geberit Mapress"
+edition = "2010-11 (04)"
+table = "VdS equivalent-length table"
+source_url = "https://shop.vds.de/publikation/vds-cea-4001"
+retrieved = "2026-11-12"
+units = "m"
+c_factor = 140
+base_c = 120
+dn_semantics = "DN (Geberit nominal width, mm)"
+columns = ["dn", "inner_diameter_mm", "tee_m", "elbow_welded_m",
+           "elbow_m", "gate_m", "check_m", "wet_alarm_m",
+           "dry_alarm_m", "deluge_m"]
+rows = [
+    [20, 19.6, 1.25, 0.3, 0.63, 0, 0, 0, 0, 0],
+    [25, 25.6, 1.54, 0.36, 0.77, 0, 0, 0, 0, 0],
+    [32, 32, 2.13, 0.49, 1.04, 0, 0, 0, 0, 0],
+    [40, 39, 2.44, 0.56, 1.22, 0, 0, 0, 0, 0],
+    [50, 51, 2.91, 0.69, 1.46, 0.38, 2.42, 0, 0, 0],
+    [65, 72.1, 3.81, 0.88, 1.89, 0.51, 3.18, 0, 0, 0],
+    [80, 84.9, 4.75, 1.1, 2.37, 0.63, 3.94, 0, 0, 0],
+    [100, 104, 6.1, 1.43, 3.04, 0.81, 5.07, 0, 0, 0],
+]

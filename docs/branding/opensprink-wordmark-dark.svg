@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <g transform="translate(24,24) scale(0.535)">
+  
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14365A"/>
+      <stop offset="1" stop-color="#0B1F36"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9D3DF"/>
+      <stop offset="0.45" stop-color="#F4F7FA"/>
+      <stop offset="1" stop-color="#AEBBCB"/>
+    </linearGradient>
+    <linearGradient id="bulb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C1121F"/>
+      <stop offset="0.5" stop-color="#FF4D4D"/>
+      <stop offset="1" stop-color="#B00E1A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- water spray: droplets fanning out below the deflector -->
+  <g>
+    <circle cx="208.5" cy="339.9" r="9" fill="#7DD3FC"/>
+    <circle cx="229.8" cy="356.2" r="9" fill="#7DD3FC"/>
+    <circle cx="256.0" cy="362.0" r="9" fill="#7DD3FC"/>
+    <circle cx="282.2" cy="356.2" r="9" fill="#7DD3FC"/>
+    <circle cx="303.5" cy="339.9" r="9" fill="#7DD3FC"/>
+    <circle cx="164.2" cy="348.8" r="11" fill="#38BDF8"/>
+    <circle cx="187.3" cy="378.1" r="11" fill="#38BDF8"/>
+    <circle cx="219.3" cy="397.3" r="11" fill="#38BDF8"/>
+    <circle cx="256.0" cy="404.0" r="11" fill="#38BDF8"/>
+    <circle cx="292.7" cy="397.3" r="11" fill="#38BDF8"/>
+    <circle cx="324.7" cy="378.1" r="11" fill="#38BDF8"/>
+    <circle cx="347.8" cy="348.8" r="11" fill="#38BDF8"/>
+    <circle cx="120.6" cy="354.7" r="12.5" fill="#0EA5E9"/>
+    <circle cx="142.5" cy="391.9" r="12.5" fill="#0EA5E9"/>
+    <circle cx="174.4" cy="421.0" r="12.5" fill="#0EA5E9"/>
+    <circle cx="213.3" cy="439.6" r="12.5" fill="#0EA5E9"/>
+    <circle cx="256.0" cy="446.0" r="12.5" fill="#0EA5E9"/>
+    <circle cx="298.7" cy="439.6" r="12.5" fill="#0EA5E9"/>
+    <circle cx="337.6" cy="421.0" r="12.5" fill="#0EA5E9"/>
+    <circle cx="369.5" cy="391.9" r="12.5" fill="#0EA5E9"/>
+    <circle cx="391.4" cy="354.7" r="12.5" fill="#0EA5E9"/>
+  </g>
+
+  <!-- pipe thread -->
+  <rect x="222" y="58" width="68" height="44" rx="6" fill="url(#metal)"/>
+  <g stroke="#8C9BAE" stroke-width="4" stroke-linecap="round">
+    <line x1="226" y1="70" x2="286" y2="66"/>
+    <line x1="226" y1="82" x2="286" y2="78"/>
+    <line x1="226" y1="94" x2="286" y2="90"/>
+  </g>
+
+  <!-- hex boss -->
+  <path d="M190 102 H322 L336 124 L322 146 H190 L176 124 Z" fill="url(#metal)"/>
+  <path d="M232 102 V146 M280 102 V146" stroke="#9AA8B9" stroke-width="3"/>
+
+  <!-- frame arms -->
+  <path d="M204 142 L242 292 M308 142 L270 292" stroke="url(#metal)" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M204 142 L242 292 M308 142 L270 292" stroke="#E6ECF2" stroke-width="24" stroke-linecap="round" fill="none"/>
+
+  <!-- glass bulb (the classic red 68 °C bulb) -->
+  <rect x="241" y="152" width="30" height="112" rx="15" fill="url(#bulb)"/>
+  <rect x="249" y="162" width="6" height="70" rx="3" fill="#FFD6D6" opacity="0.75"/>
+
+  <!-- deflector -->
+  <rect x="170" y="286" width="172" height="22" rx="11" fill="url(#metal)"/>
+  <circle cx="256" cy="297" r="17" fill="#E6ECF2"/>
+</g>
+  <text x="340" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="132" letter-spacing="-3" fill="#F4F7FA"><tspan font-weight="300">Open</tspan><tspan font-weight="800" fill="#FF4D4D">Sprink</tspan></text>
+  <text x="346" y="252" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="29" font-weight="500" letter-spacing="3.2" fill="#7DD3FC">FIRE SPRINKLER HYDRAULIC CALCULATIONS</text>
+</svg>

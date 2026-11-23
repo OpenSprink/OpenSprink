@@ -1,0 +1,163 @@
+# Valve equivalent lengths — BERMAD Fire Protection
+#
+# BERMAD publishes the valve flow coefficient Kv and the equivalent pipe length
+# Leq in the 400E engineering sheet. The sheet defines Kv as m3/h at 1 bar and
+# Leq as equivalent nominal pipe length; it does not restate a Hazen-Williams C
+# for the Leq column. The values are stored as printed with basis_c = 120 (the
+# fire-protection steel-pipe convention) and flagged in `notes`.
+
+schema = 1
+manufacturer = "BERMAD"
+
+[[valve]]
+name = "400E Deluge Valve, DN40"
+kind = "deluge"
+dn = 40
+equivalent_length_m = 7.0
+basis_c = 120
+kv_m3_h = 57.0
+cv = 66
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 7 m, Kv = 57 m3/h, Cv = 66."
+
+[[valve]]
+name = "400E Deluge Valve, DN50"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 9.1
+basis_c = 120
+kv_m3_h = 57.0
+cv = 66
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 9.1 m, Kv = 57 m3/h, Cv = 66."
+
+[[valve]]
+name = "400E Deluge Valve, DN65"
+kind = "deluge"
+dn = 65
+equivalent_length_m = 12.1
+basis_c = 120
+kv_m3_h = 78.0
+cv = 90
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 12.1 m, Kv = 78 m3/h, Cv = 90."
+
+[[valve]]
+name = "400E Deluge Valve, DN80"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 13.7
+basis_c = 120
+kv_m3_h = 136.0
+cv = 157
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 13.7 m, Kv = 136 m3/h, Cv = 157."
+
+[[valve]]
+name = "400E Deluge Valve, DN100"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 14.0
+basis_c = 120
+kv_m3_h = 204.0
+cv = 236
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 14 m, Kv = 204 m3/h, Cv = 236."
+
+[[valve]]
+name = "400E Deluge Valve, DN150"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 27.4
+basis_c = 120
+kv_m3_h = 458.0
+cv = 529
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 27.4 m, Kv = 458 m3/h, Cv = 529."
+
+[[valve]]
+name = "400E Deluge Valve, DN200"
+kind = "deluge"
+dn = 200
+equivalent_length_m = 45.8
+basis_c = 120
+kv_m3_h = 781.0
+cv = 902
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 45.8 m, Kv = 781 m3/h, Cv = 902."
+
+[[valve]]
+name = "400E Deluge Valve, DN250"
+kind = "deluge"
+dn = 250
+equivalent_length_m = 108.0
+basis_c = 120
+kv_m3_h = 829.0
+cv = 957
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 108 m, Kv = 829 m3/h, Cv = 957."
+
+[[valve]]
+name = "400E Deluge Valve, DN300"
+kind = "deluge"
+dn = 300
+equivalent_length_m = 57.0
+basis_c = 120
+kv_m3_h = 1932.0
+cv = 2231
+source_url = "https://catalog.bermad.com/BERMAD-Assets/Fire-Protection/400E-Series/Marketing-Materials/Engineering/FP-400E-Engineering-English-XSB.pdf"
+source_retrieved = "2026-11-13"
+source_document = "BERMAD Fire Protection 400E Series — Engineering"
+source_revision = "XSB"
+source_page = "p. 5"
+source_table = "400E Flow & Hydraulic Data — Flow Properties"
+source_method = "published"
+notes = "Printed Leq = 57 m, Kv = 1932 m3/h, Cv = 2231."

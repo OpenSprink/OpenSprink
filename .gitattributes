@@ -1,0 +1,13 @@
+# Text files keep LF on every platform (tests embed and compare them).
+* text=auto eol=lf
+
+# Drawings and binary fixtures are compared byte for byte by the tests: never
+# convert their line endings (Windows checkouts would otherwise rewrite DXF).
+*.dxf binary
+*.dwg binary
+*.DWG binary
+*.SPR binary
+*.spr binary
+*.pdf binary
+*.png binary
+*.bak binary

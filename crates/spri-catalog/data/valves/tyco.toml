@@ -1,0 +1,203 @@
+# Valve equivalent lengths — Tyco / Johnson Controls
+#
+# Values are copied from public Tyco technical data sheets. The wet alarm and
+# deluge sheets state C = 120; the DPV-1 dry valve sheet states C = 100, which
+# `basis_c` records (the loader converts on request).
+
+schema = 1
+manufacturer = "Tyco"
+
+[[valve]]
+name = "Model AV-1-300 Alarm Check Valve, 2-1/2 in"
+kind = "wet_alarm"
+dn = 65
+equivalent_length_m = 4.27
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/wet-system-valves-and-components/av-1-300_fis/av-1-300-alarm-check-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model AV-1-300 Alarm Check Valve, 300 psi — Technical Data TFP910"
+source_revision = "TFP910, August 2022"
+source_page = "p. 3"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 14 ft of 2-1/2 in Schedule 40 pipe at 250 gpm."
+
+[[valve]]
+name = "Model AV-1-300 Alarm Check Valve, 4 in"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 7.01
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/wet-system-valves-and-components/av-1-300_fis/av-1-300-alarm-check-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model AV-1-300 Alarm Check Valve, 300 psi — Technical Data TFP910"
+source_revision = "TFP910, August 2022"
+source_page = "p. 3"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 23 ft of 4 in Schedule 40 pipe at 600 gpm."
+
+[[valve]]
+name = "Model AV-1-300 Alarm Check Valve, 6 in"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 7.32
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/wet-system-valves-and-components/av-1-300_fis/av-1-300-alarm-check-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model AV-1-300 Alarm Check Valve, 300 psi — Technical Data TFP910"
+source_revision = "TFP910, August 2022"
+source_page = "p. 3"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 24 ft of 6 in Schedule 40 pipe at 1500 gpm."
+
+[[valve]]
+name = "Model AV-1-300 Alarm Check Valve, 8 in"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 7.01
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/wet-system-valves-and-components/av-1-300_fis/av-1-300-alarm-check-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model AV-1-300 Alarm Check Valve, 300 psi — Technical Data TFP910"
+source_revision = "TFP910, August 2022"
+source_page = "p. 3"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 23 ft of 8 in Schedule 30 pipe at 2500 gpm."
+
+[[valve]]
+name = "Model DPV-1 Dry Pipe Valve, 2-1/2 in"
+kind = "dry_alarm"
+dn = 65
+equivalent_length_m = 0.67
+basis_c = 100
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/dry-system-valves/dpv1_pretrim_dry_pipe_valve_fsp/dpv-1-pre-trim-dry-pipe-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model DPV-1 Dry Pipe Valve, External Resetting — Technical Data TFP1020"
+source_revision = "TFP1020"
+source_page = "p. 6"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 2.2 ft of Schedule 40 pipe at 250 gpm, C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Model DPV-1 Dry Pipe Valve, 3 in"
+kind = "dry_alarm"
+dn = 80
+equivalent_length_m = 1.49
+basis_c = 100
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/dry-system-valves/dpv1_pretrim_dry_pipe_valve_fsp/dpv-1-pre-trim-dry-pipe-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model DPV-1 Dry Pipe Valve, External Resetting — Technical Data TFP1020"
+source_revision = "TFP1020"
+source_page = "p. 6"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 4.9 ft of Schedule 40 pipe at 350 gpm, C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Model DPV-1 Dry Pipe Valve, 4 in"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 2.71
+basis_c = 100
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/dry-system-valves/dpv1_pretrim_dry_pipe_valve_fsp/dpv-1-pre-trim-dry-pipe-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model DPV-1 Dry Pipe Valve, External Resetting — Technical Data TFP1020"
+source_revision = "TFP1020"
+source_page = "p. 6"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 8.9 ft of Schedule 40 pipe at 600 gpm, C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Model DPV-1 Dry Pipe Valve, 6 in"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 6.71
+basis_c = 100
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/dry-system-valves/dpv1_pretrim_dry_pipe_valve_fsp/dpv-1-pre-trim-dry-pipe-valve"
+source_retrieved = "2026-11-13"
+source_document = "Model DPV-1 Dry Pipe Valve, External Resetting — Technical Data TFP1020"
+source_revision = "TFP1020"
+source_page = "p. 6"
+source_table = "Graph A friction-loss text"
+source_method = "published"
+notes = "Printed as 22.0 ft of Schedule 40 pipe at 1500 gpm, C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Model DV-5 Deluge Valve, 2 in"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 4.88
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/deluge-and-preaction-valves-and-components"
+source_retrieved = "2026-11-13"
+source_document = "DV-5 Deluge Valve, Aluminium Bronze Diaphragm Style — Technical Data TFP1305A"
+source_revision = "TFP1305A, 2018"
+source_page = "p. 5"
+source_table = "Friction loss text"
+source_method = "published"
+notes = "Printed as 16 ft of 2 in Schedule 40 pipe at 175 gpm."
+
+[[valve]]
+name = "Model DV-5 Deluge Valve, 3 in"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 6.1
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/deluge-and-preaction-valves-and-components"
+source_retrieved = "2026-11-13"
+source_document = "DV-5 Deluge Valve, Aluminium Bronze Diaphragm Style — Technical Data TFP1305A"
+source_revision = "TFP1305A, 2018"
+source_page = "p. 5"
+source_table = "Friction loss text"
+source_method = "published"
+notes = "Printed as 20 ft of 3 in Schedule 40 pipe at 350 gpm."
+
+[[valve]]
+name = "Model DV-5 Deluge Valve, 4 in"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 8.84
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/deluge-and-preaction-valves-and-components"
+source_retrieved = "2026-11-13"
+source_document = "DV-5 Deluge Valve, Aluminium Bronze Diaphragm Style — Technical Data TFP1305A"
+source_revision = "TFP1305A, 2018"
+source_page = "p. 5"
+source_table = "Friction loss text"
+source_method = "published"
+notes = "Printed as 29 ft of 4 in Schedule 40 pipe at 600 gpm."
+
+[[valve]]
+name = "Model DV-5 Deluge Valve, 6 in"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 14.02
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/deluge-and-preaction-valves-and-components"
+source_retrieved = "2026-11-13"
+source_document = "DV-5 Deluge Valve, Aluminium Bronze Diaphragm Style — Technical Data TFP1305A"
+source_revision = "TFP1305A, 2018"
+source_page = "p. 5"
+source_table = "Friction loss text"
+source_method = "published"
+notes = "Printed as 46 ft of 6 in Schedule 40 pipe at 1500 gpm."
+
+[[valve]]
+name = "Model DV-5 Deluge Valve, 8 in"
+kind = "deluge"
+dn = 200
+equivalent_length_m = 21.95
+basis_c = 120
+source_url = "https://www.tyco-fire.com/products-and-solutions/valves-devices-and-components/deluge-and-preaction-valves-and-components"
+source_retrieved = "2026-11-13"
+source_document = "DV-5 Deluge Valve, Aluminium Bronze Diaphragm Style — Technical Data TFP1305A"
+source_revision = "TFP1305A, 2018"
+source_page = "p. 5"
+source_table = "Friction loss text"
+source_method = "published"
+notes = "Printed as 72 ft of 8 in Schedule 30 pipe at 2500 gpm."

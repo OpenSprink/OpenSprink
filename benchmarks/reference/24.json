@@ -1,0 +1,238 @@
+{
+ "id": "24",
+ "reference": "licensed commercial program",
+ "system": "gridded, 3 cross mains, given supply",
+ "method": "design-density",
+ "intent": "pass (narrow)",
+ "available_supply_bar": 2.4312472450589238,
+ "supply_pressure_bar": 2.431247,
+ "supply_flow_l_min": 1342.6676084550797,
+ "run": "given-supply",
+ "pass": true,
+ "min_sprinkler_pressure_bar": 1.9324907538223688,
+ "max_sprinkler_pressure_bar": 2.0055686454481068,
+ "max_velocity_m_s": 2.019980357432701,
+ "sprinklers_in_area": 12,
+ "separator_segments": 3,
+ "zero_flow_rows": 0,
+ "sprinklers": [
+  {
+   "k": 80.0,
+   "pressure_bar": 2.0055726302762964,
+   "flow_l_min": 113.29459313563157
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9906462190763363,
+   "flow_l_min": 112.87221005229122
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9754792535081926,
+   "flow_l_min": 112.44139461271561
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9721929194308878,
+   "flow_l_min": 112.34782901488431
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9325239436081734,
+   "flow_l_min": 111.21219914691153
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9324943770809933,
+   "flow_l_min": 111.21134840167328
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9414733651758798,
+   "flow_l_min": 111.46941076872
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9422611746892025,
+   "flow_l_min": 111.4920244592002
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9516196461756044,
+   "flow_l_min": 111.76030482923652
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9478513902762307,
+   "flow_l_min": 111.65235733188922
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.941030001137982,
+   "flow_l_min": 111.45668220112728
+  },
+  {
+   "k": 80.0,
+   "pressure_bar": 1.9411164700023473,
+   "flow_l_min": 111.45916475559568
+  }
+ ],
+ "pipes": [
+  {
+   "length_m": 3.0,
+   "flow_l_min": 1037.0953201547381,
+   "dp_total_bar": 0.004533852676041228,
+   "friction_bar": 0.004533852676041228
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 923.8000822594795,
+   "dp_total_bar": 0.014927610696310545,
+   "friction_bar": 0.014927610696310545
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 810.9280142138755,
+   "dp_total_bar": 0.011729736839090288,
+   "friction_bar": 0.011729736839090288
+  },
+  {
+   "length_m": 3.0,
+   "flow_l_min": 520.1130843800377,
+   "dp_total_bar": 0.0034384335798220977,
+   "friction_bar": 0.0034384335798220977
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 407.6716669401636,
+   "dp_total_bar": 0.003286589668292983,
+   "friction_bar": 0.003286589668292983
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 295.3236718872392,
+   "dp_total_bar": 0.008036292765675856,
+   "friction_bar": 0.008036292765675856
+  },
+  {
+   "length_m": 3.0,
+   "flow_l_min": 116.8144449863883,
+   "dp_total_bar": 0.041742831767941135,
+   "friction_bar": 0.041742831767941135
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 5.602328530352777,
+   "dp_total_bar": 0.00002955646577573745,
+   "friction_bar": 0.00002955646577573745
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 105.60891493279756,
+   "dp_total_bar": 0.011133261501171221,
+   "friction_bar": 0.011133261501171221
+  },
+  {
+   "length_m": 3.0,
+   "flow_l_min": 49.10617702452362,
+   "dp_total_bar": 0.002153512715222794,
+   "friction_bar": 0.002153512715222794
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 62.363226605119394,
+   "dp_total_bar": 0.0007878728671693036,
+   "friction_bar": 0.0007878728671693036
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 173.8551941561505,
+   "dp_total_bar": 0.006277044810567789,
+   "friction_bar": 0.006277044810567789
+  },
+  {
+   "length_m": 3.0,
+   "flow_l_min": 188.7596383156224,
+   "dp_total_bar": 0.026000249259268804,
+   "friction_bar": 0.026000249259268804
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 76.99947862947568,
+   "dp_total_bar": 0.003768539252875902,
+   "friction_bar": 0.003768539252875902
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 34.65286945373672,
+   "dp_total_bar": 0.0014167520855250526,
+   "friction_bar": 0.0014167520855250526
+  },
+  {
+   "length_m": 3.0,
+   "flow_l_min": 101.44726624277813,
+   "dp_total_bar": 0.008243094019575459,
+   "friction_bar": 0.008243094019575459
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 10.00940039076238,
+   "dp_total_bar": 0.00008648196652893958,
+   "friction_bar": 0.00008648196652893958
+  },
+  {
+   "length_m": 4.5,
+   "flow_l_min": 121.46845900452455,
+   "dp_total_bar": 0.014422277631023883,
+   "friction_bar": 0.014422277631023883
+  },
+  {
+   "length_m": 4.0,
+   "flow_l_min": 1342.6676084550797,
+   "dp_total_bar": 0.40633860711756276,
+   "friction_bar": 0.013938607117562729
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 295.3236635605845,
+   "dp_total_bar": 0.008610313228389233,
+   "friction_bar": 0.008610313228389233
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 290.8150848535094,
+   "dp_total_bar": 0.029647364384632002,
+   "friction_bar": 0.029647364384632002
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 173.85518711147432,
+   "dp_total_bar": 0.007000421197052464,
+   "friction_bar": 0.007000421197052464
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 154.71513192897626,
+   "dp_total_bar": 0.005641734946502108,
+   "friction_bar": 0.005641734946502108
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 1342.668939442905,
+   "dp_total_bar": 0.014620943370295958,
+   "friction_bar": 0.014620943370295958
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 305.5740932450676,
+   "dp_total_bar": 0.03249079621705331,
+   "friction_bar": 0.03249079621705331
+  },
+  {
+   "length_m": 6.0,
+   "flow_l_min": 116.8145745316642,
+   "dp_total_bar": 0.00335464464057611,
+   "friction_bar": 0.00335464464057611
+  }
+ ]
+}

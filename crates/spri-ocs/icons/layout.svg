@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Cover area with sprinklers">
+  <rect x="3" y="3" width="18" height="18" rx="1.2" stroke="#B4B6B9" stroke-width="1.625" fill="none" stroke-dasharray="3 2"/>
+  <line x1="2" y1="9" x2="18" y2="9" stroke="#2E9D4E" stroke-width="1.4"/>
+  <line x1="2" y1="16" x2="18" y2="16" stroke="#2E9D4E" stroke-width="1.4"/>
+  <circle cx="8" cy="9" r="1.8" stroke="#E0503C" stroke-width="1.4" fill="none"/>
+  <circle cx="15" cy="9" r="1.8" stroke="#E0503C" stroke-width="1.4" fill="none"/>
+  <circle cx="8" cy="16" r="1.8" stroke="#E0503C" stroke-width="1.4" fill="none"/>
+  <circle cx="15" cy="16" r="1.8" stroke="#E0503C" stroke-width="1.4" fill="none"/>
+</svg>

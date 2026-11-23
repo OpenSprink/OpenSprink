@@ -1,0 +1,103 @@
+{
+ "id": "nfpa_07_wet_alarm_valve",
+ "library": "nfpa",
+ "description": "Alarm check valve",
+ "insertion": "(0,0) = centre of the piping/valve/device; pipe (where drawn) runs along x-axis",
+ "primitives": [
+  {
+   "line": [
+    -0.111,
+    0.222,
+    -0.111,
+    -0.181
+   ]
+  },
+  {
+   "circle": [
+    -0.111,
+    0.514,
+    0.292
+   ],
+   "filled": true
+  },
+  {
+   "polyline": [
+    [
+     -0.708,
+     0.208
+    ],
+    [
+     -0.708,
+     -0.542
+    ]
+   ],
+   "closed": false
+  },
+  {
+   "polyline": [
+    [
+     -0.708,
+     0.181
+    ],
+    [
+     0.486,
+     -0.542
+    ]
+   ],
+   "closed": false
+  },
+  {
+   "polyline": [
+    [
+     0.486,
+     0.181
+    ],
+    [
+     0.486,
+     -0.542
+    ]
+   ],
+   "closed": false
+  },
+  {
+   "line": [
+    -0.597,
+    -0.736,
+    0.125,
+    -0.736
+   ]
+  },
+  {
+   "solid": [
+    [
+     0.292,
+     -0.736
+    ],
+    [
+     0.125,
+     -0.653
+    ],
+    [
+     0.125,
+     -0.819
+    ]
+   ]
+  },
+  {
+   "text": "A",
+   "at": [
+    0.5,
+    0.542
+   ],
+   "height": 0.444,
+   "weight": "regular",
+   "align": "center"
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "none",
+ "attach": [
+  0,
+  0
+ ]
+}

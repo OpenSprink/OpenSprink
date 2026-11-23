@@ -1,0 +1,436 @@
+# Flexible sprinkler hoses — Tyco FastFlex
+#
+# Source: Tyco Fire Protection Products TFP720 (December 2020, v2),
+# 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose'.
+#
+# UL and FM publish tabulated equivalent lengths; VdS publishes a rule
+# ("nominal assembly length x 12", plus 2.3 m when a 45/90 degree sprinkler
+# reducer is used) and LPCB publishes a table for YN25.  VdS values below are
+# the published rule evaluated at each length and are flagged in `raw`.
+
+schema_version = 1
+manufacturer = "Tyco"
+
+[[model]]
+id = "fastflex-yn25-dn15"
+name = "Tyco FastFlex YN25 unbraided, 1/2 in outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 6.7, vds = 8.4, lpcb = 8.9 }
+max_bends = { ul = 2, vds = 1, lpcb = 2 }
+raw = "VdS = 0.7 m x 12; add 2.3 m with 45/90 degree reducer. LPCB 8.9 m; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 11.9, vds = 12.0, lpcb = 13.5 }
+max_bends = { ul = 3, vds = 1, lpcb = 2 }
+raw = "VdS = 1.0 m x 12; add 2.3 m with reducer. LPCB 13.5 m; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 17.1, vds = 14.4, lpcb = 11.9 }
+max_bends = { ul = 3, vds = 1, lpcb = 2 }
+raw = "VdS = 1.2 m x 12; add 2.3 m with reducer. LPCB 11.9 m (as printed); add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 18.0, vds = 18.0, lpcb = 18.7 }
+max_bends = { ul = 3, vds = 1, lpcb = 2 }
+raw = "VdS = 1.5 m x 12; add 2.3 m with reducer. LPCB 18.7 m; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 20.4, vds = 21.6, lpcb = 24.7 }
+max_bends = { ul = 3, vds = 1, lpcb = 3 }
+raw = "VdS = 1.8 m x 12; add 2.3 m with reducer. LPCB 24.7 m; add 2.3 m with reducer"
+
+[model.source]
+url = "https://www.tycoaquamist.com/uploads/media/TFP720_12_2020_v2.pdf"
+retrieved = "2026-11-17"
+document = "Tyco TFP720 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose', December 2020, v2"
+page = "pp. 5-6 (UL, VdS, LPCB design criteria)"
+notes = "Standards as printed: 'UL Listed', 'VdS Approved', 'LPCB' (LPS 1261). UL = equivalent length of DN25 Sch. 40 pipe C=120; VdS = equivalent length of DN20 (26.9 x 2.3 mm) seamless tube per DIN 2448; LPCB = DN25 Sch. 40 C=120. VdS max 1 x 90 degree bend (or four 15 degree bends)."
+
+[[model]]
+id = "fastflex-yn25-dn20"
+name = "Tyco FastFlex YN25 unbraided, 3/4 in outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 8.5, vds = 8.4 }
+max_bends = { ul = 2, vds = 1 }
+raw = "VdS = 0.7 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 16.5, vds = 12.0 }
+max_bends = { ul = 3, vds = 1 }
+raw = "VdS = 1.0 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.2, vds = 14.4 }
+max_bends = { ul = 3, vds = 1 }
+raw = "VdS = 1.2 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 22.6, vds = 18.0 }
+max_bends = { ul = 3, vds = 1 }
+raw = "VdS = 1.5 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 22.6, vds = 21.6 }
+max_bends = { ul = 3, vds = 1 }
+raw = "VdS = 1.8 m x 12; add 2.3 m with reducer"
+
+[model.source]
+url = "https://www.tycoaquamist.com/uploads/media/TFP720_12_2020_v2.pdf"
+retrieved = "2026-11-17"
+document = "Tyco TFP720 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose', December 2020, v2"
+page = "pp. 5-6"
+notes = "UL and VdS. VdS values evaluated from the published 'x 12' rule. LPCB table covers YN25 without splitting by outlet size; see fastflex-yn25-dn15."
+
+[[model]]
+id = "fastflex-yb25-dn15"
+name = "Tyco FastFlex YB25 braided, 1/2 in outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 6.7, fm = 14.1, vds = 8.4 }
+max_bends = { ul = 2, fm = 1, vds = 1 }
+raw = "VdS = 0.7 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 11.9, fm = 16.4, vds = 12.0 }
+max_bends = { ul = 3, fm = 1, vds = 1 }
+raw = "VdS = 1.0 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 17.1, fm = 22.4, vds = 14.4 }
+max_bends = { ul = 3, fm = 2, vds = 1 }
+raw = "VdS = 1.2 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 18.0, fm = 27.4, vds = 18.0 }
+max_bends = { ul = 3, fm = 3, vds = 1 }
+raw = "VdS = 1.5 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 20.4, fm = 34.4, vds = 21.6 }
+max_bends = { ul = 3, fm = 4, vds = 1 }
+raw = "VdS = 1.8 m x 12; add 2.3 m with reducer"
+
+[model.source]
+url = "https://www.tycoaquamist.com/uploads/media/TFP720_12_2020_v2.pdf"
+retrieved = "2026-11-17"
+document = "Tyco TFP720 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose', December 2020, v2"
+page = "pp. 5-6"
+notes = "UL, FM and VdS. FM = equivalent length of DN25 Sch. 40 pipe C=120. VdS values evaluated from the published 'x 12' rule."
+
+[[model]]
+id = "fastflex-yb25-dn20"
+name = "Tyco FastFlex YB25 braided, 3/4 in outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 8.5, fm = 11.9, vds = 8.4 }
+max_bends = { ul = 2, fm = 1, vds = 1 }
+raw = "VdS = 0.7 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 16.5, fm = 13.8, vds = 12.0 }
+max_bends = { ul = 3, fm = 1, vds = 1 }
+raw = "VdS = 1.0 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.2, fm = 19.6, vds = 14.4 }
+max_bends = { ul = 3, fm = 2, vds = 1 }
+raw = "VdS = 1.2 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 22.6, fm = 26.4, vds = 18.0 }
+max_bends = { ul = 3, fm = 3, vds = 1 }
+raw = "VdS = 1.5 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 22.6, fm = 32.0, vds = 21.6 }
+max_bends = { ul = 3, fm = 4, vds = 1 }
+raw = "VdS = 1.8 m x 12; add 2.3 m with reducer"
+
+[model.source]
+url = "https://www.tycoaquamist.com/uploads/media/TFP720_12_2020_v2.pdf"
+retrieved = "2026-11-17"
+document = "Tyco TFP720 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose', December 2020, v2"
+page = "pp. 5-6"
+notes = "UL, FM and VdS."
+
+[[model]]
+id = "fastflex-yb28-dn15"
+name = "Tyco FastFlex YB28 braided (28 mm ID), 1/2 in outlet"
+nominal_size = "DN 28 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 4.3, fm = 7.7, vds = 8.4 }
+max_bends = { ul = 2, fm = 1, vds = 1 }
+raw = "VdS = 0.7 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 8.2, fm = 12.2, vds = 12.0 }
+max_bends = { ul = 3, fm = 1, vds = 1 }
+raw = "VdS = 1.0 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 9.4, fm = 15.2, vds = 14.4 }
+max_bends = { ul = 3, fm = 2, vds = 1 }
+raw = "VdS = 1.2 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 13.1, fm = 17.6, vds = 18.0 }
+max_bends = { ul = 3, fm = 3, vds = 1 }
+raw = "VdS = 1.5 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 14.9, fm = 20.0, vds = 21.6 }
+max_bends = { ul = 3, fm = 4, vds = 1 }
+raw = "VdS = 1.8 m x 12; add 2.3 m with reducer"
+
+[model.source]
+url = "https://www.tycoaquamist.com/uploads/media/TFP720_12_2020_v2.pdf"
+retrieved = "2026-11-17"
+document = "Tyco TFP720 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose', December 2020, v2"
+page = "pp. 5-6"
+notes = "UL, FM and VdS. YB28 has a 28 mm hose ID."
+
+[[model]]
+id = "fastflex-yb28-dn20"
+name = "Tyco FastFlex YB28 braided (28 mm ID), 3/4 in outlet"
+nominal_size = "DN 28 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 5.5, fm = 6.0, vds = 8.4 }
+max_bends = { ul = 2, fm = 1, vds = 1 }
+raw = "VdS = 0.7 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 10.7, fm = 10.4, vds = 12.0 }
+max_bends = { ul = 3, fm = 1, vds = 1 }
+raw = "VdS = 1.0 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 12.5, fm = 13.4, vds = 14.4 }
+max_bends = { ul = 3, fm = 2, vds = 1 }
+raw = "VdS = 1.2 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 12.8, fm = 16.1, vds = 18.0 }
+max_bends = { ul = 3, fm = 3, vds = 1 }
+raw = "VdS = 1.5 m x 12; add 2.3 m with reducer"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 13.1, fm = 18.7, vds = 21.6 }
+max_bends = { ul = 3, fm = 4, vds = 1 }
+raw = "VdS = 1.8 m x 12; add 2.3 m with reducer"
+
+[model.source]
+url = "https://www.tycoaquamist.com/uploads/media/TFP720_12_2020_v2.pdf"
+retrieved = "2026-11-17"
+document = "Tyco TFP720 'FASTFLEX Model YN25, YB25, and YB28 Flexible Sprinkler Hose', December 2020, v2"
+page = "pp. 5-6"
+notes = "UL, FM and VdS."
+
+# ---------------------------------------------------------------------------
+# Tyco FH-1A flexible hose (TFP726) — supersedes TYFH-T / TYFH-O
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "fh1a-braided-dn15"
+name = "Tyco FH-1A braided flexible hose, 1/2 in NPT outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 5.5, fm = 6.9 }
+max_bends = { ul = 3, fm = 1 }
+raw = "UL 150 mm min bend radius; FM 300 mm min bend radius"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 7.0, fm = 10.5 }
+max_bends = { ul = 5, fm = 2 }
+raw = ""
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 8.8, fm = 12.5 }
+max_bends = { ul = 7, fm = 3 }
+raw = ""
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 11.9, fm = 15.3 }
+max_bends = { ul = 9, fm = 4 }
+raw = ""
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 15.2, fm = 17.8 }
+max_bends = { ul = 12, fm = 4 }
+raw = ""
+
+[model.source]
+url = "https://docs.johnsoncontrols.com/tycofire/api/khub/documents/lpEzZ8uwHEdWxj3XVjN43Q/content"
+retrieved = "2026-11-17"
+document = "Tyco TFP726 'Model FH-1A Flexible Hose', May 2025"
+page = "pp. 2-3, Table A (UL) and Table B (FM)"
+notes = "UL Listed and FM Approved. Equivalent length of DN25 Schedule 40 steel pipe, C=120. UL data at 150 mm min bend radius, FM data at 300 mm min bend radius. Part numbers TYFH-T-1-xxxxA."
+
+[[model]]
+id = "fh1a-braided-dn20"
+name = "Tyco FH-1A braided flexible hose, 3/4 in NPT outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 6.1, fm = 4.8 }
+max_bends = { ul = 3, fm = 1 }
+raw = ""
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 7.3, fm = 8.2 }
+max_bends = { ul = 5, fm = 2 }
+raw = ""
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 9.4, fm = 10.6 }
+max_bends = { ul = 7, fm = 3 }
+raw = ""
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 12.2, fm = 13.5 }
+max_bends = { ul = 9, fm = 4 }
+raw = ""
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 21.3, fm = 16.2 }
+max_bends = { ul = 12, fm = 4 }
+raw = "UL 1800 mm value prints 21.3 m (69.9 ft), notably above the 1500 mm value"
+
+[model.source]
+url = "https://docs.johnsoncontrols.com/tycofire/api/khub/documents/lpEzZ8uwHEdWxj3XVjN43Q/content"
+retrieved = "2026-11-17"
+document = "Tyco TFP726 'Model FH-1A Flexible Hose', May 2025"
+page = "pp. 2-3, Table A (UL) and Table B (FM)"
+notes = "UL and FM. Part numbers TYFH-T-3-xxxxA."
+
+[[model]]
+id = "fh1a-unbraided-dn15"
+name = "Tyco FH-1A unbraided flexible hose, 1/2 in NPT outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 9.8 }
+max_bends = 2
+raw = ""
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 16.8 }
+max_bends = 3
+raw = ""
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 19.5 }
+max_bends = 3
+raw = ""
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 22.9 }
+max_bends = 3
+raw = ""
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 24.7 }
+max_bends = 3
+raw = ""
+
+[model.source]
+url = "https://docs.johnsoncontrols.com/tycofire/api/khub/documents/lpEzZ8uwHEdWxj3XVjN43Q/content"
+retrieved = "2026-11-17"
+document = "Tyco TFP726 'Model FH-1A Flexible Hose', May 2025"
+page = "p. 2, Table A (UL)"
+notes = "UL only for the unbraided version. Part numbers TYFH-O-1-xxxxA."
+
+[[model]]
+id = "fh1a-unbraided-dn20"
+name = "Tyco FH-1A unbraided flexible hose, 3/4 in NPT outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { ul = 9.4 }
+max_bends = 2
+raw = ""
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { ul = 15.2 }
+max_bends = 3
+raw = ""
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { ul = 17.4 }
+max_bends = 3
+raw = ""
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { ul = 20.7 }
+max_bends = 3
+raw = ""
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 24.1 }
+max_bends = 3
+raw = ""
+
+[model.source]
+url = "https://docs.johnsoncontrols.com/tycofire/api/khub/documents/lpEzZ8uwHEdWxj3XVjN43Q/content"
+retrieved = "2026-11-17"
+document = "Tyco TFP726 'Model FH-1A Flexible Hose', May 2025"
+page = "p. 2, Table A (UL)"
+notes = "UL only. Part numbers TYFH-O-3-xxxxA."

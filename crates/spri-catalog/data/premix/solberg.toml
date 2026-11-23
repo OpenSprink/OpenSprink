@@ -1,0 +1,30 @@
+# Open foam-premix data: Solberg (Perimeter Solutions), transcribed from the
+# public ARCTIC 3% AFFF data sheet. Density and kinematic viscosity are printed
+# as ranges; both bounds are kept.
+schema = 1
+manufacturer = "Solberg"
+
+[[product]]
+name = "ARCTIC 3% AFFF Foam Concentrate"
+concentrate_type = "aqueous film-forming foam (AFFF)"
+mixing_ratio_percent = 3.0
+mixing_ratio_note = "3 parts concentrate to 97 parts water"
+density_kg_m3 = 1024.5
+density_min_kg_m3 = 1004.0
+density_max_kg_m3 = 1045.0
+density_temperature_c = 25.0
+density_note = "specific gravity 1.004–1.045 at 25 °C; 1024.5 kg/m³ is the midpoint, not a published single value"
+viscosity_basis = "kinematic"
+viscosity_newtonian = true
+viscosity_note = "2.0–6.0 cSt at 25 °C (Cannon–Fenske)"
+viscosity_temperature_c = [25.0]
+kinematic_viscosity_mm2_s_min = 2.0
+kinematic_viscosity_mm2_s_max = 6.0
+
+[product.source]
+url = "https://www.perimeter-solutions.com/wp-content/uploads/2025/07/SOLB_Arctic3_201501-A4.pdf"
+retrieved = "2026-11-12"
+document = "SOLBERG ARCTIC 3% AFFF Foam Concentrate — technical data sheet"
+revision = "F-201501-A4 (2015)"
+method = "table"
+table = "Typical physical properties at 77 °F (25 °C)"

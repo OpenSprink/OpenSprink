@@ -1,0 +1,31 @@
+{
+ "id": "nfpa_03_sprinkler_sidewall",
+ "library": "nfpa",
+ "description": "Sidewall sprinkler",
+ "insertion": "(0,0) = centre of the sprinkler head; a dashed screened line marks the branch/piping it attaches to",
+ "primitives": [
+  {
+   "polyline": [
+    [
+     -0.4444,
+     0.505
+    ],
+    [
+     0.4444,
+     0.505
+    ],
+    [
+     0.0,
+     -0.0404
+    ]
+   ],
+   "closed": true
+  }
+ ],
+ "context": "on_branch",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "attach": [
+  0,
+  0
+ ]
+}

@@ -1,0 +1,58 @@
+# Equivalent-length table 04: FM DS 3-0 Tab 12(a) / C 120 - steel Schedule 40
+#
+# Source (fitting values): FM Global Data Sheet 3-0, edition 2010-03,
+#   table 12(a). Retrieved 2026-11-12 from https://www.fm.com/FMAApi/data/ApprovalStandardsDownload?itemId=%7b09F5A114-C4E1-4E07-97C0-9A28F317604F%7d
+#   FM Global Property Loss Prevention Data Sheet 3-0, "Hydraulics of Fire Protection Systems", 2010-03, Table
+#   12(a) "Equivalent Pipe Length Table, m (C=120)", pp. 60-61. Column mapping: T_ = "Standard Tee or Cross-Flow
+#   Turned 90 deg"; B_ = "90 deg Straight Flanged (Note 2) or Medium Sweep Elbow (Note 3), or Tee Reduced 1/4";
+#   W_ = "Standard Screwed Elbow or Run of Tee Reduced 1/2" (Table 12(a) prints no B_ value at DN 20/25/32: those
+#   B_ cells take the W_ value, not the 45-degree column); S_ = "Gate Valve % Open - 100"; K_ = "Swing Check
+#   Alarm Check or Dry Pipe Valve". FM has no wet/dry/deluge valve columns; N_/R_/P_ come from the
+#   Minimax NMX/TMX/FSX product sheets (data/valves/minimax.toml), 0 where the product is not published;
+#   deluge DN150 = BERMAD 400E 27.4 m (data/valves/bermad.toml).
+#   Inner diameters: ASME B36.10M Schedule 40, ID = OD - 2*wall (Table 1 of the
+#   standard; publisher page
+#   https://www.asme.org/codes-standards/find-codes-standards/welded-and-seamless-wrought-steel-pipe).
+# Units: m (equivalent lengths), mm (inner diameter).
+#
+# Column order of each row:
+#   dn, inner_diameter_mm, tee_m, elbow_welded_m, elbow_m,
+#   gate_m, check_m, wet_alarm_m, dry_alarm_m, deluge_m
+
+id = 4
+slug = "fm_ds3_0_table12a_sch40"
+name = "FM DS 3-0 Tab 12(a) / C 120 - steel Schedule 40"
+material = "Steel Schedule 40"
+standard = "FM Global Data Sheet 3-0"
+edition = "2010-03"
+table = "12(a)"
+source_url = "https://www.fm.com/FMAApi/data/ApprovalStandardsDownload?itemId=%7b09F5A114-C4E1-4E07-97C0-9A28F317604F%7d"
+retrieved = "2026-11-12"
+units = "m"
+c_factor = 120
+base_c = 120
+dn_semantics = "DN (nominal diameter, mm)"
+columns = ["dn", "inner_diameter_mm", "tee_m", "elbow_welded_m",
+           "elbow_m", "gate_m", "check_m", "wet_alarm_m",
+           "dry_alarm_m", "deluge_m"]
+rows = [
+    [20, 20.96, 1.2, 0.6, 0.6, 0, 2.1, 0, 0, 0],
+    [25, 26.64, 1.5, 0.6, 0.6, 0, 2.4, 0, 0, 0],
+    [32, 35.08, 1.8, 0.9, 0.9, 0, 3.7, 0, 0, 0],
+    [40, 40.94, 2.4, 0.9, 1.2, 0, 4.6, 0, 0, 0],
+    [50, 52.48, 3, 1.2, 1.5, 0.3, 5.5, 0, 0, 3.1],
+    [65, 62.68, 3.7, 1.5, 1.8, 0.3, 7, 0, 0, 0],
+    [80, 77.92, 4.6, 1.8, 2.1, 0.3, 8.5, 4.6, 7.3, 7.1],
+    [90, 90.12, 5.2, 1.8, 2.4, 0.3, 9.4, 0, 0, 0],
+    [100, 102.26, 6.1, 2.4, 3, 0.6, 10.1, 5.4, 7.89, 12],
+    [125, 128.2, 7.6, 3, 3.7, 0.6, 17.7, 0, 0, 0],
+    [150, 154.08, 9.1, 3.7, 4.3, 0.9, 20.4, 9.6, 11.59, 27.4],
+    [200, 202.74, 10.7, 4.9, 5.5, 1.2, 22.9, 11.2, 0, 0],
+    [250, 254.56, 15.2, 5.8, 6.7, 1.5, 28, 0, 0, 0],
+    [300, 303.23, 18.3, 6.7, 8.2, 1.8, 30.1, 0, 0, 0],
+    [350, 333.34, 20.4, 7.9, 0, 2.1, 38.1, 0, 0, 0],
+    [400, 381, 23.8, 9.1, 0, 2.4, 44.2, 0, 0, 0],
+    [450, 428.66, 27.1, 10.3, 0, 2.7, 50, 0, 0, 0],
+    [500, 477.82, 30.2, 11.6, 0, 3, 61, 0, 0, 0],
+    [600, 574.65, 36.6, 13.7, 0, 3.7, 67, 0, 0, 0],
+]

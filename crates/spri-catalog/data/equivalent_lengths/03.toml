@@ -1,0 +1,50 @@
+# Equivalent-length table 03: FM, EN pipe - VdS CEA 4001 fittings / C 120
+#
+# Source (fitting values): FM Global / VdS CEA 4001, edition 2010-11 (04) / FM DS 3-0 (2010-03),
+#   VdS equivalent-length table. Published by VdS Schadenverhütung GmbH, https://shop.vds.de/publikation/vds-cea-4001
+#   VdS CEA 4001:2010-11 (04), equivalent-length table ("Aequivalentlaenge von Formstuecken und
+#   Ventilen", C=120). Printed columns DN 20-250; DN125 is not printed and is linearly interpolated per footnote
+#   1. T_ = "Standard-T- oder Kreuzstueck verschraubt (Stroemung durch Abzweig)"; B_ = "90 Grad geschweisster
+#   Bogen (r/d = 1,5)"; W_ = "90 Grad Gewindebogen (Standard)"; S_ = "Schieberventil - Durchgang"; K_ =
+#   "Alarmventil oder Rueckschlagklappe (Tellerventil)". The VdS table has no separate wet/dry/deluge valve columns:
+#   N_/R_/P_ come from the Minimax NMX/TMX/FSX product sheets (data/valves/minimax.toml); a size the
+#   manufacturer does not publish is 0; deluge DN150 = BERMAD 400E 27.4 m (data/valves/bermad.toml). The printed 45-degree
+#   threaded elbow row is not part of our 11-column model.
+#   The fittings are the VdS table values, applied to EN pipe. Inner diameters: EN 10255 medium (DN20-DN50) and EN 10220 seamless (DN65-DN250),
+#   Sikla 2019-10.
+# Units: m (equivalent lengths), mm (inner diameter).
+#
+# Column order of each row:
+#   dn, inner_diameter_mm, tee_m, elbow_welded_m, elbow_m,
+#   gate_m, check_m, wet_alarm_m, dry_alarm_m, deluge_m
+
+id = 3
+slug = "fm_en10220_vds_fittings"
+name = "FM, EN pipe - VdS CEA 4001 fittings / C 120"
+material = "Steel welded"
+standard = "FM Global / VdS CEA 4001"
+edition = "2010-11 (04) / FM DS 3-0 (2010-03)"
+table = "VdS equivalent-length table"
+source_url = "https://shop.vds.de/publikation/vds-cea-4001"
+retrieved = "2026-11-12"
+units = "m"
+c_factor = 120
+base_c = 120
+dn_semantics = "DN (nominal diameter, mm)"
+columns = ["dn", "inner_diameter_mm", "tee_m", "elbow_welded_m",
+           "elbow_m", "gate_m", "check_m", "wet_alarm_m",
+           "dry_alarm_m", "deluge_m"]
+rows = [
+    [20, 21.6, 1.25, 0.3, 0.63, 0, 0, 0, 0, 0],
+    [25, 27.2, 1.54, 0.36, 0.77, 0, 0, 0, 0, 0],
+    [32, 35.9, 2.13, 0.49, 1.04, 0, 0, 0, 0, 0],
+    [40, 41.8, 2.44, 0.56, 1.22, 0, 0, 0, 0, 0],
+    [50, 53, 2.91, 0.69, 1.46, 0.38, 2.42, 0, 0, 3.1],
+    [65, 70.3, 3.81, 0.88, 1.89, 0.51, 3.18, 0, 0, 0],
+    [80, 82.5, 4.75, 1.1, 2.37, 0.63, 3.94, 4.6, 7.3, 7.1],
+    [100, 107.1, 6.1, 1.43, 3.04, 0.81, 5.07, 5.4, 7.89, 12],
+    [125, 131.7, 7.36, 1.72, 3.67, 0.97, 6.12, 0, 0, 0],
+    [150, 159.3, 8.61, 2, 4.3, 1.13, 7.17, 9.6, 11.59, 27.4],
+    [200, 207.3, 11.34, 2.64, 5.67, 1.5, 9.4, 11.2, 0, 0],
+    [250, 260.4, 14.85, 3.35, 7.42, 1.97, 12.3, 0, 0, 0],
+]

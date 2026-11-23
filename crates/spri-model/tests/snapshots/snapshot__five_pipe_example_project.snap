@@ -1,0 +1,406 @@
+---
+source: crates/spri-model/tests/snapshot.rs
+expression: project
+---
+{
+  "schema_version": 2,
+  "header": {
+    "project_number": "EX-0001",
+    "operator": "Example Betreiber GmbH",
+    "street": "Musterstraße 1",
+    "city": "12345 Musterstadt",
+    "object_name": "Logistikzentrum",
+    "building_name": "Halle A",
+    "date": "05.11.26",
+    "clerk": "Muster",
+    "storage_type": "Regal",
+    "storage_class": "BG 4.X",
+    "storage_ceiling_height_m": 0.0,
+    "storage_height_m": 0.0,
+    "standard": "VdS CEA 4001",
+    "hazard_class": "mittlere Gefahr",
+    "design_density_mm_min": 10.0,
+    "design_area_m2": 260.0,
+    "design_duration_min": 60.0,
+    "hose_allowance_l_min": 400.0,
+    "c_value_default": 120.0,
+    "pipe_standard": "DIN 2448/2458",
+    "fluid_name": "Water",
+    "fluid_density": 1000.0,
+    "fluid_viscosity": 0.000001565800488013029,
+    "friction_method": "HazenWilliams",
+    "default_roughness": null,
+    "foam": null,
+    "limit_flow_l_min": 0.0,
+    "reducer_equivalent_length_m": 0.0,
+    "foam_enabled": false,
+    "untested_methods_accepted": false
+  },
+  "network": {
+    "nodes": {
+      "00000000-0000-0000-0000-000000001000": {
+        "id": "00000000-0000-0000-0000-000000001000",
+        "number": "K0",
+        "label": "",
+        "position": [
+          0.0,
+          0.0,
+          3.5
+        ],
+        "elevation": 3.5,
+        "floor": "EG",
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000001001": {
+        "id": "00000000-0000-0000-0000-000000001001",
+        "number": "K1",
+        "label": "",
+        "position": [
+          4.5,
+          0.0,
+          3.5
+        ],
+        "elevation": 3.5,
+        "floor": "EG",
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000001002": {
+        "id": "00000000-0000-0000-0000-000000001002",
+        "number": "K2",
+        "label": "",
+        "position": [
+          12.5,
+          0.0,
+          3.5
+        ],
+        "elevation": 3.5,
+        "floor": "EG",
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000001003": {
+        "id": "00000000-0000-0000-0000-000000001003",
+        "number": "K3",
+        "label": "",
+        "position": [
+          8.0,
+          6.0,
+          3.5
+        ],
+        "elevation": 3.5,
+        "floor": "EG",
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000001004": {
+        "id": "00000000-0000-0000-0000-000000001004",
+        "number": "K4",
+        "label": "",
+        "position": [
+          8.0,
+          6.0,
+          3.5
+        ],
+        "elevation": 6.5,
+        "floor": "EG",
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000001005": {
+        "id": "00000000-0000-0000-0000-000000001005",
+        "number": "K5",
+        "label": "",
+        "position": null,
+        "elevation": 6.5,
+        "floor": null,
+        "geometry_source": {
+          "RuleGenerated": "branch-offset"
+        }
+      }
+    },
+    "pipes": {
+      "00000000-0000-0000-0000-000000002001": {
+        "id": "00000000-0000-0000-0000-000000002001",
+        "number": "Z1",
+        "label": "",
+        "from": "00000000-0000-0000-0000-000000001000",
+        "to": "00000000-0000-0000-0000-000000001001",
+        "role": "Zuleitung",
+        "nominal_dn": 100,
+        "length": 4.5,
+        "fittings": [],
+        "extra_equivalent_length": 0.0,
+        "reducer_equivalent_length": 0.0,
+        "c_factor": null,
+        "roughness": null,
+        "material": "seamless",
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000002002": {
+        "id": "00000000-0000-0000-0000-000000002002",
+        "number": "H1",
+        "label": "",
+        "from": "00000000-0000-0000-0000-000000001001",
+        "to": "00000000-0000-0000-0000-000000001002",
+        "role": "Hauptverteilerleitung",
+        "nominal_dn": 80,
+        "length": 8.0,
+        "fittings": [
+          {
+            "kind": "TStueck",
+            "count": 1
+          },
+          {
+            "kind": "Bogen",
+            "count": 2
+          }
+        ],
+        "extra_equivalent_length": 0.5,
+        "reducer_equivalent_length": 0.0,
+        "c_factor": 120.0,
+        "roughness": null,
+        "material": null,
+        "geometry_source": "Stored"
+      },
+      "00000000-0000-0000-0000-000000002003": {
+        "id": "00000000-0000-0000-0000-000000002003",
+        "number": "V1",
+        "label": "",
+        "from": "00000000-0000-0000-0000-000000001001",
+        "to": "00000000-0000-0000-0000-000000001003",
+        "role": "Verteilerleitung",
+        "nominal_dn": 65,
+        "length": 7.2,
+        "fittings": [
+          {
+            "kind": "Bogen",
+            "count": 4
+          }
+        ],
+        "extra_equivalent_length": 0.0,
+        "reducer_equivalent_length": 0.0,
+        "c_factor": null,
+        "roughness": null,
+        "material": null,
+        "geometry_source": "Synthesized"
+      },
+      "00000000-0000-0000-0000-000000002004": {
+        "id": "00000000-0000-0000-0000-000000002004",
+        "number": "R1.1",
+        "label": "",
+        "from": "00000000-0000-0000-0000-000000001003",
+        "to": "00000000-0000-0000-0000-000000001005",
+        "role": "Strangrohr",
+        "nominal_dn": 32,
+        "length": 3.0,
+        "fittings": [
+          {
+            "kind": "Schieber",
+            "count": 1
+          }
+        ],
+        "extra_equivalent_length": 0.0,
+        "reducer_equivalent_length": 0.0,
+        "c_factor": null,
+        "roughness": null,
+        "material": null,
+        "geometry_source": {
+          "RuleGenerated": "arm-over"
+        }
+      },
+      "00000000-0000-0000-0000-000000002005": {
+        "id": "00000000-0000-0000-0000-000000002005",
+        "number": "F1",
+        "label": "",
+        "from": "00000000-0000-0000-0000-000000001004",
+        "to": "00000000-0000-0000-0000-000000001002",
+        "role": "FallSteigrohr",
+        "nominal_dn": 50,
+        "length": 9.5,
+        "fittings": [],
+        "extra_equivalent_length": 0.0,
+        "reducer_equivalent_length": 0.0,
+        "c_factor": null,
+        "roughness": null,
+        "material": null,
+        "geometry_source": "Stored"
+      }
+    },
+    "emitters": {
+      "00000000-0000-0000-0000-000000003001": {
+        "id": "00000000-0000-0000-0000-000000003001",
+        "number": "S1",
+        "label": "Sprinkler S1 Produktion",
+        "kind": "Sprinkler",
+        "node": "00000000-0000-0000-0000-000000001005",
+        "k_factor": {
+          "k_si": 0.000004216370213557839,
+          "exponent": 0.5
+        },
+        "min_pressure": 50000.0,
+        "min_flow": 0.0,
+        "coverage_area_m2": 10.0,
+        "design_area": "00000000-0000-0000-0000-000000007001",
+        "catalog_ref": null,
+        "type_name": "Sprinkler S1 Produktion",
+        "connection": null
+      },
+      "00000000-0000-0000-0000-000000003002": {
+        "id": "00000000-0000-0000-0000-000000003002",
+        "number": "S2",
+        "label": "",
+        "kind": "Sprinkler",
+        "node": "00000000-0000-0000-0000-000000001004",
+        "k_factor": {
+          "k_si": 0.000004216370213557839,
+          "exponent": 0.5
+        },
+        "min_pressure": null,
+        "min_flow": 0.0,
+        "coverage_area_m2": 10.0,
+        "design_area": "00000000-0000-0000-0000-000000007001",
+        "catalog_ref": null,
+        "type_name": null,
+        "connection": null
+      }
+    },
+    "pumps": {
+      "00000000-0000-0000-0000-000000005001": {
+        "id": "00000000-0000-0000-0000-000000005001",
+        "number": "P1",
+        "label": "Feuerlöschpumpe",
+        "node": "00000000-0000-0000-0000-000000001000",
+        "curve": [
+          {
+            "flow": 0.0,
+            "head_m": 70.0
+          },
+          {
+            "flow": 0.025,
+            "head_m": 45.0
+          }
+        ],
+        "speed": 1.0,
+        "catalog_ref": null
+      }
+    },
+    "supplies": {
+      "00000000-0000-0000-0000-000000004001": {
+        "id": "00000000-0000-0000-0000-000000004001",
+        "number": "E0",
+        "label": "",
+        "node": "00000000-0000-0000-0000-000000001000",
+        "kind": {
+          "Curve": [
+            {
+              "flow": 0.0,
+              "pressure": 650000.0
+            },
+            {
+              "flow": 0.025,
+              "pressure": 400000.0
+            }
+          ]
+        }
+      }
+    },
+    "valves": {
+      "00000000-0000-0000-0000-000000006001": {
+        "id": "00000000-0000-0000-0000-000000006001",
+        "number": "AV1",
+        "label": "",
+        "kind": "WetAlarm",
+        "from": "00000000-0000-0000-0000-000000001000",
+        "to": "00000000-0000-0000-0000-000000001001",
+        "catalog_ref": "seamless.N_",
+        "equivalent_length_m": null,
+        "use_table": true
+      }
+    }
+  },
+  "design_areas": [
+    {
+      "id": "00000000-0000-0000-0000-000000007001",
+      "number": "Deckenschutz",
+      "label": "",
+      "members": [
+        "00000000-0000-0000-0000-000000003001",
+        "00000000-0000-0000-0000-000000003002"
+      ],
+      "target_density_mm_min": 10.0,
+      "area_m2": 260.0,
+      "storage_height_m": 0.0,
+      "max_protection_area_m2": 9.0,
+      "sprinkler_count": 36,
+      "additional_sprinkler_count": 0,
+      "hydrant_count": 0,
+      "floor_count": 1,
+      "max_spacing_m": 3.0,
+      "column": "Ceiling",
+      "hydraulic_sprinkler_count": 0
+    }
+  ],
+  "results": {
+    "node": {
+      "00000000-0000-0000-0000-000000001000": {
+        "pressure": 620000.0,
+        "velocity_pressure": null,
+        "head_m": 66.5,
+        "connected": true
+      },
+      "00000000-0000-0000-0000-000000001005": {
+        "pressure": 120000.0,
+        "velocity_pressure": 8000.0,
+        "head_m": 17.8,
+        "connected": true
+      }
+    },
+    "pipe": {
+      "00000000-0000-0000-0000-000000002004": {
+        "flow": 0.018856666666666667,
+        "velocity_m_s": 3.12,
+        "friction_loss": 42000.0,
+        "static_loss": 9800.0,
+        "total_loss": 51800.0
+      }
+    },
+    "emitter": {
+      "00000000-0000-0000-0000-000000003001": {
+        "flow": 0.018856666666666667,
+        "pressure": 120000.0,
+        "connected": true
+      }
+    },
+    "summary": {
+      "total_demand": 0.037713333333333335,
+      "total_supply": 0.03783333333333333,
+      "min_node_pressure": 120000.0,
+      "max_node_pressure": 620000.0,
+      "iterations": 7,
+      "converged": true
+    },
+    "warnings": [
+      {
+        "code": "velocity-high",
+        "message": "pipe R1.1 velocity 3.12 m/s exceeds 5 m/s? no — under limit; example warning"
+      }
+    ],
+    "settings_fingerprint": "compat=Classic2009;c=120;hw=6.05e5"
+  },
+  "legacy": {
+    "spr.gridLimits": {
+      "floors": 1,
+      "grid": 12000.0,
+      "maxArea": 500.0,
+      "minDensity": 10.0
+    },
+    "spr.outputConfig": {
+      "flags": [
+        2
+      ],
+      "names": [
+        "Projektdaten und Ergebnisse"
+      ]
+    }
+  },
+  "tables": {
+    "schema_version": 1
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "spri-design"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+spri-model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+spri-calc = { workspace = true, features = ["test-support"] }
+spri-catalog.workspace = true
+approx.workspace = true

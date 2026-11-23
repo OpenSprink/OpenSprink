@@ -1,0 +1,16 @@
+[package]
+name = "spri-hydraulics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Open Sprink: hydraulic solver (global gradient algorithm) and loss laws"
+
+[dependencies]
+thiserror.workspace = true
+faer.workspace = true
+
+[dev-dependencies]
+approx.workspace = true
+proptest.workspace = true
+insta.workspace = true

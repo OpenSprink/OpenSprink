@@ -1,0 +1,28 @@
+# Open foam-premix data: Dafo Fomtec, transcribed from the public Enviro USP
+# technical data sheet. The sheet publishes a full dynamic-viscosity flow curve
+# at 20 °C and 5 °C; every point is kept.
+schema = 1
+manufacturer = "Fomtec"
+
+[[product]]
+name = "Fomtec Enviro USP"
+concentrate_type = "synthetic fluorine-free foam (SFFF)"
+mixing_ratio_percent = 3.0
+mixing_ratio_note = "3 % for sprinkler systems; 2 % with fresh water for low/medium/high expansion"
+density_kg_m3 = 1040.0
+density_temperature_c = 20.0
+density_note = "1.04 ± 0.01 g/ml at 20 °C"
+viscosity_basis = "dynamic"
+viscosity_newtonian = false
+viscosity_note = "Brookfield RST flow curve, 20 °C and 5 °C, mean + three standard deviations"
+viscosity_temperature_c = [20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]
+viscosity_shear_rate_1_s = [10.7, 21.5, 53.7, 107.4, 214.8, 375.0, 537.0, 1074.0, 1611.0, 2148.0, 2792.2, 10.7, 21.5, 53.7, 107.4, 214.8, 375.0, 537.0, 1074.0, 1611.0, 2148.0, 2792.2]
+viscosity_pa_s = [3.728, 1.939, 0.903, 0.542, 0.329, 0.226, 0.177, 0.145, 0.086, 0.070, 0.088, 3.505, 1.884, 0.884, 0.514, 0.312, 0.220, 0.182, 0.142, 0.097, 0.082, 0.117]
+
+[product.source]
+url = "https://www.fomtec.com/wp-content/uploads/2022/04/TDS-Fomtec-Enviro-USP.pdf"
+retrieved = "2026-11-12"
+document = "Fomtec Enviro USP — technical data sheet, viscosity flow curves"
+revision = "Revised 2022-02-08"
+method = "table"
+table = "Viscosity data – flow curves"

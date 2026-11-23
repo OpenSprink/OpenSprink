@@ -1,0 +1,32 @@
+{
+ "id": "std_04_riser_vertical_pipe",
+ "library": "standard",
+ "description": "Riser / vertical pipe (circle with a vertical stroke)",
+ "name_de": "Steigleitung (Kreis mit senkrechtem Strich)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_riser",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "filled": false
+  },
+  {
+   "line": [
+    0.0,
+    -0.75,
+    0.0,
+    0.75
+   ]
+  }
+ ]
+}

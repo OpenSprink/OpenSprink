@@ -1,0 +1,405 @@
+# Flexible sprinkler hoses — Reliable RASCOFLEX
+#
+# Source: Reliable Automatic Sprinkler Co. RASCOFLEX flexible sprinkler hose
+# specification sheet P/N 9999970510 (9/2017) and technical/installation
+# instruction R0029B.
+#
+# RASCOFLEX is made in a braided and an unbraided version.  UL and FM publish
+# different values for the two constructions; LPCB publishes one table per
+# construction without splitting by outlet size.  FM additionally splits by
+# outlet fitting type (straight reducer vs. 90 degree elbow).
+#
+# The UL/FM tables use imperial nominal lengths (24/31/40/48/60/72 in); the
+# LPCB table uses metric assembly lengths (700/1000/1200/1500/1800 mm), which
+# are not the same physical lengths, hence separate models.
+
+schema_version = 1
+manufacturer = "Reliable"
+
+# ---------------------------------------------------------------------------
+# Braided hose — UL and FM (straight reducer)
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "rascoflex-braided-dn15-straight"
+name = "RASCOFLEX braided, DN15 (1/2 in) outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 3.0, fm = 2.9 }
+max_bends = { ul = 2, fm = 1 }
+raw = "UL 10 ft (3 m); FM 9.7 ft (2.9 m)"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 4.3, fm = 3.8 }
+max_bends = { ul = 3, fm = 2 }
+raw = "UL 14 ft (4.3 m); FM 12.4 ft (3.8 m)"
+
+[[model.length]]
+length_mm = 1020
+equivalent_length_m = { ul = 6.4, fm = 4.8 }
+max_bends = { ul = 4, fm = 2 }
+raw = "UL 21 ft (6.4 m); FM 15.9 ft (4.8 m)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 7.3, fm = 5.8 }
+max_bends = { ul = 4, fm = 3 }
+raw = "UL 24 ft (7.3 m); FM 19.0 ft (5.8 m)"
+
+[[model.length]]
+length_mm = 1520
+equivalent_length_m = { ul = 7.6, fm = 7.2 }
+max_bends = { ul = 4, fm = 4 }
+raw = "UL 25 ft (7.6 m); FM 23.7 ft (7.2 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 11.0, fm = 8.6 }
+max_bends = { ul = 5, fm = 4 }
+raw = "UL 36 ft (11 m); FM 28.4 ft (8.6 m)"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/RASCOflex_Americas_SpecSheet.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Flexible Sprinkler Hose specification sheet, P/N 9999970510 (9/2017)"
+page = "p. 2 (UL braided friction loss), p. 3 (FM braided friction loss)"
+notes = "UL table: 3 in/76 mm max bend radius, 175 psi; FM table: 7 in/178 mm max bend radius, 200 psi, K5.6 for 1/2 in reducer. Standards as printed: 'UL' (UL 2443, NFPA 13/13D/13R) and 'FM' (FM 1637)."
+
+[[model]]
+id = "rascoflex-braided-dn20-straight"
+name = "RASCOFLEX braided, DN20 (3/4 in) outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 4.0, fm = 3.0 }
+max_bends = { ul = 2, fm = 1 }
+raw = "UL 13 ft (4 m); FM 9.9 ft (3 m)"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 3.9, fm = 4.1 }
+max_bends = { ul = 3, fm = 2 }
+raw = "UL prints 16 ft (3.9 m) - the two printed figures disagree (16 ft = 4.88 m); FM 13.7 ft (4.1 m)"
+
+[[model.length]]
+length_mm = 1020
+equivalent_length_m = { ul = 7.0, fm = 5.6 }
+max_bends = { ul = 4, fm = 2 }
+raw = "UL 23 ft (7 m); FM 18.5 ft (5.6 m)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 7.9, fm = 6.9 }
+max_bends = { ul = 4, fm = 3 }
+raw = "UL 26 ft (7.9 m); FM 22.7 ft (6.9 m)"
+
+[[model.length]]
+length_mm = 1520
+equivalent_length_m = { ul = 9.1, fm = 8.8 }
+max_bends = { ul = 4, fm = 4 }
+raw = "UL 30 ft (9.1 m); FM 29.1 ft (8.8 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 10.1, fm = 10.8 }
+max_bends = { ul = 5, fm = 4 }
+raw = "UL 33 ft (10.1 m); FM 35.5 ft (10.8 m)"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/RASCOflex_Americas_SpecSheet.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Flexible Sprinkler Hose specification sheet, P/N 9999970510 (9/2017)"
+page = "p. 2 (UL braided), p. 3 (FM braided)"
+notes = "UL/FM. FM K14.0 for 3/4 in reducer. UL 790 mm row prints 16 ft and 3.9 m, which are inconsistent; 3.9 m recorded as printed."
+
+# ---------------------------------------------------------------------------
+# Braided hose — FM 90 degree elbow outlet
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "rascoflex-braided-dn15-elbow"
+name = "RASCOFLEX braided, DN15 (1/2 in) outlet, 90 degree elbow"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { fm = 3.5 }
+max_bends = 0
+raw = "11.5 ft (3.5 m)"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { fm = 4.8 }
+max_bends = 2
+raw = "15.8 ft (4.8 m)"
+
+[[model.length]]
+length_mm = 1020
+equivalent_length_m = { fm = 6.6 }
+max_bends = 2
+raw = "21.6 ft (6.6 m)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 7.9 }
+max_bends = 3
+raw = "25.9 ft (7.9 m)"
+
+[[model.length]]
+length_mm = 1520
+equivalent_length_m = { fm = 10.0 }
+max_bends = 4
+raw = "33.1 ft (10 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 12.3 }
+max_bends = 4
+raw = "40.4 ft (12.3 m)"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/RASCOflex_Americas_SpecSheet.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Flexible Sprinkler Hose specification sheet, P/N 9999970510 (9/2017)"
+page = "p. 3 (FM braided friction loss, '90° Elbow' rows)"
+notes = "FM only. The elbow outlet itself counts as the bend, hence 0 additional 90 degree bends for the 610 mm length."
+
+[[model]]
+id = "rascoflex-braided-dn20-elbow"
+name = "RASCOFLEX braided, DN20 (3/4 in) outlet, 90 degree elbow"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { fm = 3.1 }
+max_bends = 0
+raw = "10.2 ft (3.1 m)"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { fm = 4.4 }
+max_bends = 2
+raw = "14.5 ft (4.4 m)"
+
+[[model.length]]
+length_mm = 1020
+equivalent_length_m = { fm = 6.0 }
+max_bends = 2
+raw = "20 ft (6 m)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 7.5 }
+max_bends = 3
+raw = "24.8 ft (7.5 m)"
+
+[[model.length]]
+length_mm = 1520
+equivalent_length_m = { fm = 9.8 }
+max_bends = 4
+raw = "32.2 ft (9.8 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 12.0 }
+max_bends = 4
+raw = "39.5 ft (12 m)"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/RASCOflex_Americas_SpecSheet.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Flexible Sprinkler Hose specification sheet, P/N 9999970510 (9/2017)"
+page = "p. 3 (FM braided friction loss, '90° Elbow' rows)"
+notes = "FM only. K14.0 for 3/4 in reducer."
+
+# ---------------------------------------------------------------------------
+# Unbraided hose — UL
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "rascoflex-unbraided-dn15"
+name = "RASCOFLEX unbraided, DN15 (1/2 in) outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 6.4 }
+max_bends = 2
+raw = "21 ft (6.4 m)"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 8.5 }
+max_bends = 2
+raw = "28 ft (8.5 m)"
+
+[[model.length]]
+length_mm = 1020
+equivalent_length_m = { ul = 12.5 }
+max_bends = 3
+raw = "45 ft (12.5 m)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 16.1 }
+max_bends = 3
+raw = "53 ft (16.1 m)"
+
+[[model.length]]
+length_mm = 1520
+equivalent_length_m = { ul = 18.6 }
+max_bends = 3
+raw = "61 ft (18.6 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 19.8 }
+max_bends = 3
+raw = "65 ft (19.8 m)"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/RASCOflex_Americas_SpecSheet.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Flexible Sprinkler Hose specification sheet, P/N 9999970510 (9/2017)"
+page = "p. 3 (UL unbraided friction loss)"
+notes = "UL only. 4 in/102 mm max bend radius. NFPA 13/13D/13R, UL 2443."
+
+[[model]]
+id = "rascoflex-unbraided-dn20"
+name = "RASCOFLEX unbraided, DN20 (3/4 in) outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 8.8 }
+max_bends = 2
+raw = "29 ft (8.8 m)"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 9.7 }
+max_bends = 2
+raw = "32 ft (9.7 m)"
+
+[[model.length]]
+length_mm = 1020
+equivalent_length_m = { ul = 15.8 }
+max_bends = 3
+raw = "52 ft (15.8 m)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 18.0 }
+max_bends = 3
+raw = "59 ft (18.0 m)"
+
+[[model.length]]
+length_mm = 1520
+equivalent_length_m = { ul = 19.2 }
+max_bends = 3
+raw = "63 ft (19.2 m)"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { ul = 22.9 }
+max_bends = 3
+raw = "75 ft (22.9 m)"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/RASCOflex_Americas_SpecSheet.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Flexible Sprinkler Hose specification sheet, P/N 9999970510 (9/2017)"
+page = "p. 3 (UL unbraided friction loss)"
+notes = "UL only. 4 in/102 mm max bend radius."
+
+# ---------------------------------------------------------------------------
+# LPCB (LPS 1261) — metric assembly lengths, outlet size not split
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "rascoflex-braided-lpcb"
+name = "RASCOFLEX braided, LPCB"
+nominal_size = "DN 25 hose (outlet size not stated in LPCB table)"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { lpcb = 5.0 }
+max_bends = 1
+raw = "5.0 m of DN25 Sch. 40 pipe at C=120"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { lpcb = 7.2 }
+max_bends = 1
+raw = "7.2 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { lpcb = 7.1 }
+max_bends = 2
+raw = "7.1 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { lpcb = 7.6 }
+max_bends = 2
+raw = "7.6 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { lpcb = 9.4 }
+max_bends = 3
+raw = "9.4 m"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/R0029B%20RASCOFLEX%20technical%20&%20installation%20instruction.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Technical & Installation Instruction R0029B"
+page = "p. 7, 'LPCB Equivalent Length of RASCOFLEX' (Rfxxxb series, braided)"
+notes = "LPCB (LPS 1261). Equivalent length of DN25 Sch. 40 pipe at C=120. The LPCB table does not split by outlet size."
+
+[[model]]
+id = "rascoflex-unbraided-lpcb"
+name = "RASCOFLEX unbraided, LPCB"
+nominal_size = "DN 25 hose (outlet size not stated in LPCB table)"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { lpcb = 4.2 }
+max_bends = 1
+raw = "4.2 m"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { lpcb = 5.9 }
+max_bends = 1
+raw = "5.9 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { lpcb = 6.7 }
+max_bends = 2
+raw = "6.7 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { lpcb = 11.4 }
+max_bends = 2
+raw = "11.4 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { lpcb = 13.0 }
+max_bends = 3
+raw = "13.0 m"
+
+[model.source]
+url = "https://www.reliablesprinkler.com/files/pdfs/R0029B%20RASCOFLEX%20technical%20&%20installation%20instruction.pdf"
+retrieved = "2026-11-17"
+document = "RASCOFLEX Technical & Installation Instruction R0029B"
+page = "p. 7, 'LPCB Equivalent Length of RASCOFLEX' (Rfxxxu series, unbraided)"
+notes = "LPCB (LPS 1261). Equivalent length of DN25 Sch. 40 pipe at C=120."

@@ -1,0 +1,549 @@
+# Valve equivalent lengths — Viking Corporation
+#
+# Every value is copied from a public Viking technical-data page. The pages
+# state the equivalent length of straight Schedule 40 pipe based on the
+# Hazen-Williams formula with C = 120, except the Model VXR dry valve, whose
+# page states C = 100; `basis_c` records that and the loader converts on
+# request.
+#
+# Format: one [[valve]] record per product size. `kind` is one of
+# check | wet_alarm | dry_alarm | deluge.
+
+schema = 1
+manufacturer = "Viking"
+
+[[valve]]
+name = "Swing Check Valve Model D-1/G-1"
+kind = "check"
+dn = 65
+equivalent_length_m = 1.8
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/checkvalves/102688.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Swing Check Valve Models D-1 & G-1 — Technical Data"
+source_revision = "Form No. F_102688, April 13, 2012"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 6 ft (1.8 m), 2-1/2 in (DN65) grooved."
+
+[[valve]]
+name = "Swing Check Valve Model D-1/G-1"
+kind = "check"
+dn = 80
+equivalent_length_m = 3.1
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/checkvalves/102688.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Swing Check Valve Models D-1 & G-1 — Technical Data"
+source_revision = "Form No. F_102688, April 13, 2012"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 10 ft (3.1 m), 3 in (DN80)."
+
+[[valve]]
+name = "Swing Check Valve Model D-1/G-1"
+kind = "check"
+dn = 100
+equivalent_length_m = 4.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/checkvalves/102688.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Swing Check Valve Models D-1 & G-1 — Technical Data"
+source_revision = "Form No. F_102688, April 13, 2012"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 13 ft (4.0 m), 4 in (DN100)."
+
+[[valve]]
+name = "Swing Check Valve Model D-1/G-1"
+kind = "check"
+dn = 150
+equivalent_length_m = 6.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/checkvalves/102688.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Swing Check Valve Models D-1 & G-1 — Technical Data"
+source_revision = "Form No. F_102688, April 13, 2012"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 20 ft (6.0 m), 6 in (DN150)."
+
+[[valve]]
+name = "Swing Check Valve Model D-1/G-1"
+kind = "check"
+dn = 200
+equivalent_length_m = 7.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/checkvalves/102688.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Swing Check Valve Models D-1 & G-1 — Technical Data"
+source_revision = "Form No. F_102688, April 13, 2012"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 23 ft (7.0 m), 8 in (DN200)."
+
+[[valve]]
+name = "Easy Riser Swing Check Valve Model E-1/F-1"
+kind = "check"
+dn = 65
+equivalent_length_m = 1.8
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-02/011189.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Easy Riser Swing Check Valve Models E-1 & F-1 — Technical Data"
+source_revision = "Form No. F_011189 Rev 01 May 2024"
+source_page = "p. 4"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 6 ft (1.8 m), 2-1/2 in / DN65."
+
+[[valve]]
+name = "Easy Riser Swing Check Valve Model E-1/F-1"
+kind = "check"
+dn = 80
+equivalent_length_m = 3.1
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-02/011189.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Easy Riser Swing Check Valve Models E-1 & F-1 — Technical Data"
+source_revision = "Form No. F_011189 Rev 01 May 2024"
+source_page = "p. 4"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 10 ft (3.1 m), 3 in / DN80."
+
+[[valve]]
+name = "Easy Riser Swing Check Valve Model E-1/F-1"
+kind = "check"
+dn = 100
+equivalent_length_m = 4.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-02/011189.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Easy Riser Swing Check Valve Models E-1 & F-1 — Technical Data"
+source_revision = "Form No. F_011189 Rev 01 May 2024"
+source_page = "p. 4"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 13 ft (4.0 m), 4 in / DN100."
+
+[[valve]]
+name = "Easy Riser Swing Check Valve Model E-1/F-1"
+kind = "check"
+dn = 150
+equivalent_length_m = 6.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-02/011189.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Easy Riser Swing Check Valve Models E-1 & F-1 — Technical Data"
+source_revision = "Form No. F_011189 Rev 01 May 2024"
+source_page = "p. 4"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 20 ft (6.0 m), 6 in / DN150."
+
+[[valve]]
+name = "Easy Riser Swing Check Valve Model E-1/F-1"
+kind = "check"
+dn = 200
+equivalent_length_m = 7.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-02/011189.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Easy Riser Swing Check Valve Models E-1 & F-1 — Technical Data"
+source_revision = "Form No. F_011189 Rev 01 May 2024"
+source_page = "p. 4"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 23 ft (7.0 m), 8 in / DN200."
+
+[[valve]]
+name = "Check Valve Model M-2, 4 in"
+kind = "check"
+dn = 100
+equivalent_length_m = 4.57
+basis_c = 120
+cv = 414
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/032405_0.pdf"
+source_retrieved = "2026-11-13"
+source_document = "4 in Check Valve Model M-2 — Technical Data"
+source_revision = "Form No. F_032405"
+source_page = "p. 1"
+source_table = "Technical Data"
+source_method = "published"
+notes = "Printed as 15 ft equivalent length, Cv = 414."
+
+[[valve]]
+name = "Spring Loaded In-Line Check Valve Model K-1, 1-1/2 in"
+kind = "check"
+dn = 40
+equivalent_length_m = 2.13
+basis_c = 120
+cv = 57
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/012202.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Spring Loaded In-Line Check Valve 1-1/2 in & 2 in, Models K-1 & L-1 — Technical Data"
+source_revision = "Form No. F_012202 Rev P65"
+source_page = "p. 1"
+source_table = "Technical Data"
+source_method = "published"
+notes = "Printed as 7 ft equivalent length, Cv = 57."
+
+[[valve]]
+name = "Spring Loaded In-Line Check Valve Model K-1, 2 in"
+kind = "check"
+dn = 50
+equivalent_length_m = 2.44
+basis_c = 120
+cv = 105
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/012202.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Spring Loaded In-Line Check Valve 1-1/2 in & 2 in, Models K-1 & L-1 — Technical Data"
+source_revision = "Form No. F_012202 Rev P65"
+source_page = "p. 1"
+source_table = "Technical Data"
+source_method = "published"
+notes = "Printed as 8 ft equivalent length, Cv = 105."
+
+[[valve]]
+name = "Spring Loaded In-Line Check Valve Model L-1, 1-1/2 in"
+kind = "check"
+dn = 40
+equivalent_length_m = 1.52
+basis_c = 120
+cv = 68
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/012202.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Spring Loaded In-Line Check Valve 1-1/2 in & 2 in, Models K-1 & L-1 — Technical Data"
+source_revision = "Form No. F_012202 Rev P65"
+source_page = "p. 1"
+source_table = "Technical Data"
+source_method = "published"
+notes = "Printed as 5 ft equivalent length, Cv = 68."
+
+[[valve]]
+name = "Spring Loaded In-Line Check Valve Model L-1, 2 in"
+kind = "check"
+dn = 50
+equivalent_length_m = 2.44
+basis_c = 120
+cv = 102
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/012202.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Spring Loaded In-Line Check Valve 1-1/2 in & 2 in, Models K-1 & L-1 — Technical Data"
+source_revision = "Form No. F_012202 Rev P65"
+source_page = "p. 1"
+source_table = "Technical Data"
+source_method = "published"
+notes = "Printed as 8 ft equivalent length, Cv = 102."
+
+[[valve]]
+name = "Alarm Check Valve Model J-1"
+kind = "wet_alarm"
+dn = 80
+equivalent_length_m = 3.1
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/wetsystems/062293.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Alarm Check Valve Model J-1 — Technical Data"
+source_revision = "Form No. F_062293, January 9, 2014"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 10 ft (3.1 m), DN80."
+
+[[valve]]
+name = "Alarm Check Valve Model J-1"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 4.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/wetsystems/062293.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Alarm Check Valve Model J-1 — Technical Data"
+source_revision = "Form No. F_062293, January 9, 2014"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 13 ft (4.0 m), DN100."
+
+[[valve]]
+name = "Alarm Check Valve Model J-1"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 6.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/wetsystems/062293.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Alarm Check Valve Model J-1 — Technical Data"
+source_revision = "Form No. F_062293, January 9, 2014"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 20 ft (6.0 m), DN150."
+
+[[valve]]
+name = "Alarm Check Valve Model J-1"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 7.0
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/wetsystems/062293.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Alarm Check Valve Model J-1 — Technical Data"
+source_revision = "Form No. F_062293, January 9, 2014"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 23 ft (7.0 m), DN200."
+
+[[valve]]
+name = "Dry Valve Model F-1"
+kind = "dry_alarm"
+dn = 80
+equivalent_length_m = 0.91
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/070392_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Valve Model F-1 — Technical Data"
+source_revision = "Form No. F_070392 Rev 21.1, June 9, 2023"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 3 ft (0.91 m), DN80."
+
+[[valve]]
+name = "Dry Valve Model F-1"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 1.52
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/070392_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Valve Model F-1 — Technical Data"
+source_revision = "Form No. F_070392 Rev 21.1, June 9, 2023"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 5 ft (1.52 m), DN100."
+
+[[valve]]
+name = "Dry Valve Model F-1"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 14.9
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/migrated/070392_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Valve Model F-1 — Technical Data"
+source_revision = "Form No. F_070392 Rev 21.1, June 9, 2023"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 49 ft (14.9 m), DN150."
+
+[[valve]]
+name = "Dry Valve Model F-2"
+kind = "dry_alarm"
+dn = 80
+equivalent_length_m = 0.91
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/documents/011507_1.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Valve Model F-2 — Technical Data"
+source_revision = "Form No. F_011507 19.01.10 Rev 18.1"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 3 ft (0.91 m), DN80."
+
+[[valve]]
+name = "Dry Valve Model F-2"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 1.52
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/documents/011507_1.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Valve Model F-2 — Technical Data"
+source_revision = "Form No. F_011507 19.01.10 Rev 18.1"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 5 ft (1.52 m), DN100."
+
+[[valve]]
+name = "Dry Valve Model F-2"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 14.9
+basis_c = 120
+source_url = "https://www.vikinggroupinc.com/sites/default/files/documents/011507_1.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Valve Model F-2 — Technical Data"
+source_revision = "Form No. F_011507 19.01.10 Rev 18.1"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 49 ft (14.9 m), DN150."
+
+[[valve]]
+name = "Dry Pipe Valve Model VXR"
+kind = "dry_alarm"
+dn = 65
+equivalent_length_m = 3.35
+basis_c = 100
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-05/112220_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Pipe Valve Model VXR — Technical Data"
+source_revision = "Form No. F_112220 Rev 01 January 2025"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 11 ft (3.35 m) at C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Dry Pipe Valve Model VXR"
+kind = "dry_alarm"
+dn = 80
+equivalent_length_m = 4.27
+basis_c = 100
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-05/112220_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Pipe Valve Model VXR — Technical Data"
+source_revision = "Form No. F_112220 Rev 01 January 2025"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 14 ft (4.27 m) at C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Dry Pipe Valve Model VXR"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 6.4
+basis_c = 100
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-05/112220_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Pipe Valve Model VXR — Technical Data"
+source_revision = "Form No. F_112220 Rev 01 January 2025"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 21 ft (6.4 m) at C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Dry Pipe Valve Model VXR"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 8.84
+basis_c = 100
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2025-05/112220_01.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Dry Pipe Valve Model VXR — Technical Data"
+source_revision = "Form No. F_112220 Rev 01 January 2025"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 29 ft (8.84 m) at C = 100; loader converts to C = 120."
+
+[[valve]]
+name = "Deluge Valve Model E-1, angle style"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 4.0
+basis_c = 120
+cv = 93
+source_url = "https://www.vikinggroupinc.com/sites/default/files/documents/052996.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E-1 Deluge Valve, Angle Style 2 in (DN50) — Technical Data"
+source_revision = "Form No. F_052996 18.10.18 Rev 18.1.P65"
+source_page = "p. 1"
+source_table = "Technical Data"
+source_method = "published"
+notes = "Printed as 13 ft (4.0 m), Cv = 93."
+
+[[valve]]
+name = "Deluge Valve Model E-1, angle style"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 8.8
+basis_c = 120
+cv = 187
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2024-08/053096.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E-1 Deluge Valve, Angle Style 3 in, 4 in & 6 in — Technical Data"
+source_revision = "Form No. F_053096 21.10.08 Rev 21.1"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 29 ft (8.8 m), Cv = 187."
+
+[[valve]]
+name = "Deluge Valve Model E-1, angle style"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 10.7
+basis_c = 120
+cv = 470
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2024-08/053096.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E-1 Deluge Valve, Angle Style 3 in, 4 in & 6 in — Technical Data"
+source_revision = "Form No. F_053096 21.10.08 Rev 21.1"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 35 ft (10.7 m), Cv = 470."
+
+[[valve]]
+name = "Deluge Valve Model E-1, angle style"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 10.1
+basis_c = 120
+cv = 1088
+source_url = "https://www.vikinggroupinc.com/sites/default/files/2024-08/053096.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E-1 Deluge Valve, Angle Style 3 in, 4 in & 6 in — Technical Data"
+source_revision = "Form No. F_053096 21.10.08 Rev 21.1"
+source_page = "p. 2"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 33 ft (10.1 m), Cv = 1088."
+
+[[valve]]
+name = "Deluge Valve Model F-1, straight through style"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 3.9
+basis_c = 120
+cv = 93
+source_url = "https://www.vikinggroupinc.com/sites/default/files/databook/deluge/valves/040104.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Deluge Valve Model F-1, Straight Through Style 1-1/2 in & 2 in — Technical Data"
+source_revision = "Form No. F_040104, July 1, 2011"
+source_page = "p. 1"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 13 ft (3.9 m row) for 2 in / DN50, Cv = 93."
+
+[[valve]]
+name = "Deluge Valve Model E-2, angle style"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 10.1
+basis_c = 120
+cv = 1088
+source_url = "https://www.vikinggroupinc.com/sites/default/files/documents/070292_0.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E-2 Deluge Valve, Halar coated, Angle Style — Technical Data"
+source_revision = "Form No. F_070292 18.09.20 Rev 18.1"
+source_page = "p. 11"
+source_table = "Table 1"
+source_method = "published"
+notes = "Printed as 33 ft (10.1 m), Cv = 1088."

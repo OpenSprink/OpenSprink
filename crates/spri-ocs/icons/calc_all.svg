@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Calculate all design areas">
+  <rect x="3" y="4" width="7" height="7" rx="1" stroke="#B4B6B9" stroke-width="1.625" fill="none"/>
+  <rect x="14" y="4" width="7" height="7" rx="1" stroke="#B4B6B9" stroke-width="1.625" fill="none"/>
+  <rect x="3" y="14" width="7" height="7" rx="1" stroke="#B4B6B9" stroke-width="1.625" fill="none"/>
+  <rect x="14" y="14" width="7" height="7" rx="1" stroke="#E08A2C" stroke-width="1.625" fill="none"/>
+  <path d="M16 17.5l1.5 1.5 2.5-3" stroke="#E08A2C" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

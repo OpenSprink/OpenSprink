@@ -1,0 +1,470 @@
+{
+ "_comment": "Open Ebara GS FF performance-table curves (EN 12259-12).",
+ "schema_version": 2,
+ "catalog": {
+  "version": "open-1",
+  "active_index": 0,
+  "groups": [
+   "Alle",
+   "Ebara GS FF"
+  ],
+  "pumps": [
+   {
+    "id": 301,
+    "manufacturer": "Ebara",
+    "model": "GS FF 32-200-208/A1 ø208 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 565843.705
+     },
+     {
+      "flow": 0.0025,
+      "pressure": 565843.705
+     },
+     {
+      "flow": 0.0033333333333333335,
+      "pressure": 565843.705
+     },
+     {
+      "flow": 0.005,
+      "pressure": 557998.385
+     },
+     {
+      "flow": 0.006666666666666667,
+      "pressure": 544269.075
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 523675.11
+     },
+     {
+      "flow": 0.01,
+      "pressure": 497197.155
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 443260.58
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 310870.805
+     }
+    ],
+    "notes": "Ebara GS FF 32-200-208/A1, impeller ø208 mm, max shaft power 10.0 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table. Corrected 2026-11-22: the 9 printed table points (the 200 l/min column had been dropped, shifting later heads one column).",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 10.0,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 208.0
+   },
+   {
+    "id": 302,
+    "manufacturer": "Ebara",
+    "model": "GS FF 32-250-241/A1 ø241 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 780609.34
+     },
+     {
+      "flow": 0.0033333333333333335,
+      "pressure": 770802.69
+     },
+     {
+      "flow": 0.005,
+      "pressure": 759034.71
+     },
+     {
+      "flow": 0.006666666666666667,
+      "pressure": 738440.745
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 706078.7999999999
+     },
+     {
+      "flow": 0.01,
+      "pressure": 658026.215
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 548191.735
+     }
+    ],
+    "notes": "Ebara GS FF 32-250-241/A1, impeller ø241 mm, max shaft power 13.8 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table.",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 13.8,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 241.0
+   },
+   {
+    "id": 303,
+    "manufacturer": "Ebara",
+    "model": "GS FF 40-250-240/A1 ø240 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 789435.325
+     },
+     {
+      "flow": 0.005,
+      "pressure": 775706.0149999999
+     },
+     {
+      "flow": 0.006666666666666667,
+      "pressure": 767860.695
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 756092.715
+     },
+     {
+      "flow": 0.01,
+      "pressure": 742363.4049999999
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 712943.455
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 641354.91
+     },
+     {
+      "flow": 0.02,
+      "pressure": 558979.0499999999
+     },
+     {
+      "flow": 0.025,
+      "pressure": 384420.68
+     }
+    ],
+    "notes": "Ebara GS FF 40-250-240/A1, impeller ø240 mm, max shaft power 21.6 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table.",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 21.6,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 240.0
+   },
+   {
+    "id": 304,
+    "manufacturer": "Ebara",
+    "model": "GS FF 50-250-254/A1 ø254 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 926728.4249999999
+     },
+     {
+      "flow": 0.006666666666666667,
+      "pressure": 920844.4349999999
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 919863.7699999999
+     },
+     {
+      "flow": 0.01,
+      "pressure": 917902.44
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 915941.11
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 908095.7899999999
+     },
+     {
+      "flow": 0.02,
+      "pressure": 896327.8099999999
+     },
+     {
+      "flow": 0.025,
+      "pressure": 866907.86
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 769822.0249999999
+     }
+    ],
+    "notes": "Ebara GS FF 50-250-254/A1, impeller ø254 mm, max shaft power 42.9 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table.",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 42.9,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 254.0
+   },
+   {
+    "id": 305,
+    "manufacturer": "Ebara",
+    "model": "GS FF 65-250-254/A1 ø254 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 849255.8899999999
+     },
+     {
+      "flow": 0.01,
+      "pressure": 847294.5599999999
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 842391.235
+     },
+     {
+      "flow": 0.025,
+      "pressure": 837487.9099999999
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 808067.96
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 755112.0499999999
+     },
+     {
+      "flow": 0.05,
+      "pressure": 675678.1849999999
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 564863.0399999999
+     }
+    ],
+    "notes": "Ebara GS FF 65-250-254/A1, impeller ø254 mm, max shaft power 50.0 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table.",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 50.0,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 254.0
+   },
+   {
+    "id": 306,
+    "manufacturer": "Ebara",
+    "model": "GS FF 80-250-261/A1 ø261 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 901231.1349999999
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 899269.8049999999
+     },
+     {
+      "flow": 0.025,
+      "pressure": 899269.8049999999
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 895347.1449999999
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 880637.1699999999
+     },
+     {
+      "flow": 0.05,
+      "pressure": 861023.87
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 833565.25
+     },
+     {
+      "flow": 0.07,
+      "pressure": 785512.6649999999
+     },
+     {
+      "flow": 0.07916666666666666,
+      "pressure": 737460.08
+     },
+     {
+      "flow": 0.09166666666666666,
+      "pressure": 658026.215
+     },
+     {
+      "flow": 0.10416666666666667,
+      "pressure": 559959.715
+     }
+    ],
+    "notes": "Ebara GS FF 80-250-261/A1, impeller ø261 mm, max shaft power 78.9 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table.",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 78.9,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 261.0
+   },
+   {
+    "id": 307,
+    "manufacturer": "Ebara",
+    "model": "GS FF 100-250-265/A1 ø265 mm",
+    "speed_rpm": 2900,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 976742.34
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 968897.0199999999
+     },
+     {
+      "flow": 0.025,
+      "pressure": 966935.69
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 958109.705
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 953206.3799999999
+     },
+     {
+      "flow": 0.05,
+      "pressure": 946341.725
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 936535.075
+     },
+     {
+      "flow": 0.07,
+      "pressure": 916921.7749999999
+     },
+     {
+      "flow": 0.07916666666666666,
+      "pressure": 894366.48
+     },
+     {
+      "flow": 0.09166666666666666,
+      "pressure": 850236.5549999999
+     },
+     {
+      "flow": 0.10416666666666667,
+      "pressure": 789435.325
+     },
+     {
+      "flow": 0.12083333333333333,
+      "pressure": 674697.5199999999
+     }
+    ],
+    "notes": "Ebara GS FF 100-250-265/A1, impeller ø265 mm, max shaft power 104.0 kW, 2900 rpm. EN 12259-12 fire-fighting pump; Q-H values from the published performance table.",
+    "approval": "EN 12259-12",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "power_kw": 104.0,
+    "source": {
+     "url": "https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/a382c93bfe9c3774db61b608e329deb5eef486ce.pdf/GS%20FF%20Databook.pdf",
+     "retrieved": "2026-11-12",
+     "document": "EBARA GS FIRE-FIGHTING (EN 12259-12) Data Book 50 Hz",
+     "revision": "Data Book, PDF created 2026-03-25",
+     "method": "table",
+     "table": "Performance table GS FF, models 32-40-50 / 65-80-100",
+     "notes": "Values copied from the published performance table; speed 2900 rpm (rated motor speed), head H in metres, flow Q in m3/h. Blank cells in the printed table are omitted. EN 12259-12; not VdS/UL/FM listed."
+    },
+    "impeller_mm": 265.0
+   }
+  ]
+ }
+}

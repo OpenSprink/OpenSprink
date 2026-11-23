@@ -1,0 +1,42 @@
+[package]
+name = "spri-ocs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Open CAD Studio plugin: sprinkler hydraulics (Sprinkler / Sprinklerberechnung)."
+
+[lib]
+# `cdylib` is what the OCS plugin runner loads; `rlib` keeps the crate's own
+# unit tests and any later integration test able to link it normally.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The host contract crate, exactly as `docs/plugin-template-v2/Cargo.toml`
+# does it (path dependency, `host` feature, no vendoring, no OCS edits).
+ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "fe7adfcef1475a785961500cdce7965ce2fb0a2a", features = ["host"] }
+spri-calc = { workspace = true }
+spri-catalog = { workspace = true }
+spri-design = { workspace = true }
+spri-geom = { workspace = true }
+spri-hydraulics = { workspace = true }
+spri-io = { workspace = true }
+spri-model = { workspace = true }
+spri-symbols.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+# Results export. Both are pure Rust, no system libraries.
+# Pinned exact versions, both published more than two weeks before 2026-11-09.
+printpdf = "=0.7.0"
+rust_xlsxwriter = "=0.101.0"
+
+[dev-dependencies]
+# Test-only helpers (`*_with_table`); the feature is never on for production.
+spri-calc = { workspace = true, features = ["test-support"] }
+# Same SVG parser as the OCS host (iced → resvg/usvg 0.45.1): the results-window
+# chart must parse as a standalone document. Test-only.
+usvg = { version = "=0.45.1", default-features = false }
+# Random plugin-level drawings for the no-panic/physics property suite.
+proptest.workspace = true

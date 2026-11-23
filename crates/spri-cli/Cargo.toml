@@ -1,0 +1,19 @@
+[package]
+name = "spri-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Open Sprink: command-line tool (validate, info, solve, import)"
+
+[[bin]]
+name = "spri"
+path = "src/main.rs"
+
+[dependencies]
+spri-model.workspace = true
+spri-calc.workspace = true
+spri-hydraulics.workspace = true
+spri-catalog.workspace = true
+spri-io.workspace = true
+clap.workspace = true

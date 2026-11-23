@@ -1,0 +1,37 @@
+{
+ "id": "nfpa_16_hydrant",
+ "library": "nfpa",
+ "description": "Private hydrant, one hose outlet",
+ "insertion": "(0,0) = centre of the symbol body; a pipe, where drawn, runs along the x-axis",
+ "primitives": [
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.278
+   ]
+  },
+  {
+   "line": [
+    -0.472,
+    0.0,
+    -0.278,
+    0.0
+   ]
+  },
+  {
+   "line": [
+    0.278,
+    0.0,
+    0.667,
+    0.0
+   ]
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.667,
+  0.0
+ ]
+}

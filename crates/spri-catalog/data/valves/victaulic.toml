@@ -1,0 +1,394 @@
+# Valve equivalent lengths — Victaulic
+#
+# The FireLock NXT technical data pages print the equivalent length of straight
+# pipe and the full-open Cv/Kv for every size. The pages do not restate the
+# Hazen-Williams C in the equivalent-length table; the values follow the
+# Schedule 40 steel basis (C = 120) used throughout the same section, which is
+# recorded as `basis_c` and flagged in `notes`.
+
+schema = 1
+manufacturer = "Victaulic"
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 1-1/2 in"
+kind = "dry_alarm"
+dn = 40
+equivalent_length_m = 0.914
+basis_c = 120
+cv = 60
+kv_m3_h = 52.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 3.00 ft (0.914 m); Cv = 60, Kv = 52.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 2 in"
+kind = "dry_alarm"
+dn = 50
+equivalent_length_m = 2.743
+basis_c = 120
+cv = 110
+kv_m3_h = 95.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 9.00 ft (2.743 m); Cv = 110, Kv = 95.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 2-1/2 in"
+kind = "dry_alarm"
+dn = 65
+equivalent_length_m = 2.438
+basis_c = 120
+cv = 180
+kv_m3_h = 156.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 8.00 ft (2.438 m); Cv = 180, Kv = 156.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 3 in"
+kind = "dry_alarm"
+dn = 80
+equivalent_length_m = 5.182
+basis_c = 120
+cv = 200
+kv_m3_h = 173.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 17.00 ft (5.182 m); Cv = 200, Kv = 173.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 4 in"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 6.401
+basis_c = 120
+cv = 350
+kv_m3_h = 302.8
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 21.00 ft (6.401 m); Cv = 350, Kv = 302.8 m3/h."
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 6 in"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 6.706
+basis_c = 120
+cv = 1000
+kv_m3_h = 865.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 22.00 ft (6.706 m); Cv = 1000, Kv = 865.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Dry Valve Series 768N, 8 in"
+kind = "dry_alarm"
+dn = 200
+equivalent_length_m = 15.24
+basis_c = 120
+cv = 1500
+kv_m3_h = 1297.5
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.80.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Dry Valve Series 768N — 31.80"
+source_revision = "31.80 8826 Rev P, updated 07/2024"
+source_page = "p. 6"
+source_table = "Section 6.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 50.00 ft (15.240 m); Cv = 1500, Kv = 1297.5 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 1-1/2 in"
+kind = "deluge"
+dn = 40
+equivalent_length_m = 0.914
+basis_c = 120
+cv = 60
+kv_m3_h = 52.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 3.00 ft (0.914 m); Cv = 60, Kv = 52.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 2 in"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 2.743
+basis_c = 120
+cv = 110
+kv_m3_h = 95.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 9.00 ft (2.743 m); Cv = 110, Kv = 95.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 2-1/2 in"
+kind = "deluge"
+dn = 65
+equivalent_length_m = 2.438
+basis_c = 120
+cv = 180
+kv_m3_h = 156.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 8.00 ft (2.438 m); Cv = 180, Kv = 156.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 3 in"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 5.182
+basis_c = 120
+cv = 200
+kv_m3_h = 173.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 17.00 ft (5.182 m); Cv = 200, Kv = 173.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 4 in"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 6.401
+basis_c = 120
+cv = 350
+kv_m3_h = 302.8
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 21.00 ft (6.401 m); Cv = 350, Kv = 302.8 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 6 in"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 6.706
+basis_c = 120
+cv = 1000
+kv_m3_h = 865.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 22.00 ft (6.706 m); Cv = 1000, Kv = 865.0 m3/h."
+
+[[valve]]
+name = "FireLock NXT Deluge Valve Series 769N, 8 in"
+kind = "deluge"
+dn = 200
+equivalent_length_m = 15.24
+basis_c = 120
+cv = 1500
+kv_m3_h = 1297.5
+source_url = "https://assets.victaulic.com/assets/uploads/literature/31.81.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic FireLock NXT Deluge Valve Series 769N — 31.81"
+source_revision = "31.81 09697 Rev C, updated 06/2021"
+source_page = "p. 6"
+source_table = "Section 5.0 Performance — Equivalent Length of Pipe / CV Values"
+source_method = "published"
+notes = "Printed as 50.00 ft (15.240 m); Cv = 1500, Kv = 1297.5 m3/h."
+
+# ---------------------------------------------------------------------------
+# Series 716 check valve: the sheet publishes Kv (m3/h at 1 bar) but no
+# equivalent length. Converted here with Hazen-Williams C = 120 at the
+# EN 10220 normal-wall inside diameter (Sikla 17.3), using
+#   L = 10.197 * C^1.852 * D^4.871 / (10.67 * (Kv/3600)^1.852)
+# where 10.197 m is 1 bar of water head, Kv is the published full-open value
+# (m3/h at 1 bar), D the table inner diameter (m). The flow used is therefore
+# the published 1-bar flow; method = "converted_hw120".
+# ---------------------------------------------------------------------------
+
+[[valve]]
+name = "Series 716 Check Valve, 2-1/2 in (converted from Kv)"
+kind = "check"
+dn = 65
+equivalent_length_m = 9.15
+basis_c = 120
+cv = 140
+kv_m3_h = 121.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 121 m3/h at 1 bar; L converted at C=120 and D=70.9 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 3 in (converted from Kv)"
+kind = "check"
+dn = 80
+equivalent_length_m = 6.78
+basis_c = 120
+cv = 250
+kv_m3_h = 216.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 216 m3/h at 1 bar; L converted at C=120 and D=83.1 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 4 in (converted from Kv)"
+kind = "check"
+dn = 100
+equivalent_length_m = 10.61
+basis_c = 120
+cv = 390
+kv_m3_h = 337.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 337 m3/h at 1 bar; L converted at C=120 and D=107.9 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 5 in (converted from Kv)"
+kind = "check"
+dn = 125
+equivalent_length_m = 9.74
+basis_c = 120
+cv = 700
+kv_m3_h = 606.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 606 m3/h at 1 bar; L converted at C=120 and D=132.5 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 6 in (converted from Kv)"
+kind = "check"
+dn = 150
+equivalent_length_m = 12.74
+basis_c = 120
+cv = 1000
+kv_m3_h = 865.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 865 m3/h at 1 bar; L converted at C=120 and D=160.3 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 8 in (converted from Kv)"
+kind = "check"
+dn = 200
+equivalent_length_m = 16.02
+basis_c = 120
+cv = 1800
+kv_m3_h = 1557.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 1557 m3/h at 1 bar; L converted at C=120 and D=210.1 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 10 in (converted from Kv)"
+kind = "check"
+dn = 250
+equivalent_length_m = 18.57
+basis_c = 120
+cv = 3000
+kv_m3_h = 2595.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 2595 m3/h at 1 bar; L converted at C=120 and D=263.0 mm (EN 10220 normal wall); formula in the file header."
+
+[[valve]]
+name = "Series 716 Check Valve, 12 in (converted from Kv)"
+kind = "check"
+dn = 300
+equivalent_length_m = 23.14
+basis_c = 120
+cv = 4200
+kv_m3_h = 3633.0
+source_url = "https://assets.victaulic.com/assets/uploads/literature/08.08.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Victaulic Check Valves Series 716 and 716H — 08.08"
+source_revision = "08.08 1473 Rev O, updated 07/2024"
+source_page = "p. 5"
+source_table = "Series 716 Cv/Kv (full open)"
+source_method = "converted_hw120"
+notes = "Kv = 3633 m3/h at 1 bar; L converted at C=120 and D=312.7 mm (EN 10220 normal wall); formula in the file header."

@@ -1,0 +1,77 @@
+{
+ "id": "nfpa_10_check_valve",
+ "library": "nfpa",
+ "description": "Check valve",
+ "insertion": "(0,0) = centre of the symbol body; a pipe, where drawn, runs along the x-axis",
+ "primitives": [
+  {
+   "polyline": [
+    [
+     -0.5301,
+     -0.2996
+    ],
+    [
+     -0.5301,
+     0.5301
+    ]
+   ],
+   "closed": false
+  },
+  {
+   "polyline": [
+    [
+     -0.5301,
+     0.5301
+    ],
+    [
+     0.5301,
+     -0.2996
+    ]
+   ],
+   "closed": false
+  },
+  {
+   "polyline": [
+    [
+     0.5301,
+     0.5301
+    ],
+    [
+     0.5301,
+     -0.2996
+    ]
+   ],
+   "closed": false
+  },
+  {
+   "line": [
+    -0.2651,
+    -0.484,
+    0.1844,
+    -0.484
+   ]
+  },
+  {
+   "solid": [
+    [
+     0.1844,
+     -0.484
+    ],
+    [
+     0.0461,
+     -0.4149
+    ],
+    [
+     0.0461,
+     -0.5532
+    ]
+   ]
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "none",
+ "attach": [
+  0.0,
+  0.0
+ ]
+}

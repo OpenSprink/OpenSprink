@@ -1,0 +1,28 @@
+# Open foam-premix data: Dr. Sthamer (Fabrik chemischer Präparate von Dr. R.
+# Sthamer GmbH & Co. KG), transcribed from the manufacturer's public product
+# data sheet. Only manufacturer-published values.
+schema = 1
+manufacturer = "Dr. Sthamer"
+
+[[product]]
+name = "STHAMEX FXS IAF 3% F-10 #2355"
+concentrate_type = "synthetic fluorine-free high-expansion foam (A+B)"
+mixing_ratio_percent = 3.0
+mixing_ratio_note = "3 % for high-expansion foam; may be reduced for wetting use"
+density_kg_m3 = 1020.0
+density_temperature_c = 20.0
+density_note = "1.020 ± 0.02 g/ml at 20 °C (product data sheet)"
+viscosity_basis = "kinematic"
+viscosity_newtonian = true
+viscosity_note = "< 15 mm²/s at 20 °C; Newtonian per the safety data sheet"
+viscosity_temperature_c = [20.0]
+viscosity_shear_rate_1_s = [0.0]
+viscosity_mm2_s = [15.0]
+
+[product.source]
+url = "https://www.sthamer.com/wp-content/uploads/2025/12/PD-2355-V04-STHAMEX-FXS-IAF-3-F-10-2355-EN.pdf"
+retrieved = "2026-11-12"
+document = "Product Data Sheet PD-2355-V04 — STHAMEX FXS IAF 3% F-10 #2355, synthetic foam concentrate"
+revision = "V04, 2023-10-04"
+method = "table"
+table = "Technical Specification / Performance"

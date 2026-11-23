@@ -1,0 +1,29 @@
+{
+ "id": "nfpa_15_fire_department_connection",
+ "library": "nfpa",
+ "description": "Single fire department connection",
+ "insertion": "(0,0) = centre of the symbol body; a pipe, where drawn, runs along the x-axis",
+ "primitives": [
+  {
+   "line": [
+    0.0,
+    -0.3611,
+    0.0,
+    0.2407
+   ]
+  },
+  {
+   "circle": [
+    0.0,
+    0.4815,
+    0.2407
+   ]
+  }
+ ],
+ "context": "on_main",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "attach": [
+  0.0,
+  -0.3611
+ ]
+}

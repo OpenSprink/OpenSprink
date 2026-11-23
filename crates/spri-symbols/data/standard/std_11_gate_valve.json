@@ -1,0 +1,50 @@
+{
+ "id": "std_11_gate_valve",
+ "library": "standard",
+ "description": "Gate valve (two triangles tip-to-tip)",
+ "name_de": "Schieber (zwei Dreiecke Spitze an Spitze)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "polyline": [
+    [
+     -0.6,
+     0.4
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -0.6,
+     -0.4
+    ]
+   ],
+   "closed": true
+  },
+  {
+   "polyline": [
+    [
+     0.6,
+     0.4
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.6,
+     -0.4
+    ]
+   ],
+   "closed": true
+  }
+ ]
+}

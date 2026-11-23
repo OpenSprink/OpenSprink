@@ -1,0 +1,22 @@
+{
+ "id": "nfpa_02_sprinkler_pendent",
+ "library": "nfpa",
+ "description": "Pendent sprinkler",
+ "insertion": "(0,0) = centre of the sprinkler head; a dashed screened line marks the branch/piping it attaches to",
+ "primitives": [
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.485
+   ],
+   "filled": true
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_branch",
+ "attach": [
+  0,
+  0
+ ]
+}

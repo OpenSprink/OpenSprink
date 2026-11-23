@@ -1,0 +1,427 @@
+# Valve equivalent lengths — Reliable Automatic Sprinkler Co.
+#
+# Values are copied from public Reliable bulletins. All friction losses are
+# expressed as equivalent length of pipe on the Hazen-Williams formula with
+# C = 120 (the bulletins say so explicitly).
+
+schema = 1
+manufacturer = "Reliable"
+
+[[valve]]
+name = "Model E Alarm Check Valve, 4 in"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 5.18
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/417.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E 4 in, 6 in and 8 in Alarm Check Valves with Model E3 Trim — Bulletin 417"
+source_revision = "Bulletin 417, July 2023"
+source_page = "p. 2"
+source_table = "Friction Loss"
+source_method = "published"
+notes = "Printed as 17 ft (5.18 m)."
+
+[[valve]]
+name = "Model E Alarm Check Valve, 6 in"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 8.23
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/417.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E 4 in, 6 in and 8 in Alarm Check Valves with Model E3 Trim — Bulletin 417"
+source_revision = "Bulletin 417, July 2023"
+source_page = "p. 2"
+source_table = "Friction Loss"
+source_method = "published"
+notes = "Printed as 27 ft (8.23 m)."
+
+[[valve]]
+name = "Model E Alarm Check Valve, 8 in"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 8.84
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/417.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E 4 in, 6 in and 8 in Alarm Check Valves with Model E3 Trim — Bulletin 417"
+source_revision = "Bulletin 417, July 2023"
+source_page = "p. 2"
+source_table = "Friction Loss"
+source_method = "published"
+notes = "Printed as 29 ft (8.84 m)."
+
+[[valve]]
+name = "Model D Dry Pipe Valve, 4 in"
+kind = "dry_alarm"
+dn = 100
+equivalent_length_m = 8.51
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/351.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model D Dry Pipe Valve 4 in (100 mm) & 6 in (150 mm) — Bulletin 351"
+source_revision = "Bulletin 351, January 2023"
+source_page = "p. 2"
+source_table = "Friction Loss"
+source_method = "published"
+notes = "Printed as 28 ft (8.51 m)."
+
+[[valve]]
+name = "Model D Dry Pipe Valve, 6 in"
+kind = "dry_alarm"
+dn = 150
+equivalent_length_m = 14.29
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/351.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model D Dry Pipe Valve 4 in (100 mm) & 6 in (150 mm) — Bulletin 351"
+source_revision = "Bulletin 351, January 2023"
+source_page = "p. 2"
+source_table = "Friction Loss"
+source_method = "published"
+notes = "Printed as 47 ft (14.29 m)."
+
+[[valve]]
+name = "Model DDX Deluge Valve, 2 in"
+kind = "deluge"
+dn = 50
+equivalent_length_m = 1.3
+basis_c = 120
+cv = 101
+source_url = "https://www.reliablesprinkler.com/files/bulletins/750.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model DDX Type D Double Interlock Preaction System — Bulletin 750"
+source_revision = "Bulletin 750, September 2026"
+source_page = "p. 3"
+source_table = "Table E"
+source_method = "published"
+notes = "Printed as 4.4 ft (1.3 m), Cv = 101."
+
+[[valve]]
+name = "Model DDX Deluge Valve, 2-1/2 in"
+kind = "deluge"
+dn = 65
+equivalent_length_m = 1.8
+basis_c = 120
+cv = 236
+source_url = "https://www.reliablesprinkler.com/files/bulletins/750.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model DDX Type D Double Interlock Preaction System — Bulletin 750"
+source_revision = "Bulletin 750, September 2026"
+source_page = "p. 3"
+source_table = "Table E"
+source_method = "published"
+notes = "Printed as 6.0 ft (1.8 m), Cv = 236."
+
+[[valve]]
+name = "Model DDX Deluge Valve, 3 in"
+kind = "deluge"
+dn = 80
+equivalent_length_m = 3.8
+basis_c = 120
+cv = 254
+source_url = "https://www.reliablesprinkler.com/files/bulletins/750.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model DDX Type D Double Interlock Preaction System — Bulletin 750"
+source_revision = "Bulletin 750, September 2026"
+source_page = "p. 3"
+source_table = "Table E"
+source_method = "published"
+notes = "Printed as 12.6 ft (3.8 m), Cv = 254."
+
+[[valve]]
+name = "Model DDX Deluge Valve, 4 in"
+kind = "deluge"
+dn = 100
+equivalent_length_m = 4.3
+basis_c = 120
+cv = 469
+source_url = "https://www.reliablesprinkler.com/files/bulletins/750.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model DDX Type D Double Interlock Preaction System — Bulletin 750"
+source_revision = "Bulletin 750, September 2026"
+source_page = "p. 3"
+source_table = "Table E"
+source_method = "published"
+notes = "Printed as 14 ft (4.3 m), Cv = 469."
+
+[[valve]]
+name = "Model DDX Deluge Valve, 6 in"
+kind = "deluge"
+dn = 150
+equivalent_length_m = 9.0
+basis_c = 120
+cv = 886
+source_url = "https://www.reliablesprinkler.com/files/bulletins/750.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model DDX Type D Double Interlock Preaction System — Bulletin 750"
+source_revision = "Bulletin 750, September 2026"
+source_page = "p. 3"
+source_table = "Table E"
+source_method = "published"
+notes = "Printed as 29.4 ft (9.0 m), Cv = 886."
+
+[[valve]]
+name = "Model DDX Deluge Valve, 8 in"
+kind = "deluge"
+dn = 200
+equivalent_length_m = 16.3
+basis_c = 120
+cv = 1516
+source_url = "https://www.reliablesprinkler.com/files/bulletins/750.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model DDX Type D Double Interlock Preaction System — Bulletin 750"
+source_revision = "Bulletin 750, September 2026"
+source_page = "p. 3"
+source_table = "Table E"
+source_method = "published"
+notes = "Printed as 53.5 ft (16.3 m), Cv = 1516."
+
+[[valve]]
+name = "Model G Swing Check Valve, 1-1/2 in"
+kind = "check"
+dn = 40
+equivalent_length_m = 2.0
+basis_c = 120
+cv = 36
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 6.7 ft (2.0 m) at C=120, Cv = 36."
+
+[[valve]]
+name = "Model G Swing Check Valve, 2 in"
+kind = "check"
+dn = 50
+equivalent_length_m = 2.9
+basis_c = 120
+cv = 67
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 9.6 ft (2.9 m) at C=120, Cv = 67."
+
+[[valve]]
+name = "Model G Swing Check Valve, 2-1/2 in"
+kind = "check"
+dn = 65
+equivalent_length_m = 1.8
+basis_c = 120
+cv = 212
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 6.0 ft (1.8 m) at C=120, Cv = 212."
+
+[[valve]]
+name = "Model G Swing Check Valve, 3 in"
+kind = "check"
+dn = 80
+equivalent_length_m = 1.6
+basis_c = 120
+cv = 376
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 5.3 ft (1.6 m) at C=120, Cv = 376."
+
+[[valve]]
+name = "Model G Swing Check Valve, 4 in"
+kind = "check"
+dn = 100
+equivalent_length_m = 2.2
+basis_c = 120
+cv = 656
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 7.1 ft (2.2 m) at C=120, Cv = 656."
+
+[[valve]]
+name = "Model G Swing Check Valve, 6 in"
+kind = "check"
+dn = 150
+equivalent_length_m = 4.2
+basis_c = 120
+cv = 1395
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 13.7 ft (4.2 m) at C=120, Cv = 1395."
+
+[[valve]]
+name = "Model G Swing Check Valve, 8 in"
+kind = "check"
+dn = 200
+equivalent_length_m = 4.8
+basis_c = 120
+cv = 2818
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 15.9 ft (4.8 m) at C=120, Cv = 2818."
+
+[[valve]]
+name = "Model G Swing Check Valve, 10 in"
+kind = "check"
+dn = 250
+equivalent_length_m = 8.8
+basis_c = 120
+cv = 3928
+source_url = "https://www.reliablesprinkler.com/files/bulletins/807.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model G Swing Check Valve 1-1/2 in to 10 in — Bulletin 807"
+source_revision = "Bulletin 807, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 28.8 ft (8.8 m) at C=120, Cv = 3928."
+
+[[valve]]
+name = "Model CVE Check Valve, 4 in"
+kind = "check"
+dn = 100
+equivalent_length_m = 5.2
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/810.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model CVE Check Valve & Riser Check Valve — Bulletin 810"
+source_revision = "Bulletin 810, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 17 ft (5.2 m) equivalent length."
+
+[[valve]]
+name = "Model CVE Check Valve, 6 in"
+kind = "check"
+dn = 150
+equivalent_length_m = 8.2
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/810.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model CVE Check Valve & Riser Check Valve — Bulletin 810"
+source_revision = "Bulletin 810, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 27 ft (8.2 m) equivalent length."
+
+[[valve]]
+name = "Model CVE Check Valve, 8 in"
+kind = "check"
+dn = 200
+equivalent_length_m = 8.8
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/810.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model CVE Check Valve & Riser Check Valve — Bulletin 810"
+source_revision = "Bulletin 810, June 2025"
+source_page = "p. 1"
+source_table = "Table A"
+source_method = "published"
+notes = "Printed as 29 ft (8.8 m) equivalent length."
+
+[[valve]]
+name = "Model E3 Alarm Check Valve, 2-1/2 in"
+kind = "wet_alarm"
+dn = 65
+equivalent_length_m = 2.4
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/427.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E & E3 2-1/2 in, 3 in & 76 mm Alarm Check Valves with Model E3 Trim — Bulletin 427"
+source_revision = "Bulletin 427, January 2023"
+source_page = "p. 2"
+source_table = "Friction Loss Table"
+source_method = "published"
+notes = "Printed as 7.7 ft (2.4 m) at C=120."
+
+[[valve]]
+name = "Model E3 Alarm Check Valve, 3 in"
+kind = "wet_alarm"
+dn = 80
+equivalent_length_m = 6.6
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/427.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E & E3 2-1/2 in, 3 in & 76 mm Alarm Check Valves with Model E3 Trim — Bulletin 427"
+source_revision = "Bulletin 427, January 2023"
+source_page = "p. 2"
+source_table = "Friction Loss Table"
+source_method = "published"
+notes = "Printed as 21.5 ft (6.6 m) at C=120."
+
+[[valve]]
+name = "Model E Alarm Check Valve with E4 trim, 4 in"
+kind = "wet_alarm"
+dn = 100
+equivalent_length_m = 8.3
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/412.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E and E3 Alarm Check Valve with E4 Trim — Bulletin 412"
+source_revision = "Bulletin 412, April 2025"
+source_page = "p. 2"
+source_table = "Table A — Friction Loss"
+source_method = "published"
+notes = "Printed as 27 ft (8.3 m) at C=120."
+
+[[valve]]
+name = "Model E Alarm Check Valve with E4 trim, 6 in"
+kind = "wet_alarm"
+dn = 150
+equivalent_length_m = 11.1
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/412.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E and E3 Alarm Check Valve with E4 Trim — Bulletin 412"
+source_revision = "Bulletin 412, April 2025"
+source_page = "p. 2"
+source_table = "Table A — Friction Loss"
+source_method = "published"
+notes = "Printed as 36 ft (11.1 m) at C=120."
+
+[[valve]]
+name = "Model E Alarm Check Valve with E4 trim, 8 in"
+kind = "wet_alarm"
+dn = 200
+equivalent_length_m = 11.7
+basis_c = 120
+source_url = "https://www.reliablesprinkler.com/files/bulletins/412.pdf"
+source_retrieved = "2026-11-13"
+source_document = "Model E and E3 Alarm Check Valve with E4 Trim — Bulletin 412"
+source_revision = "Bulletin 412, April 2025"
+source_page = "p. 2"
+source_table = "Table A — Friction Loss"
+source_method = "published"
+notes = "Printed as 37 ft (11.7 m) at C=120."

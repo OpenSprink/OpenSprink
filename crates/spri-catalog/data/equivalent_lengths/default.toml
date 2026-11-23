@@ -1,0 +1,98 @@
+# Equivalent-length table "default": the default table for seamless steel
+# pipe in VdS projects.
+#
+# Every value comes from a public source or is derived from public values by
+# the stated method; the per-cell references are in `REFERENCES.md` next to
+# this file.
+#
+# Sources
+#   * Fittings T/B/W/S/K, DN 20...250: VdS CEA 4001, edition 2010-11 (04),
+#     equivalent-length table of fittings and valves (straight steel pipe at
+#     C = 120). T = standard threaded tee/cross (flow through branch);
+#     B = 90 deg welded bend r/d = 1.5; W = 90 deg threaded elbow; S = gate
+#     valve, straight way; K = alarm valve or check valve (disc type). The
+#     table prints no DN 125 row; DN 125 is linearly interpolated as its
+#     footnote allows. It has no wet/dry/deluge columns.
+#     VdS Schadenverhütung GmbH, https://shop.vds.de/publikation/vds-cea-4001
+#     EN 12845 prints a fitting and valve table on the same basis (C = 120,
+#     DN 20...250); 43 of its 47 matching cells equal these values.
+#   * DN 15 and DN 300...600 (the VdS table prints DN 20...250 only):
+#     - T at DN 300...600: ASC Engineered Solutions (Gruvlok) submittal
+#       PS-SUB-7050-7051-7052-v02 (2026-09-01), p. 2 "Flow Data - Frictional
+#       Resistance (Expressed as Equivalent Straight Pipe)", tee branch, on
+#       0.375 in wall pipe; converted to our bore with
+#       L = L_pub * (d_ours / d_pub)^4.87.
+#       https://www.asc-es.com/resource/7050+Standard+90%C2%BA+Elbow+Submittal
+#     - T, W, S at DN 15: Cat Pumps "Resistance of Valves and Fittings"
+#       (993421A), p. 1, equivalent length of standard pipe (bore 0.622 in),
+#       tee branch / 90 deg elbow / gate valve; converted the same way.
+#       https://catpumps.com/sites/default/files/2019-09/993421A_REF_Resistance%20of%20Valves%20and%20Fittings.pdf
+#     - every other DN 15 / DN 300...600 cell: power-law extrapolation
+#       L = a * d^b, fitted per column (least squares in log-log) to the
+#       DN 20...250 rows above (r^2 >= 0.997). No manufacturer publishes
+#       those cells for this fitting family; where one was found for a
+#       different family (Gruvlok swing check DN 300, 11.3 m converted
+#       12.5 m) the larger, extrapolated value is kept.
+#   * Inner diameter, DN 15...50: DIN 2440:1978-06 medium-weight threaded
+#     steel tube, ID = OD - 2 * wall (2.65 mm up to DN 20, 3.25 mm up to
+#     DN 40, 3.65 mm at DN 50). Retrieved 2026-11-14 from
+#     https://www.dinmedia.de/en/standard/din-2440/721621
+#   * Inner diameter, DN 65...600: EN 10220 seamless, normal wall
+#     (DIN 2448 series), ID = OD - 2 * e; Sikla "Rohre (Abmessungen und
+#     Gewichte)", edition 2019-10, p. 17.2.
+#     https://www.sikla.de/fast/600/17%20Rohre%20(Abmessungen%20und%20Gewichte).pdf
+#   * N (wet alarm valve): Minimax/Viking EMEA wet-pipe alarm valve set
+#     AVW/NMX-GG, product sheet M2-04-01 part 1, amendment 02.22, p. 2
+#     (equivalent length at Hazen-Williams C = 120).
+#     https://www.viking-emea.com/app/uploads/2024/09/7162_Wet-pipe-alarm-valve-set-AVW_NMX-GG_Product-Sheet_M2_0400_001_English_German.pdf
+#   * R (dry alarm valve): Minimax/Viking EMEA dry-pipe alarm valve set TMX GG,
+#     product sheet M2-04-11 part 2, amendment 02.23, p. 2.
+#     https://www.viking-emea.com/app/uploads/2025/01/26594_Dry-pipe-alarm-valve-set-TMX-GG_-FM_English_German_M2_0411_008-1.pdf
+#   * P (deluge valve): Minimax filling/drainage station maximat FSX LWT,
+#     PB12LWT, January 2018, p. 2 (the SPV-FSX water-spray station).
+#     https://www.minimax-mobile.com/fileadmin/user_upload/public/mm/Downloads/Prospekte_LWT/PB12LWTe-FSX_Sept._2018.pdf
+#     DN150 (not published by Minimax): BERMAD 400E 27.4 m (data/valves/bermad.toml).
+#
+# Units: m (equivalent lengths), mm (inner diameter).
+#
+# Column order of each row:
+#   dn, inner_diameter_mm, tee_m, elbow_welded_m, elbow_m,
+#   gate_m, check_m, wet_alarm_m, dry_alarm_m, deluge_m
+
+id = 2
+slug = "vds_en10220_default"
+name = "VdS CEA 4001 / C 120 - seamless steel, DIN 2440 (<=DN50) / EN 10220 (>DN65)"
+material = "Steel seamless"
+standard = "VdS CEA 4001 / DIN 2440 / EN 10220 / manufacturer data"
+edition = "VdS 2010-11 (04); DIN 2440 current; EN 10220 normal wall (Sikla 2019-10); Minimax 2018-2023"
+table = "VdS equivalent-length table + pipe dimension tables + manufacturer sheets"
+source_url = "https://shop.vds.de/publikation/vds-cea-4001"
+retrieved = "2026-11-14"
+units = "m"
+c_factor = 120
+base_c = 120
+dn_semantics = "DN (nominal diameter, mm)"
+columns = ["dn", "inner_diameter_mm", "tee_m", "elbow_welded_m",
+           "elbow_m", "gate_m", "check_m", "wet_alarm_m",
+           "dry_alarm_m", "deluge_m"]
+rows = [
+    [15, 16, 1.08, 0.22, 0.54, 0.13, 0.74, 0, 0, 0],
+    [20, 21.6, 1.25, 0.3, 0.63, 0, 0, 0, 0, 0],
+    [25, 27.2, 1.54, 0.36, 0.77, 0, 0, 0, 0, 0],
+    [32, 35.9, 2.13, 0.49, 1.04, 0, 0, 0, 0, 0],
+    [40, 41.8, 2.44, 0.56, 1.22, 0, 0, 0, 0, 0],
+    [50, 53, 2.91, 0.69, 1.46, 0.38, 2.42, 0, 0, 3.1],
+    [65, 70.3, 3.81, 0.88, 1.89, 0.51, 3.18, 0, 0, 0],
+    [80, 82.5, 4.75, 1.1, 2.37, 0.63, 3.94, 4.6, 7.3, 7.1],
+    [100, 107.1, 6.1, 1.43, 3.04, 0.81, 5.07, 5.4, 7.89, 12],
+    [125, 131.7, 7.36, 1.72, 3.67, 0.97, 6.12, 0, 0, 0],
+    [150, 159.3, 8.61, 2, 4.3, 1.13, 7.17, 9.6, 11.59, 27.4],
+    [200, 207.3, 11.34, 2.64, 5.67, 1.5, 9.4, 11.2, 0, 0],
+    [250, 260.4, 14.85, 3.35, 7.42, 1.97, 12.3, 0, 0, 0],
+    [300, 309.7, 16.43, 3.91, 8.5, 2.29, 14.36, 0, 0, 0],
+    [350, 339.6, 20.48, 4.28, 9.3, 2.52, 15.75, 0, 0, 0],
+    [400, 388.8, 22.91, 4.88, 10.63, 2.88, 18.04, 0, 0, 0],
+    [450, 437, 26.26, 5.47, 11.92, 3.24, 20.28, 0, 0, 0],
+    [500, 486, 28.84, 6.06, 13.23, 3.61, 22.57, 0, 0, 0],
+    [600, 585, 32.85, 7.26, 15.87, 4.35, 27.18, 0, 0, 0],
+]

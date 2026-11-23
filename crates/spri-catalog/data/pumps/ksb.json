@@ -1,0 +1,2694 @@
+{
+ "_comment": "Open KSB Multitec A SX sprinkler-pump curves, digitised from KSB type series booklet 1777.51/4-90 G2 (VdS P 4010032). Only manufacturer-published data. All 25 curves re-digitised 2026-11-22 from the PDF vector paths of the printed Q-H charts (pdftocairo -svg), calibrating the x axis on the printed 0/5000 l/min ticks (checking 1000-4000) and the y axis on the printed head gridlines; this replaces the earlier ~3.4 % x-scale error.",
+ "schema_version": 2,
+ "catalog": {
+  "version": "open-1",
+  "active_index": 0,
+  "groups": [
+   "Alle",
+   "KSB Multitec A SX"
+  ],
+  "pumps": [
+   {
+    "id": 1,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/02 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 1450223.0812250995
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 1440623.1104653445
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 1428113.241164207
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 1411442.468112383
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 1392242.5339490476
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 1370363.9999098093
+     },
+     {
+      "flow": 0.025,
+      "pressure": 1347139.7317250043
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 1323411.0286911046
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 1296384.6279436857
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 1262493.3831071553
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 1209516.783057902
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 1149434.1951583098
+     },
+     {
+      "flow": 0.05,
+      "pressure": 1083112.6681235614
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1009104.0787073411
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 921918.4884357204
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 819665.2663969477
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 701557.1364427825
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 567612.9804741663
+     },
+     {
+      "flow": 0.07139092059710951,
+      "pressure": 548723.4790960876
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/02 (2 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=122.539 pt, 5000 l/min at x=501.363 pt; max residual of the intermediate printed ticks 0.14 pt = 1.9 l/min). Y axis calibrated on the printed head gridlines (top 180 m at y=205.602 pt, bottom 40 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4283 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.36 % of local head (0.23 m at 4126 l/min).",
+     "page": "6"
+    },
+    "impeller_mm": 230.0,
+    "stages": 2
+   },
+   {
+    "id": 2,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/02 ø235",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 1514050.652977344
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 1504450.6834621592
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 1491926.703403807
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 1475669.5117241237
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 1456913.1606496996
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 1435622.5784570682
+     },
+     {
+      "flow": 0.025,
+      "pressure": 1412444.5772205514
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 1389332.6499700667
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 1363735.333806856
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 1333483.9499091331
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 1287105.2199341648
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 1229532.6033048609
+     },
+     {
+      "flow": 0.05,
+      "pressure": 1166462.270880544
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1096811.3496537888
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1018034.1439823211
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 924998.7540594257
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 817120.9035336002
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 694735.4803558206
+     },
+     {
+      "flow": 0.07454108798946456,
+      "pressure": 572900.189187921
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/02 (2 stages), impeller ø235 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=122.539 pt, 5000 l/min at x=501.363 pt; max residual of the intermediate printed ticks 0.14 pt = 1.9 l/min). Y axis calibrated on the printed head gridlines (top 180 m at y=205.602 pt, bottom 40 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4472 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.27 % of local head (0.21 m at 4134 l/min).",
+     "page": "6"
+    },
+    "impeller_mm": 235.0,
+    "stages": 2
+   },
+   {
+    "id": 3,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/02 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 1645893.8875430718
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 1636293.921851985
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 1624191.972566603
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 1608736.3396921342
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 1590202.4440586136
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 1569529.2651096748
+     },
+     {
+      "flow": 0.025,
+      "pressure": 1547011.487852397
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 1524493.7175480237
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 1500697.7598517323
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 1474876.3038896862
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 1443125.143222429
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 1393085.6451591603
+     },
+     {
+      "flow": 0.05,
+      "pressure": 1333938.2247232532
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1270725.068675527
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1202010.9217646574
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1124830.437050451
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1035316.490814913
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 932437.4193601974
+     },
+     {
+      "flow": 0.075,
+      "pressure": 815372.6515638034
+     },
+     {
+      "flow": 0.07916666666666666,
+      "pressure": 684346.7206464536
+     },
+     {
+      "flow": 0.08101328160616186,
+      "pressure": 622558.9854090177
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/02 (2 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=122.539 pt, 5000 l/min at x=501.363 pt; max residual of the intermediate printed ticks 0.14 pt = 1.9 l/min). Y axis calibrated on the printed head gridlines (top 180 m at y=205.602 pt, bottom 40 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4861 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.28 % of local head (0.22 m at 4616 l/min).",
+     "page": "6"
+    },
+    "impeller_mm": 245.0,
+    "stages": 2
+   },
+   {
+    "id": 4,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/03 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 2087641.7490063794
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 2079081.800955903
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 2066137.3748069287
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 2048026.3783366391
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 2025415.2969539855
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 1995980.3091301944
+     },
+     {
+      "flow": 0.025,
+      "pressure": 1960274.6151300534
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 1917892.7688040168
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 1868096.746768976
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 1805870.1651721278
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 1724389.1175723348
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 1630593.406663901
+     },
+     {
+      "flow": 0.05,
+      "pressure": 1528631.3476876435
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1402873.7197081845
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1256726.4368724318
+     },
+     {
+      "flow": 0.060566666666666664,
+      "pressure": 1166493.1442693411
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1075380.9599434566
+     },
+     {
+      "flow": 0.06424090134435785,
+      "pressure": 982022.6368860092
+     },
+     {
+      "flow": 0.06554657735262624,
+      "pressure": 903935.1059902752
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/03 (3 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=136.680 pt, 5000 l/min at x=515.684 pt; max residual of the intermediate printed ticks 0.18 pt = 2.4 l/min). Y axis calibrated on the printed head gridlines (top 270 m at y=205.484 pt, bottom 80 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (3933 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.21 % of local head (0.31 m at 3104 l/min).",
+     "page": "7"
+    },
+    "impeller_mm": 230.0,
+    "stages": 3
+   },
+   {
+    "id": 5,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/03 ø237",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 2283985.7186553
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 2277770.014687667
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 2265321.5231921813
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 2248907.2803586996
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 2227402.7766147945
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 2200808.0119604664
+     },
+     {
+      "flow": 0.025,
+      "pressure": 2168569.692861119
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 2130060.770285674
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 2084801.725056903
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 2031058.9022136498
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 1967408.3228618365
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 1892441.5339274325
+     },
+     {
+      "flow": 0.05,
+      "pressure": 1803773.785492316
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1698900.9908018447
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1576144.5718145121
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1430703.3065176008
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1263236.6749075726
+     },
+     {
+      "flow": 0.0688,
+      "pressure": 1162505.6222333568
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 1057145.6044486947
+     },
+     {
+      "flow": 0.0727801044641165,
+      "pressure": 951444.2586355384
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/03 (3 stages), impeller ø237 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=136.680 pt, 5000 l/min at x=515.684 pt; max residual of the intermediate printed ticks 0.18 pt = 2.4 l/min). Y axis calibrated on the printed head gridlines (top 270 m at y=205.484 pt, bottom 80 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4367 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.39 % of local head (0.54 m at 3872 l/min).",
+     "page": "7"
+    },
+    "impeller_mm": 237.0,
+    "stages": 3
+   },
+   {
+    "id": 6,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/03 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 2523338.665765268
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 2516573.94606884
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 2504674.4657039368
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 2488260.2228704556
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 2467309.0032307035
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 2441562.3477069605
+     },
+     {
+      "flow": 0.025,
+      "pressure": 2410445.813823925
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 2373397.396069103
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 2329798.2125832345
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 2279448.8970135977
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 2220062.5291557685
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2150458.75701363
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2069425.2024910073
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1974905.1711419555
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1864422.4568756104
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1735713.2203632826
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1586325.1542581597
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 1414164.7000251806
+     },
+     {
+      "flow": 0.075,
+      "pressure": 1224476.3611699324
+     },
+     {
+      "flow": 0.07777366025442677,
+      "pressure": 1094045.370816231
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/03 (3 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=136.680 pt, 5000 l/min at x=515.684 pt; max residual of the intermediate printed ticks 0.18 pt = 2.4 l/min). Y axis calibrated on the printed head gridlines (top 270 m at y=205.484 pt, bottom 80 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4666 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.21 % of local head (0.32 m at 4132 l/min).",
+     "page": "7"
+    },
+    "impeller_mm": 245.0,
+    "stages": 3
+   },
+   {
+    "id": 7,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/04 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 2783200.1154767973
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 2774720.2266296647
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 2758149.4486732767
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 2736005.517389163
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 2707335.4402606348
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 2670942.60441787
+     },
+     {
+      "flow": 0.025,
+      "pressure": 2626827.009860868
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 2573373.46387826
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 2509925.7565231523
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 2434226.791272109
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 2342650.894061906
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2234618.9268210805
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2105400.358508216
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 1952423.8647978096
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1769702.547062958
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1555989.2788018417
+     },
+     {
+      "flow": 0.06476666666666667,
+      "pressure": 1418130.1105492767
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1289439.1626109385
+     },
+     {
+      "flow": 0.06806081363728077,
+      "pressure": 1188981.9213602447
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/04 (4 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 360 m at y=205.484 pt, bottom 100 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4084 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.36 % of local head (0.61 m at 3632 l/min).",
+     "page": "8"
+    },
+    "impeller_mm": 230.0,
+    "stages": 4
+   },
+   {
+    "id": 8,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/04 ø232",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 2931900.98643839
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 2921805.8816899327
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 2905552.7808105913
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 2883898.7817099323
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 2855228.704581404
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 2819592.9943548487
+     },
+     {
+      "flow": 0.025,
+      "pressure": 2776234.5383188734
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 2724396.2108572675
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 2662412.2968999203
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 2589677.095953866
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 2502152.5746214124
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2398425.423149093
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2275315.675234376
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 2131258.6089053685
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 1958777.8669043789
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1758850.3661472716
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1519392.4592815852
+     },
+     {
+      "flow": 0.07084144896500359,
+      "pressure": 1236984.1717436668
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/04 (4 stages), impeller ø232 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 360 m at y=205.484 pt, bottom 100 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4250 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.40 % of local head (0.67 m at 3876 l/min).",
+     "page": "8"
+    },
+    "impeller_mm": 232.0,
+    "stages": 4
+   },
+   {
+    "id": 9,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/04 ø244",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 3323691.9249517787
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 3314345.8142883405
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 3298908.4484580467
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 3276758.67984803
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 3248584.385133677
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 3213705.813428148
+     },
+     {
+      "flow": 0.025,
+      "pressure": 3172020.2375191054
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3123078.5861909627
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3064603.1484254687
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 2996913.533248268
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 2917162.2413695273
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2824287.3312696833
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2715548.3667923408
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 2579582.0995774847
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 2429367.009410951
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2263630.7684061327
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2064235.7126969993
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 1828983.5334235795
+     },
+     {
+      "flow": 0.075,
+      "pressure": 1588028.5499571362
+     },
+     {
+      "flow": 0.07778573589624116,
+      "pressure": 1426671.2032419802
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/04 (4 stages), impeller ø244 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 360 m at y=205.484 pt, bottom 100 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4667 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.27 % of local head (0.59 m at 3876 l/min).",
+     "page": "8"
+    },
+    "impeller_mm": 244.0,
+    "stages": 4
+   },
+   {
+    "id": 10,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/04 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 3364728.5145691065
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 3355506.027492069
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 3339187.9134915504
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 3317483.4436514163
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 3289620.97578339
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 3255550.0133383614
+     },
+     {
+      "flow": 0.025,
+      "pressure": 3213705.8214396215
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3164189.354470936
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3106899.658048538
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3038924.7168898596
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 2960047.8033247124
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2867645.795317133
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2759224.4134050473
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 2633342.694230892
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 2486049.898087461
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2314451.523100528
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2117173.9225155
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 1885516.099336424
+     },
+     {
+      "flow": 0.075,
+      "pressure": 1640668.9280267046
+     },
+     {
+      "flow": 0.07843085703347838,
+      "pressure": 1438280.5782421387
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/04 (4 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 360 m at y=205.484 pt, bottom 100 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4706 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.17 % of local head (0.37 m at 3870 l/min).",
+     "page": "8"
+    },
+    "impeller_mm": 245.0,
+    "stages": 4
+   },
+   {
+    "id": 11,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/05 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 3480295.512649298
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 3468150.8979701973
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 3446896.826098605
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 3418580.074919427
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 3382144.5231395545
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 3336534.083216939
+     },
+     {
+      "flow": 0.025,
+      "pressure": 3280890.668202857
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3214026.1564086494
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3134026.3733435445
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3039071.392879102
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 2924455.9841625635
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2788547.997769402
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2627329.529265052
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 2433770.5853977567
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 2203735.043252283
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 1936207.819524366
+     },
+     {
+      "flow": 0.06463333333333333,
+      "pressure": 1772181.8531926954
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1597842.9020301905
+     },
+     {
+      "flow": 0.06749456114294179,
+      "pressure": 1523073.6160524117
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/05 (5 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=135.184 pt, 5000 l/min at x=514.125 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 460 m at y=205.484 pt, bottom 120 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4050 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.38 % of local head (0.80 m at 3640 l/min).",
+     "page": "9"
+    },
+    "impeller_mm": 230.0,
+    "stages": 5
+   },
+   {
+    "id": 12,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/05 ø234",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 3664586.061348006
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 3652440.8873779443
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 3632176.902850626
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 3603860.1516714483
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 3568414.7041113796
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 3522870.2643865393
+     },
+     {
+      "flow": 0.025,
+      "pressure": 3469207.040936534
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3403398.6504354347
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3325379.058934408
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3233490.240992989
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 3122900.029986363
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 2993300.7429451365
+     },
+     {
+      "flow": 0.05,
+      "pressure": 2839373.751902708
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 2657130.0265566316
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 2441487.0454123383
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2190332.599634673
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1893699.7312054706
+     },
+     {
+      "flow": 0.07084133226537312,
+      "pressure": 1569674.19874359
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/05 (5 stages), impeller ø234 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=135.184 pt, 5000 l/min at x=514.125 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 460 m at y=205.484 pt, bottom 120 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4250 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.28 % of local head (0.59 m at 3882 l/min).",
+     "page": "9"
+    },
+    "impeller_mm": 234.0,
+    "stages": 5
+   },
+   {
+    "id": 13,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/05 ø244",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 4153693.629349194
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 4142671.2479985086
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 4122274.7255456448
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 4094948.0785862706
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 4060492.718370476
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 4016994.487283018
+     },
+     {
+      "flow": 0.025,
+      "pressure": 3964321.3680528165
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3901549.2566578444
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3828612.1529003247
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3742795.9269222184
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 3642651.7615915095
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 3524850.588090232
+     },
+     {
+      "flow": 0.05,
+      "pressure": 3388256.724205375
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 3227227.632316756
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3040891.5065714447
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2822212.2125699664
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2568863.5825621597
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 2277019.733095436
+     },
+     {
+      "flow": 0.075,
+      "pressure": 1960951.532848769
+     },
+     {
+      "flow": 0.07723249701446665,
+      "pressure": 1789409.7124267325
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/05 (5 stages), impeller ø244 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=135.184 pt, 5000 l/min at x=514.125 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 460 m at y=205.484 pt, bottom 120 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4634 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.18 % of local head (0.45 m at 4140 l/min).",
+     "page": "9"
+    },
+    "impeller_mm": 244.0,
+    "stages": 5
+   },
+   {
+    "id": 14,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/05 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 4205310.665731792
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 4193823.699159742
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 4173891.766358528
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 4145941.8475902914
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 4110129.5676192814
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 4066565.319458518
+     },
+     {
+      "flow": 0.025,
+      "pressure": 4014579.735732103
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3953277.8080356526
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3881285.2981307856
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3796269.010644417
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 3696032.1484668995
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 3580560.029302349
+     },
+     {
+      "flow": 0.05,
+      "pressure": 3444916.8312231614
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 3285907.3524372247
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3101858.346078685
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2885974.4373094733
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2634885.991729581
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 2347910.6542158327
+     },
+     {
+      "flow": 0.075,
+      "pressure": 2021290.2870216137
+     },
+     {
+      "flow": 0.07786474114877713,
+      "pressure": 1784327.233807954
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/05 (5 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=135.184 pt, 5000 l/min at x=514.125 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 460 m at y=205.484 pt, bottom 120 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4672 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.26 % of local head (0.68 m at 4116 l/min).",
+     "page": "9"
+    },
+    "impeller_mm": 245.0,
+    "stages": 5
+   },
+   {
+    "id": 15,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/06 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 4175283.758231623
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 4161709.7280072053
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 4135668.2568874727
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 4101733.1841513175
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 4057617.608455201
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 4002141.1400812343
+     },
+     {
+      "flow": 0.025,
+      "pressure": 3935377.581678116
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 3855040.013041421
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 3757734.8891757634
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3643388.4640151015
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 3505362.6424470344
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 3341105.8205100703
+     },
+     {
+      "flow": 0.05,
+      "pressure": 3146165.8481553905
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 2912382.8665761827
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 2636474.386781153
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2312578.198383955
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 1938885.9551591869
+     },
+     {
+      "flow": 0.06806081363728077,
+      "pressure": 1807870.2119805503
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/06 (6 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 540 m at y=205.484 pt, bottom 160 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4084 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.31 % of local head (0.78 m at 3644 l/min).",
+     "page": "10"
+    },
+    "impeller_mm": 230.0,
+    "stages": 6
+   },
+   {
+    "id": 16,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/06 ø236",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 4511388.567040911
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 4496707.954762599
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 4470666.483642868
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 4437837.9979759045
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 4393722.403418902
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 4340532.874110245
+     },
+     {
+      "flow": 0.025,
+      "pressure": 4274875.902776319
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 4196751.470556236
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 4104020.2248211964
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 3995354.227138574
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 3865220.636466838
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 3711332.4760189075
+     },
+     {
+      "flow": 0.05,
+      "pressure": 3530222.492455127
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 3316357.807012194
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3064248.0893852427
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2768636.0810594303
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2423257.287245675
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 2037142.1452313554
+     },
+     {
+      "flow": 0.07223820930139849,
+      "pressure": 1902888.4983854692
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/06 (6 stages), impeller ø236 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 540 m at y=205.484 pt, bottom 160 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4334 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.28 % of local head (0.73 m at 3874 l/min).",
+     "page": "10"
+    },
+    "impeller_mm": 236.0,
+    "stages": 6
+   },
+   {
+    "id": 17,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/06 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 5046677.503307464
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 5031908.8647518195
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 5008168.579411757
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 4974413.6375715025
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 4931224.499187791
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 4879216.311690988
+     },
+     {
+      "flow": 0.025,
+      "pressure": 4816720.450287004
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 4740001.859595516
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 4649415.903345623
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 4549897.624202466
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 4433265.740929467
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 4292708.66852673
+     },
+     {
+      "flow": 0.05,
+      "pressure": 4127774.897006829
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 3937664.7624792047
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3714726.1234237324
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 3454385.1394315627
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 3155384.572659024
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 2806627.2474577487
+     },
+     {
+      "flow": 0.075,
+      "pressure": 2437508.8672515345
+     },
+     {
+      "flow": 0.07778573589624116,
+      "pressure": 2188090.741632462
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/06 (6 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.980 pt, 5000 l/min at x=499.926 pt; max residual of the intermediate printed ticks 0.17 pt = 2.2 l/min). Y axis calibrated on the printed head gridlines (top 540 m at y=205.484 pt, bottom 160 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4667 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.18 % of local head (0.59 m at 3884 l/min).",
+     "page": "10"
+    },
+    "impeller_mm": 245.0,
+    "stages": 6
+   },
+   {
+    "id": 18,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/07 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 4872138.996506798
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 4855707.278035587
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 4825612.239096475
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 4787212.023225468
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 4736488.040613458
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 4673529.562814067
+     },
+     {
+      "flow": 0.025,
+      "pressure": 4594884.077675429
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 4500907.214412387
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 4388567.270115463
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 4256041.302023392
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 4097484.5283487043
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 3906763.2283087955
+     },
+     {
+      "flow": 0.05,
+      "pressure": 3681732.556612126
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 3411859.490060785
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3090594.469556584
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 2715922.70515496
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2278876.1406377987
+     },
+     {
+      "flow": 0.06881389155871576,
+      "pressure": 2039186.0167688425
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/07 (7 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=134.824 pt, 5000 l/min at x=513.828 pt; max residual of the intermediate printed ticks 0.12 pt = 1.6 l/min). Y axis calibrated on the printed head gridlines (top 640 m at y=205.484 pt, bottom 180 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4129 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.33 % of local head (1.00 m at 3598 l/min).",
+     "page": "11"
+    },
+    "impeller_mm": 230.0,
+    "stages": 7
+   },
+   {
+    "id": 19,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/07 ø238",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 5447517.143438806
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 5407777.401832443
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 5373574.410204196
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 5336513.747101161
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 5285879.058874374
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 5224170.81662613
+     },
+     {
+      "flow": 0.025,
+      "pressure": 5148888.549254136
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 5059853.645156344
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 4952958.197306818
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 4828111.207202093
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 4680406.025219537
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 4505015.299728293
+     },
+     {
+      "flow": 0.05,
+      "pressure": 4299129.557216269
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 4055732.872213398
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3772107.1689362577
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 3436507.2018327634
+     },
+     {
+      "flow": 0.06496666666666667,
+      "pressure": 3215929.2707402376
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 3041968.6975423344
+     },
+     {
+      "flow": 0.0688,
+      "pressure": 2800954.6824162514
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 2544853.0698304027
+     },
+     {
+      "flow": 0.07339861835482872,
+      "pressure": 2199484.7082246873
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/07 (7 stages), impeller ø238 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=134.824 pt, 5000 l/min at x=513.828 pt; max residual of the intermediate printed ticks 0.12 pt = 1.6 l/min). Y axis calibrated on the printed head gridlines (top 640 m at y=205.484 pt, bottom 180 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4404 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.21 % of local head (0.77 m at 3622 l/min).",
+     "page": "11"
+    },
+    "impeller_mm": 238.0,
+    "stages": 7
+   },
+   {
+    "id": 20,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/07 ø243",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 5791333.034908238
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 5776388.8559719175
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 5747485.356891672
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 5707745.611084295
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 5658450.45279388
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 5596831.527762461
+     },
+     {
+      "flow": 0.025,
+      "pressure": 5522888.790326838
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 5435193.438997014
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 5331069.354364261
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 5210507.578046954
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 5068069.585801213
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 4901473.733026469
+     },
+     {
+      "flow": 0.05,
+      "pressure": 4706393.215230915
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 4477221.946945639
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 4211166.333681397
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 3898424.792625116
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 3535097.5993433935
+     },
+     {
+      "flow": 0.06903333333333334,
+      "pressure": 3309563.707492537
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 3108719.576671987
+     },
+     {
+      "flow": 0.073,
+      "pressure": 2828265.8720181594
+     },
+     {
+      "flow": 0.075,
+      "pressure": 2531647.5105304
+     },
+     {
+      "flow": 0.07650863996086653,
+      "pressure": 2293967.1758777825
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/07 (7 stages), impeller ø243 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=134.824 pt, 5000 l/min at x=513.828 pt; max residual of the intermediate printed ticks 0.12 pt = 1.6 l/min). Y axis calibrated on the printed head gridlines (top 640 m at y=205.484 pt, bottom 180 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4591 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.26 % of local head (0.79 m at 4294 l/min).",
+     "page": "11"
+    },
+    "impeller_mm": 243.0,
+    "stages": 7
+   },
+   {
+    "id": 21,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/07 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 5888583.823350833
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 5870812.554805781
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 5843396.598571008
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 5805085.699916826
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 5755705.329774637
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 5696449.973451714
+     },
+     {
+      "flow": 0.025,
+      "pressure": 5623408.307884084
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 5536552.163301853
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 5435193.469631459
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 5315974.20937773
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 5178079.293034626
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 5014857.525826275
+     },
+     {
+      "flow": 0.05,
+      "pressure": 4825146.655072116
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 4603605.727873367
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 4346145.722448256
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 4044388.1563772224
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 3692128.0041691493
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 3295030.499144388
+     },
+     {
+      "flow": 0.07306666666666667,
+      "pressure": 3029643.7372254264
+     },
+     {
+      "flow": 0.075,
+      "pressure": 2759770.6478424836
+     },
+     {
+      "flow": 0.0777866602166237,
+      "pressure": 2331027.869615263
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/07 (7 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=134.824 pt, 5000 l/min at x=513.828 pt; max residual of the intermediate printed ticks 0.12 pt = 1.6 l/min). Y axis calibrated on the printed head gridlines (top 640 m at y=205.484 pt, bottom 180 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4667 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.29 % of local head (1.03 m at 4142 l/min).",
+     "page": "11"
+    },
+    "impeller_mm": 245.0,
+    "stages": 7
+   },
+   {
+    "id": 22,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/08 ø230",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 5616483.145969468
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 5595050.458207457
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 5559290.5152925365
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 5512965.723332124
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 5453874.370445507
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 5378860.028914352
+     },
+     {
+      "flow": 0.025,
+      "pressure": 5288587.624007178
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 5178744.0779790785
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 5048284.328975914
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 4891033.7330757845
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 4706060.257773592
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 4483579.948147764
+     },
+     {
+      "flow": 0.05,
+      "pressure": 4217418.751699292
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 3901996.6032734592
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 3527612.8210277176
+     },
+     {
+      "flow": 0.06043333333333333,
+      "pressure": 3316780.5313336574
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 3065323.5403815405
+     },
+     {
+      "flow": 0.0646,
+      "pressure": 2768058.039039569
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 2434080.5030039367
+     },
+     {
+      "flow": 0.06890662371886026,
+      "pressure": 2044564.969672522
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/08 (8 stages), impeller ø230 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.621 pt, 5000 l/min at x=499.625 pt; max residual of the intermediate printed ticks 0.12 pt = 1.5 l/min). Y axis calibrated on the printed head gridlines (top 750 m at y=205.484 pt, bottom 150 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4134 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.24 % of local head (0.89 m at 3382 l/min).",
+     "page": "12"
+    },
+    "impeller_mm": 230.0,
+    "stages": 8
+   },
+   {
+    "id": 23,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/08 ø238",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 6168607.607757948
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 6147509.928473317
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 6113162.201566492
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 6068549.633570865
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 6011357.013138373
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 5938089.884567702
+     },
+     {
+      "flow": 0.025,
+      "pressure": 5851887.635299876
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 5748690.272391214
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 5625335.905727926
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 5480665.36226466
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 5309087.500967183
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 5107224.307291079
+     },
+     {
+      "flow": 0.05,
+      "pressure": 4869600.38472886
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 4591202.833213173
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 4259321.87441807
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 3870768.7183252107
+     },
+     {
+      "flow": 0.06496666666666667,
+      "pressure": 3624176.4857162316
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 3425805.812581875
+     },
+     {
+      "flow": 0.06886666666666667,
+      "pressure": 3127381.064079361
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 2816110.018279873
+     },
+     {
+      "flow": 0.07305675477439993,
+      "pressure": 2426975.265586252
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/08 (8 stages), impeller ø238 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.621 pt, 5000 l/min at x=499.625 pt; max residual of the intermediate printed ticks 0.12 pt = 1.5 l/min). Y axis calibrated on the printed head gridlines (top 750 m at y=205.484 pt, bottom 150 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4383 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.22 % of local head (0.74 m at 4064 l/min).",
+     "page": "12"
+    },
+    "impeller_mm": 238.0,
+    "stages": 8
+   },
+   {
+    "id": 24,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/08 ø243",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 6620674.060378596
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 6599241.392390736
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 6564567.349324419
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 6518752.38076259
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 6461676.231267348
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 6390156.345437506
+     },
+     {
+      "flow": 0.025,
+      "pressure": 6304425.6353672175
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 6202503.946221502
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 6082250.425328932
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 5941700.919152422
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 5776354.669029404
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 5582965.269843149
+     },
+     {
+      "flow": 0.05,
+      "pressure": 5357310.36855592
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 5092517.539589707
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 4782879.170973019
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 4419282.198243743
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 4001228.5752745336
+     },
+     {
+      "flow": 0.0688,
+      "pressure": 3767099.894384822
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 3505799.585960354
+     },
+     {
+      "flow": 0.07293333333333334,
+      "pressure": 3203154.4991722833
+     },
+     {
+      "flow": 0.075,
+      "pressure": 2874582.880968515
+     },
+     {
+      "flow": 0.07650861231714814,
+      "pressure": 2619985.9123474592
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/08 (8 stages), impeller ø243 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.621 pt, 5000 l/min at x=499.625 pt; max residual of the intermediate printed ticks 0.12 pt = 1.5 l/min). Y axis calibrated on the printed head gridlines (top 750 m at y=205.484 pt, bottom 150 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4591 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.17 % of local head (0.79 m at 3630 l/min).",
+     "page": "12"
+    },
+    "impeller_mm": 243.0,
+    "stages": 8
+   },
+   {
+    "id": 25,
+    "manufacturer": "KSB",
+    "model": "Multitec A SX 100/08 ø245",
+    "speed_rpm": 2975,
+    "curve": [
+     {
+      "flow": 0.0,
+      "pressure": 6727837.471636919
+     },
+     {
+      "flow": 0.004166666666666667,
+      "pressure": 6708152.034686211
+     },
+     {
+      "flow": 0.008333333333333333,
+      "pressure": 6674255.775669023
+     },
+     {
+      "flow": 0.0125,
+      "pressure": 6629643.207673396
+     },
+     {
+      "flow": 0.016666666666666666,
+      "pressure": 6572450.587240904
+     },
+     {
+      "flow": 0.020833333333333332,
+      "pressure": 6502215.861300495
+     },
+     {
+      "flow": 0.025,
+      "pressure": 6416947.204301256
+     },
+     {
+      "flow": 0.029166666666666667,
+      "pressure": 6316889.258613967
+     },
+     {
+      "flow": 0.03333333333333333,
+      "pressure": 6199009.532267322
+     },
+     {
+      "flow": 0.0375,
+      "pressure": 6061327.900206684
+     },
+     {
+      "flow": 0.041666666666666664,
+      "pressure": 5900582.848605242
+     },
+     {
+      "flow": 0.04583333333333333,
+      "pressure": 5713394.144315121
+     },
+     {
+      "flow": 0.05,
+      "pressure": 5493129.0934575675
+     },
+     {
+      "flow": 0.05416666666666667,
+      "pressure": 5237279.313854179
+     },
+     {
+      "flow": 0.058333333333333334,
+      "pressure": 4939257.552105801
+     },
+     {
+      "flow": 0.0625,
+      "pressure": 4588665.327035967
+     },
+     {
+      "flow": 0.06666666666666667,
+      "pressure": 4181657.168240285
+     },
+     {
+      "flow": 0.07083333333333333,
+      "pressure": 3717012.7278196854
+     },
+     {
+      "flow": 0.07263333333333333,
+      "pressure": 3477642.348487831
+     },
+     {
+      "flow": 0.075,
+      "pressure": 3122923.171425936
+     },
+     {
+      "flow": 0.07778663279249208,
+      "pressure": 2664598.5518705654
+     }
+    ],
+    "notes": "KSB Multitec A SX 100/08 (8 stages), impeller ø245 mm, 2975 rpm, VdS-approved sprinkler pump. Q-H curve digitised from the published chart; motor size selected per project (chart example motors 90/110 kW). Re-digitised 2026-11-22 from the PDF vector paths; see source.notes for the calibration.",
+    "approval": "VdS P 4010032",
+    "group_nr": 1,
+    "duty_point": {
+     "flow": 0.0,
+     "pressure": 0.0
+    },
+    "raw_fields": [],
+    "provenance": {},
+    "source": {
+     "url": "https://www.ksb.com/en-gb/lc/products/pump/ring-section-pump/multitec/M07A",
+     "retrieved": "2026-11-12",
+     "document": "KSB Baureihenheft / Type Series Booklet 1777.51/4-90 G2, Multitec A SX — Hochdruckpumpe für Sprinkleranlagen / High-Pressure Pump for Sprinkler Installations",
+     "revision": "1777.51/4-90 G2",
+     "method": "digitised",
+     "notes": "Q-H curve re-digitised 2026-11-22 from the PDF vector paths (pdftocairo -svg). X axis calibrated on the printed 0/1000/2000/3000/4000/5000 l/min gridlines (0 l/min at x=120.621 pt, 5000 l/min at x=499.625 pt; max residual of the intermediate printed ticks 0.12 pt = 1.5 l/min). Y axis calibrated on the printed head gridlines (top 750 m at y=205.484 pt, bottom 150 m at y=402.805 pt). Sampled at the printed shut-off (0 l/min) and curve end (4667 l/min) plus 250-l/min points refined where needed; max linear-interpolation deviation from the vector path 0.38 % of local head (1.52 m at 4154 l/min).",
+     "page": "12"
+    },
+    "impeller_mm": 245.0,
+    "stages": 8
+   }
+  ]
+ }
+}

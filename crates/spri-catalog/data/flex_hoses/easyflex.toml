@@ -1,0 +1,179 @@
+# Flexible sprinkler hoses — Easyflex
+#
+# Source: Easyflex 'Standard Braided Flexible Sprinkler Connection' submittal
+# EF221403-02 (updated 12/2025).  UL and FM publish equivalent lengths in feet
+# of 1 in Schedule 40 pipe; converted to metres here (1 ft = 0.3048 m).
+#
+# Easyflex also makes an unbraided hose (EFU series); its submittal PDF is a
+# scanned image without a text layer, so it is not transcribed here.
+
+schema_version = 1
+manufacturer = "Easyflex"
+
+[[model]]
+id = "easyflex-efb-dn15"
+name = "Easyflex EFB braided, 1/2 in outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 5.49, fm = 8.23 }
+max_bends = { ul = 1, fm = 1 }
+raw = "24 in; UL 18 ft; FM 27.0 ft (K5.6)"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { ul = 9.45, fm = 11.40 }
+max_bends = { ul = 2, fm = 2 }
+raw = "36 in; UL 31 ft; FM 37.4 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { ul = 14.63, fm = 16.73 }
+max_bends = { ul = 3, fm = 3 }
+raw = "48 in; UL 48 ft; FM 54.9 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1524
+equivalent_length_m = { ul = 18.29, fm = 22.10 }
+max_bends = { ul = 4, fm = 4 }
+raw = "60 in; UL 60 ft; FM 72.5 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1829
+equivalent_length_m = { ul = 21.64, fm = 27.58 }
+max_bends = { ul = 4, fm = 4 }
+raw = "72 in; UL 71 ft; FM 90.5 ft (K5.6)"
+
+[model.source]
+url = "https://easyflexusa.com/wp-content/uploads/2025/12/Submittal_Easyflex_Standard_BraidedFlexible_Sprinkler_Connection-1.pdf"
+retrieved = "2026-11-17"
+document = "Easyflex Standard Braided Flexible Sprinkler Connection submittal, EF221403-02 (12/2025)"
+page = "pp. 1-3 (UL table p. 1, FM straight p. 2, FM 90° elbow p. 3)"
+notes = "Standards as printed: 'UL' (UL 2443, 4 in min bend radius, C=120) and 'FM' (FM 1637, 8 in min bend radius, C=120). FM values are listed per sprinkler K-factor; the K5.6 value is recorded here, K8.0 is in the 3/4 in model."
+
+[[model]]
+id = "easyflex-efb-dn20"
+name = "Easyflex EFB braided, 3/4 in outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { ul = 5.49, fm = 5.67 }
+max_bends = { ul = 1, fm = 1 }
+raw = "24 in; UL 18 ft; FM 18.6 ft (K8.0)"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { ul = 10.36, fm = 9.27 }
+max_bends = { ul = 2, fm = 2 }
+raw = "36 in; UL 34 ft; FM 30.4 ft (K8.0)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { ul = 15.54, fm = 14.72 }
+max_bends = { ul = 3, fm = 3 }
+raw = "48 in; UL 51 ft; FM 48.3 ft (K8.0)"
+
+[[model.length]]
+length_mm = 1524
+equivalent_length_m = { ul = 19.81, fm = 20.18 }
+max_bends = { ul = 4, fm = 4 }
+raw = "60 in; UL 65 ft; FM 66.2 ft (K8.0)"
+
+[[model.length]]
+length_mm = 1829
+equivalent_length_m = { ul = 21.95, fm = 25.30 }
+max_bends = { ul = 4, fm = 4 }
+raw = "72 in; UL 72 ft; FM 83.0 ft (K8.0)"
+
+[model.source]
+url = "https://easyflexusa.com/wp-content/uploads/2025/12/Submittal_Easyflex_Standard_BraidedFlexible_Sprinkler_Connection-1.pdf"
+retrieved = "2026-11-17"
+document = "Easyflex Standard Braided Flexible Sprinkler Connection submittal, EF221403-02 (12/2025)"
+page = "pp. 1-3"
+notes = "UL and FM. FM value for K8.0 recorded; the source table lists only K5.6 and K8.0 for this series."
+
+[[model]]
+id = "easyflex-efb-elbow-dn15"
+name = "Easyflex EFB braided, 1/2 in outlet, 90 degree elbow"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { fm = 8.66 }
+max_bends = 1
+raw = "24 in; FM 28.4 ft (K5.6)"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { fm = 11.83 }
+max_bends = 2
+raw = "36 in; FM 38.8 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { fm = 17.40 }
+max_bends = 3
+raw = "48 in; FM 57.1 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1524
+equivalent_length_m = { fm = 22.98 }
+max_bends = 4
+raw = "60 in; FM 75.4 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1829
+equivalent_length_m = { fm = 27.71 }
+max_bends = 4
+raw = "72 in; FM 90.9 ft (K5.6)"
+
+[model.source]
+url = "https://easyflexusa.com/wp-content/uploads/2025/12/Submittal_Easyflex_Standard_BraidedFlexible_Sprinkler_Connection-1.pdf"
+retrieved = "2026-11-17"
+document = "Easyflex Standard Braided Flexible Sprinkler Connection submittal, EF221403-02 (12/2025)"
+page = "p. 3 (FM, 90° elbow)"
+notes = "FM only. 8 in min bend radius."
+
+[[model]]
+id = "easyflex-efb-elbow-dn20"
+name = "Easyflex EFB braided, 3/4 in outlet, 90 degree elbow"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 610
+equivalent_length_m = { fm = 6.00 }
+max_bends = 1
+raw = "24 in; FM 19.7 ft (K8.0)"
+
+[[model.length]]
+length_mm = 914
+equivalent_length_m = { fm = 9.42 }
+max_bends = 2
+raw = "36 in; FM 30.9 ft (K8.0)"
+
+[[model.length]]
+length_mm = 1219
+equivalent_length_m = { fm = 15.36 }
+max_bends = 3
+raw = "48 in; FM 50.4 ft (K8.0)"
+
+[[model.length]]
+length_mm = 1524
+equivalent_length_m = { fm = 21.31 }
+max_bends = 4
+raw = "60 in; FM 69.9 ft (K8.0)"
+
+[[model.length]]
+length_mm = 1829
+equivalent_length_m = { fm = 25.76 }
+max_bends = 4
+raw = "72 in; FM 84.5 ft (K8.0)"
+
+[model.source]
+url = "https://easyflexusa.com/wp-content/uploads/2025/12/Submittal_Easyflex_Standard_BraidedFlexible_Sprinkler_Connection-1.pdf"
+retrieved = "2026-11-17"
+document = "Easyflex Standard Braided Flexible Sprinkler Connection submittal, EF221403-02 (12/2025)"
+page = "p. 3"
+notes = "FM only. 8 in min bend radius."

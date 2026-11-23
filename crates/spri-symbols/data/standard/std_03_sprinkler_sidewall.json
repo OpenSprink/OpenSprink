@@ -1,0 +1,34 @@
+{
+ "id": "std_03_sprinkler_sidewall",
+ "library": "standard",
+ "description": "Sidewall sprinkler (half circle on the pipe axis)",
+ "name_de": "Sprinkler Seitenwand (Halbkreis auf der Rohrachse)",
+ "source": "Open Sprink symbol set",
+ "insertion": "(0,0) = insertion point; the pipe runs along the x-axis",
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_branch",
+ "attach": [
+  0.0,
+  0.0
+ ],
+ "primitives": [
+  {
+   "arc": [
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    180.0
+   ],
+   "filled": false
+  },
+  {
+   "line": [
+    -0.5,
+    0.0,
+    0.5,
+    0.0
+   ]
+  }
+ ]
+}

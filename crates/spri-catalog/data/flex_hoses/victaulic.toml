@@ -1,0 +1,475 @@
+# Flexible sprinkler hoses — Victaulic VicFlex
+#
+# Values are the manufacturer-published equivalent lengths, converted to metres
+# where the source prints feet (1 ft = 0.3048 m; the printed feet value is kept
+# in `raw`/notes).  The equivalent length is the length of the stated reference
+# pipe (1"/DN25 Schedule 40 for UL/FM, EN 10255 for VdS/LPCB) with the same
+# pressure loss as the hose assembly at the stated sprinkler K-factor.
+#
+# Victaulic publishes a separate table per approval body.  The outlet size is
+# part of the approval data (a DN15/1/2" outlet is used with K5.6, a DN20/3/4"
+# outlet with K14.0 in the UL/FM tables), so each outlet size is its own model.
+#
+# `max_bends` is given per length because each approval body states its own
+# limit; where every standard agrees a plain integer is used.
+
+schema_version = 1
+manufacturer = "Victaulic"
+
+# ---------------------------------------------------------------------------
+# Series AH1 / AH1-CC  (0.8 in / DN20 nominal ID braided hose)
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "vicflex-ah1-dn15"
+name = "VicFlex Series AH1/AH1-CC, DN15 (1/2 in) outlet"
+nominal_size = "DN 20 hose (0.8 in ID) / DN 15 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 12.5, fm = 10.9, vds = 3.2, lpcb = 13.6 }
+max_bends = { ul = 3, fm = 2, vds = 3, lpcb = 2 }
+raw = "UL 41.0 ft; FM 35.7 ft; LPCB 44.6 ft; CCC straight 4.78 m / bend 5.80 m"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { ul = 14.9, fm = 12.8, vds = 3.7, lpcb = 16.9 }
+max_bends = { ul = 4, fm = 2, vds = 3, lpcb = 3 }
+raw = "UL 49.0 ft; FM 42.1 ft; LPCB 55.4 ft; CCC straight 5.59 m / bend 10.15 m"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 18.9, fm = 17.5, vds = 4.9, lpcb = 19.9 }
+max_bends = { ul = 4, fm = 3, vds = 3, lpcb = 3 }
+raw = "UL 62.0 ft; FM 57.5 ft; LPCB 65.1 ft; CCC table uses 1120 mm: straight 9.75 m / bend 16.25 m"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { ul = 21.9, fm = 22.2, vds = 6.1, lpcb = 24.5 }
+max_bends = { ul = 4, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 72.0 ft; FM 72.9 ft; LPCB 80.2 ft; CCC straight 12.15 m / bend 22.94 m"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { ul = 26.5, fm = 26.9, vds = 7.3, lpcb = 28.5 }
+max_bends = { ul = 5, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 87.0 ft; FM 88.4 ft; LPCB 93.4 ft; CCC straight 14.26 m / bend 25.98 m"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D (Technical Data for Flexible Hoses)"
+page = "pp. 207 (FM), 224-225 (UL), 234 (VdS), 237 (LPCB), 239 (CCC)"
+notes = "Approvals as printed: 'FM', 'UL', 'VDS', 'LPCB' (LPS 1261), 'CCC' (GB5135.16). VdS values are equivalent length of EN 10255 DN20 (26.9 x 2.65 mm) steel pipe; UL/FM values are of 1 in/DN25 Schedule 40 pipe; LPCB values are of EN 10255 DN25 (33.7 x 3.25 mm). LPCB table states AH1 hose is DN20/0.8 in nominal ID, LPS 1261 Type 2."
+
+[[model]]
+id = "vicflex-ah1-dn20"
+name = "VicFlex Series AH1/AH1-CC, DN20 (3/4 in) outlet"
+nominal_size = "DN 20 hose (0.8 in ID) / DN 20 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 11.9, fm = 10.0, vds = 10.5, lpcb = 13.59 }
+max_bends = { ul = 3, fm = 2, vds = 3, lpcb = 2 }
+raw = "UL 39.0 ft; FM 32.9 ft; LPCB 44.6 ft; DN20 data at K14.0" # LPCB printed in ft: stored × 0.3048
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { ul = 14.6, fm = 11.9, vds = 12.1, lpcb = 16.89 }
+max_bends = { ul = 4, fm = 2, vds = 3, lpcb = 3 }
+raw = "UL 48.0 ft; FM 39.2 ft; LPCB 55.4 ft; DN20 data at K14.0"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 18.0, fm = 16.6, vds = 16.1, lpcb = 19.84 }
+max_bends = { ul = 4, fm = 3, vds = 3, lpcb = 3 }
+raw = "UL 59.0 ft; FM 54.4 ft; LPCB 65.1 ft; DN20 data at K14.0"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { ul = 22.3, fm = 21.18, vds = 20.0, lpcb = 24.44 }
+max_bends = { ul = 4, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 73.0 ft; FM 69.5 ft (printed 21.18 m); LPCB 80.2 ft; DN20 data at K14.0"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { ul = 27.4, fm = 25.8, vds = 24.0, lpcb = 28.47 }
+max_bends = { ul = 5, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 90.0 ft; FM 84.7 ft; LPCB 93.4 ft; DN20 data at K14.0"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D (Technical Data for Flexible Hoses)"
+page = "pp. 207 (FM), 224-225 (UL), 234 (VdS), 237 (LPCB)"
+notes = "3/4 in/DN20 outlet data shown with K14.0; other K-factors are in submittal 10.95. VdS = EN 10255 DN20 steel pipe; UL/FM = 1 in/DN25 Sch. 40; LPCB = EN 10255 DN25."
+
+# ---------------------------------------------------------------------------
+# Series AH2 / AH2-CC  (1 in / DN25 nominal ID braided hose)
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "vicflex-ah2-dn15"
+name = "VicFlex Series AH2/AH2-CC, DN15 (1/2 in) outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 4.9, fm = 4.2, vds = 5.5, lpcb = 1.8 }
+max_bends = { ul = 4, fm = 2, vds = 3, lpcb = 2 }
+raw = "UL 16.0 ft at max 4 bends (design guide: 15.0 ft at 3 bends); FM 13.8 ft; LPCB 6.0 ft; CCC straight 0.87 m / bend 2.70 m"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { ul = 6.4, fm = 5.1, vds = 6.4, lpcb = 3.6 }
+max_bends = { ul = 5, fm = 2, vds = 3, lpcb = 3 }
+raw = "UL 21.0 ft at max 5 bends (design guide: 18.0 ft at 3 bends); FM 16.6 ft; LPCB 11.9 ft; CCC straight 1.00 m / bend 2.80 m"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 9.8, fm = 7.1, vds = 8.5, lpcb = 4.3 }
+max_bends = { ul = 8, fm = 3, vds = 3, lpcb = 3 }
+raw = "UL 32.0 ft at max 8 bends (design guide: 21.0 ft at 3 bends); FM 23.4 ft; LPCB 14.0 ft; CCC table uses 1120 mm: straight 2.23 m / bend 4.66 m"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { ul = 14.0, fm = 9.2, vds = 10.7, lpcb = 4.1 }
+max_bends = { ul = 10, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 46.0 ft at max 10 bends (design guide: 27.0 ft at 3 bends); FM 30.2 ft; LPCB 13.6 ft; CCC straight 2.90 m / bend 6.50 m"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { ul = 16.8, fm = 11.3, vds = 12.8, lpcb = 5.5 }
+max_bends = { ul = 12, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 55.0 ft at max 12 bends (design guide: 31.0 ft at 3 bends); FM 37.0 ft; LPCB 18.1 ft; CCC straight 3.31 m / bend 7.16 m"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/10.85.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic VicFlex Series AH2 and AH2-CC Braided Hose Submittal 10.85, Rev AN (02/2026)"
+page = "sections 5.0 (UL), 5.3 (UL design guide), 5.4-5.5 (FM), 5.8 (VdS), 5.9 (LPCB), 5.10 (CCC); pp. 20-28"
+notes = "Approvals as printed: 'UL' (cULus), 'FM Approved', 'VdS', 'LPCB' (LPS 1261), 'CCC' (G5135.16). VdS/LPCB = EN 10255 DN25 (33.7 x 3.25 mm) steel pipe; UL/FM = 1 in/DN25 Sch. 40. Same data repeated in I-VICFLEX Rev D pp. 209/226/235/237."
+
+[[model]]
+id = "vicflex-ah2-dn20"
+name = "VicFlex Series AH2/AH2-CC, DN20 (3/4 in) outlet, straight reducer"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 6.1, fm = 4.5, vds = 18.0, lpcb = 6.0 }
+max_bends = { ul = 4, fm = 2, vds = 3, lpcb = 2 }
+raw = "UL 20.0 ft; FM 14.9 ft (K14.0; other K: K8.0 5.1 m, K11.2 5.0 m); LPCB 19.7 ft"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { ul = 7.0, fm = 5.9, vds = 21.0, lpcb = 11.9 }
+max_bends = { ul = 5, fm = 2, vds = 3, lpcb = 3 }
+raw = "UL 23.0 ft; FM 19.4 ft (K14.0); LPCB 39.0 ft"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 11.3, fm = 9.2, vds = 27.9, lpcb = 14.0 }
+max_bends = { ul = 8, fm = 3, vds = 3, lpcb = 3 }
+raw = "UL 37.0 ft; FM 30.3 ft (K14.0); LPCB 45.9 ft"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { ul = 14.0, fm = 10.3, vds = 35.1, lpcb = 13.6 }
+max_bends = { ul = 10, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 46.0 ft; FM 33.9 ft (K14.0); LPCB 44.6 ft"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { ul = 18.3, fm = 11.4, vds = 42.0, lpcb = 18.1 }
+max_bends = { ul = 12, fm = 4, vds = 4, lpcb = 3 }
+raw = "UL 60.0 ft; FM 37.5 ft (K14.0); LPCB 59.4 ft"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/10.85.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic VicFlex Series AH2 and AH2-CC Braided Hose Submittal 10.85, Rev AN (02/2026)"
+page = "sections 5.0, 5.4-5.5, 5.8, 5.9; pp. 20-28"
+notes = "DN20 outlet data at K14.0. FM table also lists K8.0/11.5 and K11.2/16.1 values per length (see `raw` for 790 mm; full table in the PDF). VdS = EN 10255 DN25; LPCB = EN 10255 DN25."
+
+# ---------------------------------------------------------------------------
+# Series AH4 / AH4-LP  (regional availability)
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "vicflex-ah4-dn15"
+name = "VicFlex Series AH4/AH4-LP, DN15 (1/2 in) outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { fm = 6.3, vds = 5.3, lpcb = 3.9, ccc = 6.3 }
+max_bends = { fm = 2, vds = 3, lpcb = 2, ccc = 2 }
+raw = "FM 20.6 ft (AH4) / 21.7 ft (AH4-LP); CCC 20.6 ft (table repeats the FM values)"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { fm = 9.0, vds = 6.1, lpcb = 5.8, ccc = 9.0 }
+max_bends = { fm = 2, vds = 3, lpcb = 3, ccc = 2 }
+raw = "FM 29.7 ft (AH4) / 29.8 ft (AH4-LP)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 8.3, vds = 8.2, lpcb = 6.8, ccc = 8.3 }
+max_bends = { fm = 3, vds = 3, lpcb = 3, ccc = 3 }
+raw = "FM 27.5 ft (AH4) / 29.2 ft (AH4-LP)"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { fm = 10.9, vds = 10.2, lpcb = 7.8, ccc = 10.9 }
+max_bends = { fm = 4, vds = 4, lpcb = 3, ccc = 4 }
+raw = "FM 35.7 ft (AH4) / 37.2 ft (AH4-LP)"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { fm = 14.0, vds = 12.3, lpcb = 8.9, ccc = 14.0 }
+max_bends = { fm = 4, vds = 4, lpcb = 3, ccc = 4 }
+raw = "FM 45.9 ft (AH4) / 47.5 ft (AH4-LP)"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D (Technical Data for Flexible Hoses)"
+page = "pp. 220 (FM), 236 (VdS), 238 (LPCB), 242 (CCC)"
+notes = "Series AH4 - regional availability only. VdS/LPCB = EN 10255 DN25. CCC values as printed are identical to the FM table (possible duplication in the source)."
+
+[[model]]
+id = "vicflex-ah4-dn20"
+name = "VicFlex Series AH4/AH4-LP, DN20 (3/4 in) outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { fm = 5.0, vds = 17.4, lpcb = 12.8, ccc = 5.0 }
+max_bends = { fm = 2, vds = 3, lpcb = 2, ccc = 2 }
+raw = "FM 16.3 ft (AH4) / 19.9 ft (AH4-LP), K14.0"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { fm = 6.7, vds = 20.0, lpcb = 19.0, ccc = 6.7 }
+max_bends = { fm = 2, vds = 3, lpcb = 3, ccc = 2 }
+raw = "FM 21.8 ft (AH4) / 24.2 ft (AH4-LP), K14.0"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 8.3, vds = 26.9, lpcb = 22.3, ccc = 8.6 }
+max_bends = { fm = 3, vds = 3, lpcb = 3, ccc = 3 }
+raw = "FM 27.5 ft (AH4) / 29.9 ft (AH4-LP); CCC prints 28.3 ft / 8.6 m"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { fm = 10.6, vds = 33.5, lpcb = 25.6, ccc = 10.6 }
+max_bends = { fm = 4, vds = 4, lpcb = 3, ccc = 4 }
+raw = "FM 34.9 ft (AH4) / 30.3 ft (AH4-LP), K14.0"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { fm = 12.6, vds = 40.4, lpcb = 29.2, ccc = 12.6 }
+max_bends = { fm = 4, vds = 4, lpcb = 3, ccc = 4 }
+raw = "FM 41.5 ft (AH4) / 38.6 ft (AH4-LP), K14.0"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D (Technical Data for Flexible Hoses)"
+page = "pp. 220 (FM), 236 (VdS), 238 (LPCB), 242 (CCC)"
+notes = "DN20 outlet data at K14.0; other K-factors in submittal 10.82. VdS/LPCB = EN 10255 DN25."
+
+# ---------------------------------------------------------------------------
+# Bracket-specific assemblies (hose + outlet fitting measured together)
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "vicflex-gh1-c2c-48-ab6w"
+name = "VicFlex GH1-C2C-48-AB6W (AB6 bracket assembly)"
+nominal_size = "DN 15 / DN 20 outlet"
+
+[[model.length]]
+length_mm = 1346
+equivalent_length_m = { fm = 14.1 }
+max_bends = 3
+raw = "53 in, K5.6: 46.3 ft / 14.1 m. Table also lists 3/4 in K8: 30.7 ft / 9.4 m and 3/4 in K11.2: 28.8 ft / 8.8 m"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D"
+page = "p. 213 (Series GH1-C2C-48-AB6W friction loss data, FM)"
+notes = "FM only. The table prints the length as '53 in / 135 mm'; 53 in = 1346 mm (the mm figure appears to be a typo in the source). 7 in/178 mm minimum bend radius."
+
+[[model]]
+id = "vicflex-ah2-ab13-dn15"
+name = "VicFlex Series AH2-AB13/AH2-CC-AB13, DN15 outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { fm = 8.4 }
+max_bends = 2
+raw = "27.5 ft, K5.6"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { fm = 9.3 }
+max_bends = 2
+raw = "30.6 ft, K5.6"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 11.6 }
+max_bends = 3
+raw = "38.2 ft, K5.6"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { fm = 14.0 }
+max_bends = 4
+raw = "45.8 ft, K5.6"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { fm = 16.3 }
+max_bends = 4
+raw = "53.5 ft, K5.6"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D"
+page = "p. 214 (Series AH2-AB13/AH2-CC-AB13 friction loss data, FM)"
+notes = "FM only. Values are for the AB13 bracket assembly (hose + bracket outlet)."
+
+[[model]]
+id = "vicflex-ah4-ab13-dn15"
+name = "VicFlex Series AH4-AB13, DN15 outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { fm = 8.4 }
+max_bends = 2
+raw = "27.4 ft, K5.6"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { fm = 9.3 }
+max_bends = 2
+raw = "30.4 ft, K5.6"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { fm = 11.5 }
+max_bends = 3
+raw = "37.8 ft, K5.6"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { fm = 13.8 }
+max_bends = 4
+raw = "45.2 ft, K5.6"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { fm = 16.0 }
+max_bends = 4
+raw = "52.6 ft, K5.6"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/I-VICFLEX.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic I-VICFLEX Installation and Maintenance Instructions, Rev D"
+page = "p. 221 (Series AH4-AB13 friction loss data, FM)"
+notes = "FM only. Series AH4 - regional availability only."
+
+# ---------------------------------------------------------------------------
+# Series AH2-300 / AH2-CC-300 (300 °F / 150 °C rated)
+# ---------------------------------------------------------------------------
+
+[[model]]
+id = "vicflex-ah2-300-dn15"
+name = "VicFlex Series AH2-300/AH2-CC-300, DN15 (1/2 in) outlet"
+nominal_size = "DN 25 hose / DN 15 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 5.2, fm = 4.2 }
+max_bends = { ul = 3, fm = 2 }
+raw = "UL 17 ft; FM 13.8 ft (K5.6)"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { ul = 7.6, fm = 5.1 }
+max_bends = { ul = 4, fm = 2 }
+raw = "UL 25 ft; FM 16.6 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 9.1, fm = 7.1 }
+max_bends = { ul = 4, fm = 3 }
+raw = "UL 30 ft; FM 23.4 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { ul = 9.8, fm = 9.2 }
+max_bends = { ul = 4, fm = 4 }
+raw = "UL 32 ft; FM 30.2 ft (K5.6)"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { ul = 12.2, fm = 11.3 }
+max_bends = { ul = 5, fm = 4 }
+raw = "UL 40 ft; FM 37.0 ft (K5.6)"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/10.84.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic VicFlex Series AH2-300 and AH2-CC-300 Braided Hose Submittal 10.84, Rev E (07/2026)"
+page = "pp. 17-18, sections 5.0"
+notes = "Standards as printed: 'UL' (3 in/76 mm bend radius) and 'FM' (7 in/178 mm). Equivalent length of 1 in/DN25 Schedule 40 pipe (C=120). AH2-300 max ambient 150 F/66 C (UL)."
+
+[[model]]
+id = "vicflex-ah2-300-dn20"
+name = "VicFlex Series AH2-300/AH2-CC-300, DN20 (3/4 in) outlet"
+nominal_size = "DN 25 hose / DN 20 outlet"
+
+[[model.length]]
+length_mm = 790
+equivalent_length_m = { ul = 4.9, fm = 5.1 }
+max_bends = { ul = 3, fm = 2 }
+raw = "UL 16 ft; FM 16.8 ft (K14.0)"
+
+[[model.length]]
+length_mm = 915
+equivalent_length_m = { ul = 6.7, fm = 5.9 }
+max_bends = { ul = 4, fm = 2 }
+raw = "UL 22 ft; FM 19.5 ft (K14.0)"
+
+[[model.length]]
+length_mm = 1220
+equivalent_length_m = { ul = 8.5, fm = 9.2 }
+max_bends = { ul = 4, fm = 3 }
+raw = "UL 28 ft; FM 30.3 ft (K14.0)"
+
+[[model.length]]
+length_mm = 1525
+equivalent_length_m = { ul = 9.5, fm = 10.3 }
+max_bends = { ul = 4, fm = 4 }
+raw = "UL 31 ft; FM 33.9 ft (K14.0)"
+
+[[model.length]]
+length_mm = 1830
+equivalent_length_m = { ul = 11.0, fm = 11.4 }
+max_bends = { ul = 5, fm = 4 }
+raw = "UL 36 ft; FM 37.5 ft (K14.0)"
+
+[model.source]
+url = "https://assets.victaulic.com/assets/uploads/literature/10.84.pdf"
+retrieved = "2026-11-17"
+document = "Victaulic VicFlex Series AH2-300 and AH2-CC-300 Braided Hose Submittal 10.84, Rev E (07/2026)"
+page = "pp. 17-18"
+notes = "UL and FM. DN20 FM values at K14.0; other K columns exist in the source (K8.0, K11.2)."

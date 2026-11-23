@@ -1,0 +1,94 @@
+{
+ "id": "nfpa_05_pump",
+ "library": "nfpa",
+ "description": "Vertical in-line pump (VIP)",
+ "insertion": "(0,0) = centre of the pump symbol; pipe runs along x-axis",
+ "primitives": [
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.5417
+   ]
+  },
+  {
+   "circle": [
+    0.0,
+    0.0,
+    0.4444
+   ]
+  },
+  {
+   "line": [
+    -0.7222,
+    0.2431,
+    -0.7222,
+    -0.2292
+   ]
+  },
+  {
+   "line": [
+    -0.7222,
+    0.0,
+    -0.5417,
+    0.0
+   ]
+  },
+  {
+   "line": [
+    0.7639,
+    0.2431,
+    0.7639,
+    -0.2292
+   ]
+  },
+  {
+   "line": [
+    0.5417,
+    0.0,
+    0.7639,
+    0.0
+   ]
+  },
+  {
+   "text": "V",
+   "at": [
+    0.01,
+    0.09
+   ],
+   "height": 0.47,
+   "weight": "bold"
+  },
+  {
+   "line": [
+    -0.3472,
+    -0.2708,
+    0.375,
+    -0.2708
+   ]
+  },
+  {
+   "polyline": [
+    [
+     0.375,
+     -0.1875
+    ],
+    [
+     0.4722,
+     -0.2708
+    ],
+    [
+     0.375,
+     -0.3542
+    ]
+   ],
+   "closed": false
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ]
+}

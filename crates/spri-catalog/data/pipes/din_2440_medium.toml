@@ -1,0 +1,101 @@
+# Pipe inner diameters — DIN 2440 medium threaded steel tube
+#
+# DIN 2440 is the older German medium-weight threaded tube standard (replaced
+# by EN 10255), still used by many sprinkler systems for the small sizes. The
+# public dimension table prints outside diameter and wall for every nominal
+# size; the inside diameter is `OD - 2 * wall`.
+#
+# The values below are the sizes the built-in equivalent-length series uses
+# up to DN 50: DN15/20 2.65 mm wall, DN25-40 3.25 mm, DN50 3.65 mm. They differ
+# from EN 10255 medium by 0.1 mm (e.g. DN15 16.0 vs 16.1), because the wall is
+# 2.65 mm instead of 2.6 mm.
+
+schema = 1
+manufacturer = "DIN 2440"
+standard = "DIN 2440"
+series = "medium"
+source_url = "https://www.dinmedia.de/en/standard/din-2440/721621"
+source_retrieved = "2026-11-14"
+source_document = "DIN 2440 Threaded Steel Tubes — Dimensions & Tolerances"
+source_revision = "DIN 2440:1978-06"
+source_page = "Dimensions & Tolerances"
+source_table = "Nominal diameter, outside diameter, DIN 2440 wall"
+source_method = "table"
+
+[[pipe]]
+dn = 6
+od_mm = 10.2
+wall_mm = 2.0
+id_mm = 6.2
+
+[[pipe]]
+dn = 8
+od_mm = 13.5
+wall_mm = 2.35
+id_mm = 8.8
+
+[[pipe]]
+dn = 10
+od_mm = 17.2
+wall_mm = 2.35
+id_mm = 12.5
+
+[[pipe]]
+dn = 15
+od_mm = 21.3
+wall_mm = 2.65
+id_mm = 16.0
+
+[[pipe]]
+dn = 20
+od_mm = 26.9
+wall_mm = 2.65
+id_mm = 21.6
+
+[[pipe]]
+dn = 25
+od_mm = 33.7
+wall_mm = 3.25
+id_mm = 27.2
+
+[[pipe]]
+dn = 32
+od_mm = 42.4
+wall_mm = 3.25
+id_mm = 35.9
+
+[[pipe]]
+dn = 40
+od_mm = 48.3
+wall_mm = 3.25
+id_mm = 41.8
+
+[[pipe]]
+dn = 50
+od_mm = 60.3
+wall_mm = 3.65
+id_mm = 53.0
+
+[[pipe]]
+dn = 65
+od_mm = 76.1
+wall_mm = 3.65
+id_mm = 68.8
+
+[[pipe]]
+dn = 80
+od_mm = 88.9
+wall_mm = 4.05
+id_mm = 80.8
+
+[[pipe]]
+dn = 100
+od_mm = 114.3
+wall_mm = 4.5
+id_mm = 105.3
+
+[[pipe]]
+dn = 125
+od_mm = 139.7
+wall_mm = 4.85
+id_mm = 130.0

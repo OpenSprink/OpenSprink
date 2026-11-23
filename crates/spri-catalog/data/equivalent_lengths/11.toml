@@ -1,0 +1,55 @@
+# Equivalent-length table 11: Polyethylene PE 100 SDR 11 DIN 8074/8075 / C 140 - VdS CEA 4001 fittings
+#
+# Source (fitting values): VdS CEA 4001 / DIN 8074/8075, edition 2010-11 (04),
+#   VdS equivalent-length table. Published by VdS Schadenverhütung GmbH, https://shop.vds.de/publikation/vds-cea-4001
+#   VdS CEA 4001:2010-11 (04), equivalent-length table ("Aequivalentlaenge von Formstuecken und
+#   Ventilen", C=120). Printed columns DN 20-250; DN125 is not printed and is linearly interpolated per footnote
+#   1. T_ = "Standard-T- oder Kreuzstueck verschraubt (Stroemung durch Abzweig)"; B_ = "90 Grad geschweisster
+#   Bogen (r/d = 1,5)"; W_ = "90 Grad Gewindebogen (Standard)"; S_ = "Schieberventil - Durchgang"; K_ =
+#   "Alarmventil oder Rueckschlagklappe (Tellerventil)". The VdS table has no separate wet/dry/deluge valve columns:
+#   N_/R_/P_ are 0 for this series: the published pipe/fitting source defines no valve
+#   columns (the alarm-valve product data is carried by tables 01-05). The printed 45-degree
+#   threaded elbow row is not part of our 11-column model.
+#   Inner diameters: PE 100 SDR 11, DIN 8074 series 5, ID = OD - 2*e, Sikla 2019-10 p. 17.6. Fitting values are
+#   the VdS table's C=120 values at the nominal DN of each PE size: d25->DN20, d32->DN25, d40->DN32, d50->DN40,
+#   d63->DN50, d75->DN65, d90->DN80, d110->DN100, d140->DN125, d160->DN150, d200->DN200, d250->DN250; rows are
+#   keyed by that DN (the calculator looks a pipe up by its nominal DN). The VdS table stops
+#   at DN250, and the in-between PE sizes (d20, d125, d180, d225, d280) and the larger sizes (d315-d630) have no
+#   direct VdS table row; they are not in this table. The table's C=140 correction is applied by the
+#   calculator ((C/120)^1.85).
+# Units: m (equivalent lengths), mm (inner diameter).
+#
+# Column order of each row:
+#   dn, inner_diameter_mm, tee_m, elbow_welded_m, elbow_m,
+#   gate_m, check_m, wet_alarm_m, dry_alarm_m, deluge_m
+
+id = 11
+slug = "pe100_sdr11"
+name = "Polyethylene PE 100 SDR 11 DIN 8074/8075 / C 140 - VdS CEA 4001 fittings"
+material = "Polyethylen"
+standard = "VdS CEA 4001 / DIN 8074/8075"
+edition = "2010-11 (04)"
+table = "VdS equivalent-length table"
+source_url = "https://shop.vds.de/publikation/vds-cea-4001"
+retrieved = "2026-11-12"
+units = "m"
+c_factor = 140
+base_c = 120
+dn_semantics = "DN (nominal diameter, mm); the PE OD is noted per row"
+columns = ["dn", "inner_diameter_mm", "tee_m", "elbow_welded_m",
+           "elbow_m", "gate_m", "check_m", "wet_alarm_m",
+           "dry_alarm_m", "deluge_m"]
+rows = [
+    [20, 20.4, 1.25, 0.3, 0.63, 0, 0, 0, 0, 0],  # d25
+    [25, 26, 1.54, 0.36, 0.77, 0, 0, 0, 0, 0],  # d32
+    [32, 32.6, 2.13, 0.49, 1.04, 0, 0, 0, 0, 0],  # d40
+    [40, 40.8, 2.44, 0.56, 1.22, 0, 0, 0, 0, 0],  # d50
+    [50, 51.4, 2.91, 0.69, 1.46, 0.38, 2.42, 0, 0, 0],  # d63
+    [65, 61.2, 3.81, 0.88, 1.89, 0.51, 3.18, 0, 0, 0],  # d75
+    [80, 73.6, 4.75, 1.1, 2.37, 0.63, 3.94, 0, 0, 0],  # d90
+    [100, 90, 6.1, 1.43, 3.04, 0.81, 5.07, 0, 0, 0],  # d110
+    [125, 114.4, 7.36, 1.72, 3.67, 0.97, 6.12, 0, 0, 0],  # d140
+    [150, 130.8, 8.61, 2, 4.3, 1.13, 7.17, 0, 0, 0],  # d160
+    [200, 163.6, 11.34, 2.64, 5.67, 1.5, 9.4, 0, 0, 0],  # d200
+    [250, 204.4, 14.85, 3.35, 7.42, 1.97, 12.3, 0, 0, 0],  # d250
+]

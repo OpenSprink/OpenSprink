@@ -1,0 +1,201 @@
+# Flexible sprinkler hoses — Witzenmann HYDRA
+#
+# Source: Witzenmann brochure 'Flexible Elemente im Brandschutz'
+# (8362de/10/04/20/pdf), section 'Auslegung und Planung — Äquivalente
+# Rohrlängen' (pp. 26-27 of the brochure).
+#
+# The VdS table gives equivalent lengths based on EN 10255 medium-series steel
+# pipe, separately for DN20 and DN25, measured at 5 m/s flow velocity.  The FM
+# table gives measured equivalent lengths (FM 1637) for DN20 and DN25 hoses
+# with straight or 90°-bend outlet, split by thread size.
+
+schema_version = 1
+manufacturer = "Witzenmann"
+
+[[model]]
+id = "hydra-dn20-straight"
+name = "Witzenmann HYDRA DN20, R 3/4 in x Rp 1/2 in, straight"
+nominal_size = "DN 20 hose / Rp 1/2 outlet"
+
+[[model.length]]
+length_mm = 500
+equivalent_length_m = { vds = 5.0 }
+raw = "VdS DN20 5 m (Δp 0.8 bar); FM not published for this length"
+
+[[model.length]]
+length_mm = 600
+equivalent_length_m = { fm = 11.6 }
+raw = "FM measured value 11.6 m"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { fm = 14.6 }
+raw = "FM measured value 14.6 m"
+
+[[model.length]]
+length_mm = 800
+equivalent_length_m = { fm = 16.1 }
+raw = "FM measured value 16.1 m"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { vds = 8.0, fm = 21.9 }
+raw = "VdS DN20 8 m (Δp 0.9 bar); FM 21.9 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { vds = 12.0, fm = 25.7 }
+raw = "VdS DN20 12 m (Δp 1.0 bar); FM 25.7 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { vds = 12.0, fm = 31.9 }
+raw = "VdS DN20 12 m (Δp 1.3 bar); FM 31.9 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 38.3 }
+raw = "FM measured value 38.3 m"
+
+[[model.length]]
+length_mm = 2000
+equivalent_length_m = { vds = 14.0 }
+raw = "VdS DN20 14 m (Δp 1.7 bar)"
+
+[model.source]
+url = "https://media.witzenmann.com/mediapool/documents/brochures/flexible-elemente-im-brandschutz.pdf"
+retrieved = "2026-11-17"
+document = "Witzenmann 'Flexible Elemente im Brandschutz' (flexible elements in fire protection), 8362de/10/04/20/pdf"
+page = "pp. 26-27 ('Äquivalente Rohrlängen')"
+notes = "VdS values per VdS-Grundlagen (EN 10255 medium-series DN20, measured at 5 m/s); FM values per FM 1637 (FM-Meßwerte). Straight outlet."
+
+[[model]]
+id = "hydra-dn20-elbow"
+name = "Witzenmann HYDRA DN20, R 3/4 in x Rp 1/2 in, 90 degree bend outlet"
+nominal_size = "DN 20 hose / Rp 1/2 outlet"
+
+[[model.length]]
+length_mm = 600
+equivalent_length_m = { fm = 21.6 }
+raw = "FM measured value 21.6 m"
+
+[[model.length]]
+length_mm = 700
+equivalent_length_m = { fm = 22.6 }
+raw = "FM measured value 22.6 m"
+
+[[model.length]]
+length_mm = 800
+equivalent_length_m = { fm = 27.0 }
+raw = "FM measured value 27.0 m"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { fm = 28.3 }
+raw = "FM measured value 28.3 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { fm = 32.1 }
+raw = "FM measured value 32.1 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { fm = 34.9 }
+raw = "FM measured value 34.9 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 40.7 }
+raw = "FM measured value 40.7 m"
+
+[model.source]
+url = "https://media.witzenmann.com/mediapool/documents/brochures/flexible-elemente-im-brandschutz.pdf"
+retrieved = "2026-11-17"
+document = "Witzenmann 'Flexible Elemente im Brandschutz', 8362de/10/04/20/pdf"
+page = "pp. 26-27"
+notes = "FM 1637 only (FM-Meßwerte). 90°-Bogen outlet."
+
+[[model]]
+id = "hydra-dn25-straight"
+name = "Witzenmann HYDRA DN25, R 1 in x Rp 1/2 in, straight"
+nominal_size = "DN 25 hose / Rp 1/2 outlet"
+
+[[model.length]]
+length_mm = 500
+equivalent_length_m = { vds = 4.0 }
+raw = "VdS DN25 4 m (Δp 0.5 bar)"
+
+[[model.length]]
+length_mm = 800
+equivalent_length_m = { fm = 6.8 }
+raw = "FM measured value 6.8 m"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { vds = 8.0, fm = 9.3 }
+raw = "VdS DN25 8 m (Δp 0.5 bar); FM 9.3 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { vds = 11.0, fm = 10.0 }
+raw = "VdS DN25 11 m (Δp 0.6 bar); FM 10.0 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { vds = 11.0, fm = 12.2 }
+raw = "VdS DN25 11 m (Δp 0.8 bar); FM 12.2 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 13.8 }
+raw = "FM measured value 13.8 m"
+
+[[model.length]]
+length_mm = 2000
+equivalent_length_m = { vds = 12.0 }
+raw = "VdS DN25 12 m (Δp 1.0 bar)"
+
+[model.source]
+url = "https://media.witzenmann.com/mediapool/documents/brochures/flexible-elemente-im-brandschutz.pdf"
+retrieved = "2026-11-17"
+document = "Witzenmann 'Flexible Elemente im Brandschutz', 8362de/10/04/20/pdf"
+page = "pp. 26-27"
+notes = "VdS (EN 10255 DN25, 5 m/s) and FM 1637. Straight outlet. The FM table also lists a R1 in x Rp 3/4 in variant: 800 mm 4.6 m, 1000 6.8 m, 1200 8.1 m, 1500 10.1 m, 1800 11.7 m."
+
+[[model]]
+id = "hydra-dn25-elbow"
+name = "Witzenmann HYDRA DN25, R 1 in x Rp 1/2 in, 90 degree bend outlet"
+nominal_size = "DN 25 hose / Rp 1/2 outlet"
+
+[[model.length]]
+length_mm = 800
+equivalent_length_m = { fm = 12.5 }
+raw = "FM measured value 12.5 m"
+
+[[model.length]]
+length_mm = 1000
+equivalent_length_m = { fm = 13.6 }
+raw = "FM measured value 13.6 m"
+
+[[model.length]]
+length_mm = 1200
+equivalent_length_m = { fm = 17.2 }
+raw = "FM measured value 17.2 m"
+
+[[model.length]]
+length_mm = 1500
+equivalent_length_m = { fm = 17.9 }
+raw = "FM measured value 17.9 m"
+
+[[model.length]]
+length_mm = 1800
+equivalent_length_m = { fm = 21.4 }
+raw = "FM measured value 21.4 m"
+
+[model.source]
+url = "https://media.witzenmann.com/mediapool/documents/brochures/flexible-elemente-im-brandschutz.pdf"
+retrieved = "2026-11-17"
+document = "Witzenmann 'Flexible Elemente im Brandschutz', 8362de/10/04/20/pdf"
+page = "pp. 26-27"
+notes = "FM 1637 only. 90°-Bogen outlet."

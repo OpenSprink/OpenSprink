@@ -1,0 +1,62 @@
+{
+ "id": "nfpa_11_gate_valve_os_y",
+ "library": "nfpa",
+ "description": "OS&Y valve (outside screw and yoke, rising stem)",
+ "insertion": "(0,0) = centre of the symbol body; a pipe, where drawn, runs along the x-axis",
+ "primitives": [
+  {
+   "line": [
+    -0.514,
+    0.361,
+    -0.514,
+    -0.361
+   ]
+  },
+  {
+   "line": [
+    0.514,
+    0.361,
+    0.514,
+    -0.361
+   ]
+  },
+  {
+   "line": [
+    -0.514,
+    0.361,
+    0.514,
+    -0.361
+   ]
+  },
+  {
+   "line": [
+    -0.514,
+    -0.361,
+    0.514,
+    0.361
+   ]
+  },
+  {
+   "line": [
+    0.0,
+    0.0,
+    0.0,
+    0.875
+   ]
+  },
+  {
+   "line": [
+    -0.153,
+    0.736,
+    0.125,
+    0.736
+   ]
+  }
+ ],
+ "scale_ref": "upright sprinkler circle = 1 unit",
+ "context": "on_main",
+ "attach": [
+  0.0,
+  0.0
+ ]
+}

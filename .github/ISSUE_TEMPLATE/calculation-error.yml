@@ -1,0 +1,73 @@
+name: Calculation error
+description: A result that is wrong or that you suspect is wrong (pressure, flow, friction loss, equivalent length, standard check, report value).
+title: "[Calculation] "
+labels: ["calculation-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you — calculation errors are handled first. Please **do not upload confidential
+        project data**: reduce the drawing to the part that shows the problem, or describe the
+        network (pipes, sizes, lengths, sprinklers, supply) so it can be rebuilt.
+  - type: input
+    id: version
+    attributes:
+      label: Open Sprink version
+      description: Plugin Manager → Sprinkler (Open Sprink), or the release you installed.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: ocs-version
+    attributes:
+      label: Open CAD Studio version
+      placeholder: "2026.48"
+    validations:
+      required: true
+  - type: dropdown
+    id: standard
+    attributes:
+      label: Standard of the project
+      options:
+        - VdS CEA 4001
+        - NFPA 13
+        - FM Global DS 3-0
+        - Other / not relevant
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Friction law
+      options:
+        - Hazen-Williams (water)
+        - Darcy-Weisbach (untested)
+        - Foam premix / foam calculation (untested)
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Which value is wrong?
+      description: The element (pipe, node, sprinkler), the value Open Sprink shows, and where (report page, table, label).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected value and its source
+      description: The value you expect and how you got it (approved calculation program and version, hand calculation, standard table).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Attach a reduced drawing (.dwg/.dxf) or a `.SPR`/`.DAT` export, or describe the network.
+  - type: checkboxes
+    id: used
+    attributes:
+      label: Was the result used in a real design?
+      description: Helps decide how urgently users must be warned. Your answer is public.
+      options:
+        - label: The wrong result was submitted or used for a real installation.
