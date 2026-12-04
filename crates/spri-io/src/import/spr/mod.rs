@@ -1364,8 +1364,14 @@ impl<'a> Importer<'a> {
         // (boundary, external id) for every role-8 reference; the boundary set
         // is read first so the mutation below is not behind a graph borrow.
         let mut refs: Vec<(usize, String)> = Vec::new();
-        for b in 0..self.graph.total {
-            for name in &self.graph.external[b] {
+        for (b, names) in self
+            .graph
+            .external
+            .iter()
+            .enumerate()
+            .take(self.graph.total)
+        {
+            for name in names {
                 refs.push((b, name.trim().to_string()));
             }
         }

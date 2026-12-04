@@ -25,7 +25,6 @@ faer = "0.19"
 cfb = "0.10"
 encoding_rs = "0.8"
 clap = { version = "4", features = ["derive"] }
-anyhow = "1"
 approx = "0.5"
 proptest = "1"
 insta = { version = "1", features = ["json"] }

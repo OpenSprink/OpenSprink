@@ -436,8 +436,8 @@ fn check_valves_close_and_isolate_dead_subnetwork() {
     assert!(sol.converged, "residuals = {:?}", sol.residuals);
     assert!(sol.iterations <= 30, "iterations = {}", sol.iterations);
     // both valves closed: no flow through them, none through either supply pipe
-    for i in 0..4 {
-        let q = sol.link_flow_m3s[i] * 60_000.0;
+    for (i, flow) in sol.link_flow_m3s.iter().enumerate().take(4) {
+        let q = flow * 60_000.0;
         assert!(q.abs() < 1e-6, "link {i} carries {q} l/min");
     }
     // each side sits at its own supply pressure (the isolation is complete)
