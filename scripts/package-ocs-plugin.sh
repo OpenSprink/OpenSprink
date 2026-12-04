@@ -161,8 +161,12 @@ ACADRUST_DECLARED="$(toml_value acadrust_source opencad || true)"
 case "$API_VERSION" in
     ''|*[!0-9]*) die "api_version '$API_VERSION' is not an integer" 4 ;;
 esac
-if [ "$API_VERSION" -lt 3 ] || [ "$API_VERSION" -gt 15 ]; then
-    die "api_version $API_VERSION is outside the host's 3..=15 (manifest.rs:142,149)" 4
+# The host accepts any API from API_VERSION_MIN_SUPPORTED (3) up to its own
+# API_VERSION; the upper end grows with every host release, so only the lower
+# bound is checked here (the crate's tests pin api_version to the API it is
+# built against).
+if [ "$API_VERSION" -lt 3 ]; then
+    die "api_version $API_VERSION is below the host's minimum 3 (API_VERSION_MIN_SUPPORTED)" 4
 fi
 
 # Fill the template's release-time placeholders. API v14+ does not compare

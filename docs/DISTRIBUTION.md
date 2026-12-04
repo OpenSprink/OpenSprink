@@ -18,7 +18,7 @@ Everything below is derived from the host source, not guessed:
 | A release is installable with `lib+toml` **or** a bundle | `marketplace.rs:80-84` |
 | Bundle layout: one `plugin.toml` + library at a folder root | `marketplace.rs:358-414`, `:479-508` |
 | `plugin.toml` keys the host reads | `OpenCADStudio/src/plugin/external.rs:271-335` |
-| Host API range 3..=15 | `crates/ocs_plugin_api/src/manifest.rs:142,149` |
+| Host API range: `API_VERSION_MIN_SUPPORTED` (3) up to the host's `API_VERSION` (v33 in 2026.48) | `crates/ocs_plugin_api/src/manifest.rs` |
 | API 4..13 needs matching rustc + codec commit; 14+ does not | `crates/ocs_plugin_api/src/version_info.rs:51-63`, `:108-143` |
 | API gate runs before install and again at load | `marketplace.rs:417-477` |
 | Install writes `plugins/<id>/plugin.toml`, library, `.source_repo` | `marketplace.rs:479-508` |

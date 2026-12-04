@@ -18,7 +18,7 @@
 #     or the zip root holds one `plugin.toml` plus a library with the platform
 #     extension directly beside it (marketplace.rs:358-414, 479-495).
 #   * `plugin.toml` needs [plugin] id/version and [opencad] api_version within
-#     the host's 3..=15 (external.rs:271-335, manifest.rs:142,149). For API
+#     at least the host's minimum 3 (external.rs, manifest.rs API_VERSION_MIN_SUPPORTED). For API
 #     4..13 the host additionally requires matching rustc/acadrust metadata
 #     (version_info.rs:51-63, marketplace.rs:428-474); API 14+ does not.
 #
@@ -114,8 +114,10 @@ def check_manifest(path, where):
         fail(f"{where}: [opencad] api_version missing or not an integer ({api!r})")
         return vals
     api = int(api)
-    if not 3 <= api <= 15:
-        fail(f"{where}: api_version {api} outside the host's 3..=15 (manifest.rs:142,149)")
+    # The host accepts API_VERSION_MIN_SUPPORTED (3) up to its own API_VERSION,
+    # which grows with every host release: only the lower bound is fixed.
+    if api < 3:
+        fail(f"{where}: api_version {api} is below the host's minimum 3 (API_VERSION_MIN_SUPPORTED)")
     if 4 <= api <= 13:
         rustc = vals.get("opencad.rustc_version", "")
         codec = vals.get("opencad.acadrust_source", "")

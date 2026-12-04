@@ -151,9 +151,9 @@ fake_lib "$d/spri-ocs-$PLATFORM.$EXT"
 expect_reject "rejects an unresolved __PLACEHOLDER__" "$d"
 
 d="$WORK/bad-api"; mkdir -p "$d"
-make_manifest "$d/plugin.toml" 99 spri-ocs
+make_manifest "$d/plugin.toml" 2 spri-ocs
 fake_lib "$d/spri-ocs-$PLATFORM.$EXT"
-expect_reject "rejects api_version outside 3..=15" "$d"
+expect_reject "rejects api_version below the host minimum 3" "$d"
 
 d="$WORK/bad-v13"; mkdir -p "$d"
 make_manifest "$d/plugin.toml" 13 spri-ocs
