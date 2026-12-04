@@ -50,10 +50,6 @@ and the report are all open source, under the GPL.
 
 ## Install
 
-> **No binary release has been published yet.** Until the first release, build
-> the plugin from source (see [Build from source](#build-from-source)); the
-> steps below apply once a release is available.
-
 You need **Open CAD Studio 2026.48 or newer** (plugin API v33).
 
 1. Download and install the latest
