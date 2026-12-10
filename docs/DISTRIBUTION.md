@@ -98,7 +98,7 @@ The **host contract** (`ocs_plugin_api`) comes from the official Open CAD Studio
 release `v2026.49`, pinned by commit in `crates/spri-ocs/Cargo.toml`. Move that pin
 (and `api_version` in `plugin.toml`) when the target host release changes.
 
-This happens automatically every Monday:
+This happens automatically every day (each Open CAD Studio release changes the wire format, so an older build stops loading):
 
 - `.github/workflows/ocs-bump.yml` checks for a new Open CAD Studio release. If
   there is one, `scripts/ocs-bump.sh` moves the pin, the API version, the

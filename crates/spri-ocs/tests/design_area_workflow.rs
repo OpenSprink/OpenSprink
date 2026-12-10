@@ -307,7 +307,7 @@ fn groups_head_the_panel_and_new_areas_join_the_current_group() {
         spri_ocs::panel::build_controls(Some(&project), None, Default::default())
     );
     assert!(text.contains("Group Hall A"), "{text}");
-    assert!(text.contains("SPRI_CALC_ALL:Hall%20A"), "{text}");
+    assert!(text.contains("SPRI_CALC_ALL:H%61%6C%6C%20A"), "{text}");
 }
 
 #[test]
@@ -344,7 +344,7 @@ fn a_group_hides_shows_and_deletes_its_areas() {
         spri_ocs::panel::build_controls(Some(&project(&host)), None, Default::default())
     );
     assert!(
-        text.contains("SPRI_DESIGNAREA_GROUP_SHOW:Hall%20A"),
+        text.contains("SPRI_DESIGNAREA_GROUP_SHOW:H%61%6C%6C%20A"),
         "{text}"
     );
 
