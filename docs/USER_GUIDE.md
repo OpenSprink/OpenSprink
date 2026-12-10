@@ -55,7 +55,7 @@ appear.` After the restart the ribbon has the tab **Sprinkler** with four groups
 
 **If the tab does not appear:**
 
-- the Open CAD Studio build must support plugin API **v33** (this is the API the
+- the Open CAD Studio build must support plugin API **v46** (this is the API the
   current plugin build declares); an older host refuses the plugin;
 - check that `plugins/spri-ocs/plugin.toml` exists in the folder this Open CAD
   Studio reads, and that the library sits next to it;

@@ -532,7 +532,7 @@ mod tests {
         let manifest = SpriPlugin::new().manifest();
         assert_eq!(manifest.id, "spri-ocs");
         assert_eq!(manifest.name, "Sprinkler (Open Sprink)");
-        assert_eq!(manifest.api_version.major, 33);
+        assert_eq!(manifest.api_version.major, 46);
         assert_eq!(manifest.command_prefixes, &["SPRI_"]);
         // The host's pre-load gate must accept this API major.
         assert!(ocs_plugin_api::host_accepts_plugin_version(
@@ -542,9 +542,9 @@ mod tests {
         let manifest_file = include_str!("../plugin.toml");
         assert!(manifest_file.contains("id = \"spri-ocs\""));
         assert!(manifest_file.contains("name = \"Sprinkler (Open Sprink)\""));
-        assert!(manifest_file.contains("api_version = 33"));
-        // Guard against a silent ABI bump: built against v2026.48 (API v33).
-        assert_eq!(ApiVersion::CURRENT.major, 33);
+        assert!(manifest_file.contains("api_version = 46"));
+        // Guard against a silent ABI bump: built against v2026.49 (API v46).
+        assert_eq!(ApiVersion::CURRENT.major, 46);
     }
 
     #[test]

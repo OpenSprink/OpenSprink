@@ -18,7 +18,7 @@ Everything below is derived from the host source, not guessed:
 | A release is installable with `lib+toml` **or** a bundle | `marketplace.rs:80-84` |
 | Bundle layout: one `plugin.toml` + library at a folder root | `marketplace.rs:358-414`, `:479-508` |
 | `plugin.toml` keys the host reads | `OpenCADStudio/src/plugin/external.rs:271-335` |
-| Host API range: `API_VERSION_MIN_SUPPORTED` (3) up to the host's `API_VERSION` (v33 in 2026.48) | `crates/ocs_plugin_api/src/manifest.rs` |
+| Host API range: `API_VERSION_MIN_SUPPORTED` (3) up to the host's `API_VERSION` (v46 in 2026.49) | `crates/ocs_plugin_api/src/manifest.rs` |
 | API 4..13 needs matching rustc + codec commit; 14+ does not | `crates/ocs_plugin_api/src/version_info.rs:51-63`, `:108-143` |
 | API gate runs before install and again at load | `marketplace.rs:417-477` |
 | Install writes `plugins/<id>/plugin.toml`, library, `.source_repo` | `marketplace.rs:479-508` |
@@ -95,7 +95,7 @@ repository-root `.github/workflows/` (the only location GitHub reads).
 | `macos-aarch64` | `macos-15` | `aarch64-apple-darwin` |
 
 The **host contract** (`ocs_plugin_api`) comes from the official Open CAD Studio
-release `v2026.48`, pinned by commit in `crates/spri-ocs/Cargo.toml`. Move that pin
+release `v2026.49`, pinned by commit in `crates/spri-ocs/Cargo.toml`. Move that pin
 (and `api_version` in `plugin.toml`) when the target host release changes.
 
 Local packaging on Linux (or any developer machine):
@@ -131,7 +131,7 @@ layout, the API range, and the rustc/codec metadata required for API 4..13.
   `plugins/<id>/` (`marketplace.rs:481-485`), and users upgrade that folder in
   place. A renamed id is a new, separately installed plugin.
 - `[opencad] api_version` is the **host API major**, not the plugin version.
-  The plugin is built against Open CAD Studio 2026.48 (plugin API v33); newer hosts load it too.
+  The plugin is built against Open CAD Studio 2026.49 (plugin API v46); newer hosts load it too.
   Raise it only when the plugin starts using newer host API surface, and only
   after the minimum supported host has that API. The host can additionally cap
   the accepted maximum with `OCS_PLUGIN_MAX_API_VERSION` (`manifest.rs:154-180`),
@@ -180,8 +180,8 @@ Suggested PR title and body:
 >
 > Adds `OpenSprink/OpenSprink` to `plugins/registry.json`. It publishes per-platform
 > `spri-ocs-<os>-<arch>.{so,dll,dylib}` assets plus `plugin.toml` on `v*`
-> releases, targets host `api_version = 33`, and is built with the Open CAD Studio
-> 2026.48 plugin API (v33). Latest release: `https://github.com/OpenSprink/OpenSprink/releases/latest`.
+> releases, targets host `api_version = 46`, and is built with the Open CAD Studio
+> 2026.49 plugin API (v46). Latest release: `https://github.com/OpenSprink/OpenSprink/releases/latest`.
 
 Requirements the PR must satisfy (also enforced by
 `plugins/README.md`): the repo builds a `cdylib` against `ocs_plugin_api`,
@@ -235,7 +235,7 @@ The link persists in `settings.json` (`plugin-architecture.md` §Marketplace).
 ## 7. Status
 
 - `crates/spri-ocs/` is the plugin crate: `plugin.toml` id `spri-ocs`,
-  `api_version = 33`, `[plugin] repository = "OpenSprink/OpenSprink"`. The plugin
+  `api_version = 46`, `[plugin] repository = "OpenSprink/OpenSprink"`. The plugin
   API is a Git dependency pinned to a revision in `crates/spri-ocs/Cargo.toml`.
 - A local build produces `libspri_ocs.so` exporting `ocs_plugin_api_version`,
   `ocs_plugin_register` and `ocs_plugin_run`; the packager produces

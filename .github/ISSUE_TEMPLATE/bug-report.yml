@@ -18,7 +18,7 @@ body:
     id: ocs-version
     attributes:
       label: Open CAD Studio version and operating system
-      placeholder: 2026.48 on Windows 11
+      placeholder: 2026.49 on Windows 11
     validations:
       required: true
   - type: textarea

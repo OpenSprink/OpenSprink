@@ -14,7 +14,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # The host contract crate, exactly as `docs/plugin-template-v2/Cargo.toml`
 # does it (path dependency, `host` feature, no vendoring, no OCS edits).
-ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "fe7adfcef1475a785961500cdce7965ce2fb0a2a", features = ["host"] }
+ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "b261dd3cec12fae011c9560deeac9fa09ecbc1a7", features = ["host"] }
 spri-calc = { workspace = true }
 spri-catalog = { workspace = true }
 spri-design = { workspace = true }
