@@ -1,0 +1,53 @@
+name: release-on-version
+
+# When the plugin version in crates/spri-ocs/plugin.toml changes on main and
+# no tag v<version> exists yet: tag that commit, publish a GitHub release and
+# start release-ocs-plugin.yml on the tag to attach the platform libraries.
+#
+# The release is created with the built-in GITHUB_TOKEN, which does not fire
+# release-ocs-plugin.yml's `release: published` trigger, so the build is
+# started explicitly (workflow_dispatch is allowed with GITHUB_TOKEN).
+
+on:
+  push:
+    branches: [main]
+    paths: [crates/spri-ocs/plugin.toml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release-on-version
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish the release if this version has none
+        run: |
+          version="$(sed -nE 's/^version = "([0-9]+\.[0-9]+\.[0-9]+)"/\1/p' crates/spri-ocs/plugin.toml)"
+          api="$(sed -nE 's/^api_version = ([0-9]+).*/\1/p' crates/spri-ocs/plugin.toml)"
+          ocs="$(grep -oE 'release v[0-9]{4}\.[0-9]+' crates/spri-ocs/plugin.toml | head -1 | cut -c10-)"
+          tag="v$version"
+          [ -n "$version" ] && [ -n "$api" ] && [ -n "$ocs" ] \
+            || { echo "::error::cannot read version / api_version / host release from plugin.toml"; exit 1; }
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists; nothing to release."
+            exit 0
+          fi
+          previous="$(gh release view --json tagName -q .tagName 2>/dev/null || true)"
+          notes="Built against Open CAD Studio **$ocs** (plugin API v$api).
+
+          - Requires Open CAD Studio $ocs or newer.${previous:+ On an older Open CAD Studio, use an earlier release such as [$previous](https://github.com/$GITHUB_REPOSITORY/releases/tag/$previous).}
+
+          Install: in Open CAD Studio run \`PLUGINS\` → Add a repository → \`$GITHUB_REPOSITORY\` → Install, or see the README for manual install."
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "$notes"
+          gh workflow run release-ocs-plugin.yml --ref "$tag" -f tag="$tag"
+          echo "Released $tag; release-ocs-plugin.yml started on $tag."

@@ -98,6 +98,24 @@ The **host contract** (`ocs_plugin_api`) comes from the official Open CAD Studio
 release `v2026.49`, pinned by commit in `crates/spri-ocs/Cargo.toml`. Move that pin
 (and `api_version` in `plugin.toml`) when the target host release changes.
 
+This happens automatically every Monday:
+
+- `.github/workflows/ocs-bump.yml` checks for a new Open CAD Studio release. If
+  there is one, `scripts/ocs-bump.sh` moves the pin, the API version, the
+  version text in the docs and the patch version. The job then refreshes
+  `Cargo.lock` and `THIRD_PARTY_NOTICES.md` and runs fmt, clippy and the tests.
+- If they pass, it opens a pull request with auto-merge enabled. If they fail,
+  it opens an issue with a link to the log.
+- It needs the repository secret `OCS_BUMP_TOKEN`: a fine-grained personal
+  access token for this repository with read/write access to Contents, Pull
+  requests and Issues. GitHub does not run CI on pull requests opened with the
+  built-in token, so without this secret the required checks never report and
+  the pull request never merges.
+- `.github/workflows/release-on-version.yml` publishes a release whenever the
+  `plugin.toml` version on `main` has no tag yet. It then starts
+  `release-ocs-plugin.yml` on that tag, which builds the platform libraries.
+  The same applies to a version you bump by hand.
+
 Local packaging on Linux (or any developer machine):
 
 ```console
