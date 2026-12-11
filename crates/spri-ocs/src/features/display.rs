@@ -311,7 +311,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     match name {
         "SPRI_LABELS_SETUP" if rest.is_empty() => {
             let settings = drawing_settings(host);
-            host.start_interactive(Box::new(LabelsSetupCommand::new(settings)));
+            crate::interactive::start(host, Box::new(LabelsSetupCommand::new(settings)));
             true
         }
         "SPRI_LABELS_SETUP" | "SPRI_LABELS_SETUP_APPLY" => {

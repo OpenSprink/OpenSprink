@@ -535,7 +535,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
         Ok((path, catalog)) => {
             let mut command = CatalogCommand::new(path, catalog, crate::units::current());
             command.start(start);
-            host.start_interactive(Box::new(command));
+            crate::interactive::start(host, Box::new(command));
         }
         Err(error) => host.push_error(&format!("SPRI_PUMPCAT: {error}")),
     }

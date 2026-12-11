@@ -536,7 +536,7 @@ fn start(host: &mut dyn HostApi, rest: &str) {
             }
         }
     }
-    host.start_interactive(Box::new(FoamCommand::new(data)));
+    crate::interactive::start(host, Box::new(FoamCommand::new(data)));
 }
 
 /// Persist foam data, switch the project to foam and report the change.

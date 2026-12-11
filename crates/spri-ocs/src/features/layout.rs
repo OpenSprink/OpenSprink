@@ -261,7 +261,7 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
         None => (cmd.trim(), ""),
     };
     match name {
-        "SPRI_LAYOUT" => host.start_interactive(Box::new(BoundaryPick)),
+        "SPRI_LAYOUT" => crate::interactive::start(host, Box::new(BoundaryPick)),
         "SPRI_LAYOUT_DIALOG" => match rest.parse::<u64>() {
             Ok(handle) => match boundary_of(host, Handle::new(handle)) {
                 Ok(boundary) => {
@@ -273,20 +273,23 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
                         .lock()
                         .unwrap_or_else(|poisoned| poisoned.into_inner())
                         .clone();
-                    host.start_interactive(Box::new(LayoutCommand {
-                        handle,
-                        boundary,
-                        settings,
-                        error: None,
-                        open: true,
-                        page: Page::Main,
-                        sprinkler,
-                        pipe,
-                    }));
+                    crate::interactive::start(
+                        host,
+                        Box::new(LayoutCommand {
+                            handle,
+                            boundary,
+                            settings,
+                            error: None,
+                            open: true,
+                            page: Page::Main,
+                            sprinkler,
+                            pipe,
+                        }),
+                    );
                 }
                 Err(error) => {
                     host.push_error(&format!("SPRI_LAYOUT: {error}"));
-                    host.start_interactive(Box::new(BoundaryPick));
+                    crate::interactive::start(host, Box::new(BoundaryPick));
                 }
             },
             Err(_) => host.push_error(t("layout.pick_boundary")),

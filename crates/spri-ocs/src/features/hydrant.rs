@@ -495,7 +495,7 @@ fn start(host: &mut dyn HostApi, rest: &str) {
     } else {
         HydrantCommand::new_with_dialog(params, areas)
     };
-    host.start_interactive(Box::new(command));
+    crate::interactive::start(host, Box::new(command));
 }
 
 /// Parse `SPRI_HYDRANT [flow] [active|inactive] [area|-] [label…]`.

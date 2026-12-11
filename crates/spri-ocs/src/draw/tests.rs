@@ -1559,3 +1559,45 @@ fn blocks_to_sprinklers_can_keep_the_originals_and_pick_after_the_dialog() {
     assert!(host.doc.get_entity(picked).is_some(), "original kept");
     assert!(host.doc.get_entity(twin).is_some());
 }
+
+/// A reopened drawing lost the reference-only mark of the colour overlay, so a click on a
+/// pipe selected the overlay line on top of it: the edit must open for the pipe.
+#[test]
+fn edit_of_a_selected_result_overlay_edits_its_pipe() {
+    use ocs_plugin_api::host::acadrust::types::Vector3;
+    let mut host = MockHost::default();
+    apply_pipe_run(
+        &mut host,
+        &PipeParams::default(),
+        &[[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]],
+    )
+    .expect("pipe run");
+    let pipe = host.handles()[0];
+    assert!(matches!(
+        read_stamp(&host, pipe),
+        Ok(Some(EntityStamp::Pipe(_)))
+    ));
+    let overlay = host.add_entity(EntityType::Line(
+        ocs_plugin_api::host::acadrust::entities::Line::from_points(
+            Vector3::new(2.0, 0.0, 0.0),
+            Vector3::new(6.0, 0.0, 0.0),
+        ),
+    ));
+    crate::persist::write_stamp(
+        &mut host,
+        overlay,
+        &EntityStamp::Result(crate::persist::ResultStamp {
+            // A calculation segment's id, not the drawn pipe's.
+            id: Some(uuid::Uuid::from_u128(7)),
+            extra: Default::default(),
+        }),
+    )
+    .expect("overlay stamp");
+    host.set_selection(&[overlay]).expect("selection");
+
+    assert!(dispatch(&mut host, "SPRI_EDIT"));
+    assert!(host.errors.is_empty(), "errors: {:?}", host.errors);
+    let command = host.take_interactive();
+    let dialog = command.modal_dialog().expect("pipe edit dialog");
+    assert!(dialog.title.contains("Pipe"), "title: {}", dialog.title);
+}

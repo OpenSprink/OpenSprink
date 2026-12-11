@@ -92,7 +92,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
             ) {
                 apply(host, Mode::Renumber);
             } else {
-                host.start_interactive(Box::new(RenumberCommand::new()));
+                crate::interactive::start(host, Box::new(RenumberCommand::new()));
             }
             true
         }

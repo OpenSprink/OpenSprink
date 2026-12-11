@@ -78,10 +78,13 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
             if ensure_setup(host) {
                 let selection = host.selection();
                 let preselected = super::block_convert::block_inserts(host, &selection);
-                host.start_interactive(Box::new(super::block_convert::BlockConvertCommand::new(
-                    last_sprinkler_params(),
-                    preselected,
-                )));
+                crate::interactive::start(
+                    host,
+                    Box::new(super::block_convert::BlockConvertCommand::new(
+                        last_sprinkler_params(),
+                        preselected,
+                    )),
+                );
             }
             true
         }
@@ -311,12 +314,16 @@ fn start_pipe(host: &mut dyn HostApi, rest: &str, forced_role: Option<PipeRole>)
     if had_args {
         remember_pipe_params(&params);
         let project = crate::persist::load_project(host).ok().flatten();
-        host.start_interactive(Box::new(PipeCommand::new(params).with_project(project)));
+        crate::interactive::start(
+            host,
+            Box::new(PipeCommand::new(params).with_project(project)),
+        );
     } else {
         let project = crate::persist::load_project(host).ok().flatten();
-        host.start_interactive(Box::new(
-            PipeCommand::new_with_dialog(params, forced_role).with_project(project),
-        ));
+        crate::interactive::start(
+            host,
+            Box::new(PipeCommand::new_with_dialog(params, forced_role).with_project(project)),
+        );
     }
 }
 
@@ -425,7 +432,7 @@ fn apply_segment(host: &mut dyn HostApi, payload: &str) -> Result<(), DrawError>
         extra_equivalent_m: 0.0,
         ..fittings
     };
-    host.start_interactive(Box::new(PipeCommand::continuing(params, next, end)));
+    crate::interactive::start(host, Box::new(PipeCommand::continuing(params, next, end)));
     Ok(())
 }
 
@@ -458,11 +465,14 @@ fn undo_segment(host: &mut dyn HostApi) -> Result<(), DrawError> {
     }
     crate::undo::end(host);
     host.push_info(t("pipes.point_undone"));
-    host.start_interactive(Box::new(PipeCommand::continuing(
-        segment.params,
-        segment.fittings,
-        segment.start,
-    )));
+    crate::interactive::start(
+        host,
+        Box::new(PipeCommand::continuing(
+            segment.params,
+            segment.fittings,
+            segment.start,
+        )),
+    );
     Ok(())
 }
 
@@ -510,14 +520,15 @@ fn start_convert(host: &mut dyn HostApi, rest: &str) {
     let preselected = super::pipes::convertible_lines(host, &selection);
     if had_args {
         if preselected.is_empty() {
-            host.start_interactive(Box::new(ConvertCommand::new(params)));
+            crate::interactive::start(host, Box::new(ConvertCommand::new(params)));
         } else if let Err(error) = apply_convert(host, &params, &preselected) {
             host.push_error(&format!("SPRI: {error}"));
         }
     } else {
-        host.start_interactive(Box::new(
-            ConvertCommand::new_with_dialog(params).with_preselection(preselected),
-        ));
+        crate::interactive::start(
+            host,
+            Box::new(ConvertCommand::new_with_dialog(params).with_preselection(preselected)),
+        );
     }
 }
 
@@ -566,9 +577,9 @@ fn start_sprinkler(host: &mut dyn HostApi, rest: &str) {
         last_sprinkler_params()
     };
     if had_args {
-        host.start_interactive(Box::new(SprinklerCommand::new(params)));
+        crate::interactive::start(host, Box::new(SprinklerCommand::new(params)));
     } else {
-        host.start_interactive(Box::new(SprinklerCommand::new_with_dialog(params)));
+        crate::interactive::start(host, Box::new(SprinklerCommand::new_with_dialog(params)));
     }
 }
 
@@ -628,7 +639,7 @@ fn start_supply(host: &mut dyn HostApi, rest: &str) {
             pumps: supply::load_pump_choices(Some(host)),
         });
     }
-    host.start_interactive(Box::new(command));
+    crate::interactive::start(host, Box::new(command));
 }
 
 /// Parse `SPRI_SUPPLY [fixed] <p>` or `SPRI_SUPPLY main <ps> <pr> <Qr> [Δz]`.
@@ -726,7 +737,7 @@ fn start_valve(host: &mut dyn HostApi, rest: &str) {
     if let Some(settings) = settings {
         command = command.with_settings(settings);
     }
-    host.start_interactive(Box::new(command));
+    crate::interactive::start(host, Box::new(command));
 }
 
 fn apply_valve_command(host: &mut dyn HostApi, payload: &str) -> Result<(), DrawError> {

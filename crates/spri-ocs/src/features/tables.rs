@@ -218,7 +218,9 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     match command {
         "SPRI_TABLES_CHECK" => {
             match project(host) {
-                Ok(project) => host.start_interactive(Box::new(TablesCommand::new(&project))),
+                Ok(project) => {
+                    crate::interactive::start(host, Box::new(TablesCommand::new(&project)))
+                }
                 Err(_) => host.push_info(t("tables.no_project")),
             }
             true

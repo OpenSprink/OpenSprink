@@ -156,7 +156,7 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
             true
         }
         Some("SPRI_AREA_TOGGLE") => {
-            host.start_interactive(Box::new(ToggleCommand::default()));
+            crate::interactive::start(host, Box::new(ToggleCommand::default()));
             true
         }
         Some("SPRI_AREA_TOGGLE_APPLY") => {

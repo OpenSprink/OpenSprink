@@ -146,10 +146,13 @@ fn start(host: &mut dyn HostApi) {
             return;
         }
     };
-    host.start_interactive(Box::new(MatrixCommand {
-        rows: matrix_rows(&project),
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(MatrixCommand {
+            rows: matrix_rows(&project),
+            dialog_pending: true,
+        }),
+    );
 }
 
 /// Applies the table captured by the dialog.

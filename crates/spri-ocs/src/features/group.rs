@@ -305,7 +305,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
                 }
             };
             let preselected = host.selection();
-            host.start_interactive(Box::new(GroupCommand::new(op, filter, preselected)));
+            crate::interactive::start(host, Box::new(GroupCommand::new(op, filter, preselected)));
             true
         }
         "SPRI_GROUP_COPY" => {
@@ -317,7 +317,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
                 }
             };
             let preselected = host.selection();
-            host.start_interactive(Box::new(CopyCommand::new(filter, preselected)));
+            crate::interactive::start(host, Box::new(CopyCommand::new(filter, preselected)));
             true
         }
         "SPRI_GROUP_SELECT_APPLY" | "SPRI_GROUP_ERASE_APPLY" => {

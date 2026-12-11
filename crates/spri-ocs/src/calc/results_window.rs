@@ -359,7 +359,10 @@ pub fn start_export(host: &mut dyn HostApi) {
     }
     let meta = report_meta(host, &project);
     let default_path = default_export_path(host, ExportFormat::Pdf);
-    host.start_interactive(Box::new(ExportCommand::new(project, meta, default_path)));
+    crate::interactive::start(
+        host,
+        Box::new(ExportCommand::new(project, meta, default_path)),
+    );
 }
 
 /// `SPRI_RESULTS_EXPORT_RESULT`: print the outcome of the last export.

@@ -787,7 +787,7 @@ impl InteractiveCommand for ViewCommand {
 
 fn start_view(host: &mut dyn HostApi, rest: &str) {
     if rest.trim().is_empty() {
-        host.start_interactive(Box::new(ViewCommand::new()));
+        crate::interactive::start(host, Box::new(ViewCommand::new()));
         return;
     }
     match ViewMode::parse(rest) {
@@ -998,7 +998,7 @@ fn start_riser(host: &mut dyn HostApi, rest: &str) {
             }
         }
     };
-    host.start_interactive(Box::new(RiserCommand::new(params, dialog_pending)));
+    crate::interactive::start(host, Box::new(RiserCommand::new(params, dialog_pending)));
 }
 
 /// Parse `SPRI_RISER [height] [dn]`.
@@ -1251,9 +1251,10 @@ fn start_sprinkler(host: &mut dyn HostApi, rest: &str) {
         host.push_error(&tf("iso.setup_failed_2", &[("error", &error)]));
         return;
     }
-    host.start_interactive(Box::new(IsoSprinklerCommand::new(
-        SprinklerParams::default(),
-    )));
+    crate::interactive::start(
+        host,
+        Box::new(IsoSprinklerCommand::new(SprinklerParams::default())),
+    );
 }
 
 /// `SPRI_SPRINKLER_PLACE drop|drop_dn|<sprinkler apply payload with one point>`.
@@ -1305,14 +1306,17 @@ fn place_and_continue(host: &mut dyn HostApi, payload: &str) -> Result<(), Strin
         })
     };
     // Keep picking even after a refused point (e.g. off any pipe): the error is shown.
-    host.start_interactive(Box::new(IsoSprinklerCommand {
-        params,
-        drop_m,
-        drop_dn_mm,
-        points: Vec::new(),
-        dialog_pending: false,
-        error: None,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(IsoSprinklerCommand {
+            params,
+            drop_m,
+            drop_dn_mm,
+            points: Vec::new(),
+            dialog_pending: false,
+            error: None,
+        }),
+    );
     result
 }
 
@@ -1691,7 +1695,7 @@ fn start_drop(host: &mut dyn HostApi, rest: &str) {
         host.push_error(&tf("iso.setup_failed_3", &[("error", &error)]));
         return;
     }
-    host.start_interactive(Box::new(DropCommand::new(last_drop_params(), true)));
+    crate::interactive::start(host, Box::new(DropCommand::new(last_drop_params(), true)));
 }
 
 /// Place a sprinkler at branch elevation + drop and connect it with a stamped

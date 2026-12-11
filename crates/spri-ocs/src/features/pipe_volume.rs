@@ -33,7 +33,9 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
         None => (cmd.trim(), ""),
     };
     match name {
-        "SPRI_PIPE_VOLUME" => host.start_interactive(Box::new(PickCommand { picked: Vec::new() })),
+        "SPRI_PIPE_VOLUME" => {
+            crate::interactive::start(host, Box::new(PickCommand { picked: Vec::new() }))
+        }
         "SPRI_PIPE_VOLUME_APPLY" => apply(host, rest),
         _ => return false,
     }

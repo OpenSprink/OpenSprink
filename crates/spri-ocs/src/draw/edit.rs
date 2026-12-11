@@ -772,7 +772,7 @@ pub fn start_edit(host: &mut dyn HostApi, rest: &str) {
         }
     };
     if handles.is_empty() {
-        host.start_interactive(Box::<EditSelectCommand>::default());
+        crate::interactive::start(host, Box::<EditSelectCommand>::default());
     } else {
         start_edit_with_handles(host, &handles);
     }
@@ -781,11 +781,14 @@ pub fn start_edit(host: &mut dyn HostApi, rest: &str) {
 /// Read the selected stamps, pick the dominant element kind and start the dialog.
 pub fn start_edit_with_handles(host: &mut dyn HostApi, handles: &[Handle]) {
     let mut found: Vec<(Handle, EntityStamp)> = Vec::new();
+    // Result display (colour overlay, labels) of an element: edit the element itself.
+    let mut shown: Vec<(Handle, Option<uuid::Uuid>)> = Vec::new();
     for &handle in handles {
         match read_stamp(host, handle) {
             Ok(Some(stamp)) if EditKind::from_stamp(&stamp).is_some() => {
                 found.push((handle, stamp));
             }
+            Ok(Some(EntityStamp::Result(stamp))) => shown.push((handle, stamp.id)),
             Ok(_) => {}
             Err(error) => host.push_error(&tf(
                 "dedit.handle",
@@ -793,14 +796,18 @@ pub fn start_edit_with_handles(host: &mut dyn HostApi, handles: &[Handle]) {
             )),
         }
     }
+    let handles_len = handles.len() - shown.len();
+    if !shown.is_empty() {
+        add_shown_elements(host, &shown, &mut found);
+    }
     if found.is_empty() {
         host.push_error(t("dedit.the_selection_contains_no_editable"));
         return;
     }
-    if found.len() != handles.len() {
+    if found.len() < handles_len {
         host.push_info(&tf(
             "dedit.ignored_selected_object_s_without",
-            &[("count", &(handles.len() - found.len()))],
+            &[("count", &(handles_len - found.len()))],
         ));
     }
 
@@ -847,14 +854,89 @@ pub fn start_edit_with_handles(host: &mut dyn HostApi, handles: &[Handle]) {
     } else {
         Vec::new()
     };
-    host.start_interactive(Box::new(EditCommand::new(EditSelection {
-        kind,
-        handles: selected.into_iter().map(|(handle, _)| handle).collect(),
-        first,
-        pumps,
-        default_c,
-        project: crate::persist::load_project(host).ok().flatten(),
-    })));
+    let project = crate::persist::load_project(host).ok().flatten();
+    crate::interactive::start(
+        host,
+        Box::new(EditCommand::new(EditSelection {
+            kind,
+            handles: selected.into_iter().map(|(handle, _)| handle).collect(),
+            first,
+            pumps,
+            default_c,
+            project,
+        })),
+    );
+}
+
+/// Add the elements whose result display was selected (`shown`: handle, element id) to
+/// `found`, once each.
+///
+/// The colour overlay is a line on top of its pipe. The host keeps it out of picking only
+/// while it is marked reference-only, and that mark is not saved with the drawing: after
+/// reopening, a click on a pipe selected its overlay and `SPRI_EDIT` found nothing to edit.
+/// The overlay carries the id of a calculation segment (a drawn pipe split at its
+/// junctions), so an overlay line finds its pipe by lying on it; other display finds its
+/// element by id.
+fn add_shown_elements(
+    host: &mut dyn HostApi,
+    shown: &[(Handle, Option<uuid::Uuid>)],
+    found: &mut Vec<(Handle, EntityStamp)>,
+) {
+    let Ok(stamped) = crate::persist::find_stamped_entities(host) else {
+        return;
+    };
+    let line_of = |host: &dyn HostApi, handle: Handle| match host.document().get_entity(handle) {
+        Some(EntityType::Line(line)) => Some((
+            [line.start.x, line.start.y, line.start.z],
+            [line.end.x, line.end.y, line.end.z],
+        )),
+        _ => None,
+    };
+    let overlays: Vec<([f64; 3], [f64; 3])> = shown
+        .iter()
+        .filter_map(|(handle, _)| line_of(host, *handle))
+        .collect();
+    for item in stamped {
+        if EditKind::from_stamp(&item.stamp).is_none()
+            || found.iter().any(|(handle, _)| *handle == item.handle)
+        {
+            continue;
+        }
+        let by_id = item
+            .stamp
+            .id()
+            .is_some_and(|id| shown.iter().any(|(_, shown_id)| *shown_id == Some(id)));
+        let by_geometry = matches!(item.stamp, EntityStamp::Pipe(_))
+            && line_of(host, item.handle).is_some_and(|pipe| {
+                overlays
+                    .iter()
+                    .any(|(a, b)| on_segment(pipe, *a) && on_segment(pipe, *b))
+            });
+        if by_id || by_geometry {
+            found.push((item.handle, item.stamp));
+        }
+    }
+}
+
+/// `point` lies on the segment `(a, b)` (within a millionth of its length).
+fn on_segment((a, b): ([f64; 3], [f64; 3]), point: [f64; 3]) -> bool {
+    let d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    let len2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+    if len2 <= 0.0 {
+        return false;
+    }
+    let v = [point[0] - a[0], point[1] - a[1], point[2] - a[2]];
+    let t = (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / len2;
+    let tol = len2.sqrt() * 1e-6;
+    let along = len2.sqrt() * t;
+    if along < -tol || along > len2.sqrt() + tol {
+        return false;
+    }
+    let q = [a[0] + d[0] * t, a[1] + d[1] * t, a[2] + d[2] * t];
+    (point[0] - q[0])
+        .hypot(point[1] - q[1])
+        .hypot(point[2] - q[2])
+        <= tol
 }
 
 /// `SPRI_EDIT_APPLY`: write the pending edit plan and invalidate the results.

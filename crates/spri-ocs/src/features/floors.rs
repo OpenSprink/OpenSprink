@@ -77,13 +77,16 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     };
     let outcome = match name {
         "SPRI_FLOORS" => load(host).map(|project| {
-            host.start_interactive(Box::new(FloorsWindow::new(&project)));
+            crate::interactive::start(host, Box::new(FloorsWindow::new(&project)));
         }),
         "SPRI_FLOORS_APPLY" => apply(host, rest),
         "SPRI_FLOOR_ASSIGN" => {
-            host.start_interactive(Box::new(AssignPick {
-                floor: rest.to_string(),
-            }));
+            crate::interactive::start(
+                host,
+                Box::new(AssignPick {
+                    floor: rest.to_string(),
+                }),
+            );
             Ok(())
         }
         "SPRI_FLOOR_ASSIGN_PICK" => assign(host, rest),
@@ -268,9 +271,12 @@ fn assign(host: &mut dyn HostApi, payload: &str) -> Result<(), String> {
         "floors.assigned",
         &[("count", &count), ("floor", &floor)],
     ));
-    host.start_interactive(Box::new(AssignPick {
-        floor: floor.to_string(),
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(AssignPick {
+            floor: floor.to_string(),
+        }),
+    );
     Ok(())
 }
 

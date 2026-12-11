@@ -35,6 +35,7 @@ pub mod draw;
 pub mod drawing_units;
 pub mod features;
 pub mod i18n;
+pub mod interactive;
 pub mod panel;
 pub mod persist;
 pub(crate) mod profile;
@@ -101,6 +102,19 @@ impl BuiltinPlugin for SpriPlugin {
         crate::persist::register_plugin_classes(host);
     }
 
+    fn on_notification(
+        &mut self,
+        _command_id: Option<u64>,
+        notification: ocs_plugin_api::host::HostNotification,
+    ) {
+        if matches!(
+            notification,
+            ocs_plugin_api::host::HostNotification::DocumentOpened { .. }
+        ) {
+            crate::persist::note_document_opened();
+        }
+    }
+
     fn dispatch(&self, host: &mut dyn HostApi, cmd: &str) -> bool {
         // Internal lines arrive as one `VERB:payload` token (`command_line`).
         let decoded = crate::command_line::decode(cmd);
@@ -132,6 +146,8 @@ impl BuiltinPlugin for SpriPlugin {
             .unwrap_or("Open Sprink")
             .to_string();
         crate::undo::begin(host, &command_label);
+        crate::persist::remark_display_after_open(host);
+        profile.mark("remark_display");
         crate::calc::cleanup_after_drawing_change(host);
         profile.mark("cleanup_after_change");
         // The drawing's project record is the truth: load its header/settings

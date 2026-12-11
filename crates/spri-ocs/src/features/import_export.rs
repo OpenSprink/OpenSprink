@@ -40,7 +40,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     if cmd.split_whitespace().next() != Some("SPRI_IMPORT_EXPORT") {
         return false;
     }
-    host.start_interactive(Box::new(ImportExportDialog { open: true }));
+    crate::interactive::start(host, Box::new(ImportExportDialog { open: true }));
     true
 }
 

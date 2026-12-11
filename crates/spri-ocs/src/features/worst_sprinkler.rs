@@ -116,11 +116,14 @@ fn start(host: &mut dyn HostApi, argument: String) {
     }
     let options = sprinkler_options(project, &active);
     let default_bar = default_upper_bound_bar(project);
-    host.start_interactive(Box::new(SchluesselCommand {
-        options,
-        default_bar,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(SchluesselCommand {
+            options,
+            default_bar,
+            dialog_pending: true,
+        }),
+    );
 }
 
 /// Runs both modes on the current drawing.

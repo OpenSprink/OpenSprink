@@ -26,8 +26,8 @@ mod stamp;
 mod tests;
 
 pub use find::{
-    find_stamped_entities, mark_reference_only, remove_entities, repair_duplicate_ids,
-    StampedEntity, QUERY_PAGE_LIMIT,
+    find_stamped_entities, mark_reference_only, note_document_opened, remark_display_after_open,
+    remove_entities, repair_duplicate_ids, StampedEntity, QUERY_PAGE_LIMIT,
 };
 pub use project::{
     chunk_text, ensure_project_tables, join_chunks, load_aequival_library, load_project,

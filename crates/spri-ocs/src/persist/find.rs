@@ -164,3 +164,30 @@ pub fn remove_entities(host: &mut dyn HostApi, handles: &[Handle]) {
         }
     }
 }
+
+/// A drawing was opened since the last plugin command (true at plugin start).
+static DOCUMENT_OPENED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+/// `HostNotification::DocumentOpened`: re-mark the display at the next command.
+pub fn note_document_opened() {
+    DOCUMENT_OPENED.store(true, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Mark the result and label display reference-only again after a drawing was opened.
+///
+/// The reference-only mark lives in the host's memory only; a reopened drawing had every
+/// colour overlay line pickable on top of its pipe, so clicks selected the overlay.
+pub fn remark_display_after_open(host: &mut dyn HostApi) {
+    if !DOCUMENT_OPENED.swap(false, std::sync::atomic::Ordering::Relaxed) {
+        return;
+    }
+    let Ok(stamped) = find_stamped_entities(host) else {
+        return;
+    };
+    let display: Vec<Handle> = stamped
+        .into_iter()
+        .filter(|item| matches!(item.stamp, EntityStamp::Result(_)))
+        .map(|item| item.handle)
+        .collect();
+    mark_reference_only(host, &display);
+}

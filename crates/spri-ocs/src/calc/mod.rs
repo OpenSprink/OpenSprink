@@ -886,7 +886,7 @@ fn run_calc_with_area(host: &mut dyn HostApi, area_index: Option<usize>) {
     // choice dialog.
     if area_index.is_none() && gathered.project.design_areas.len() > 1 {
         let options = design_area_options(&gathered.project);
-        host.start_interactive(Box::new(DesignAreaChoiceCommand::new(options)));
+        crate::interactive::start(host, Box::new(DesignAreaChoiceCommand::new(options)));
         return;
     }
 

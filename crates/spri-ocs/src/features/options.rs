@@ -89,7 +89,7 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     };
     match name {
         "SPRI_OPTIONS" if rest.is_empty() => {
-            host.start_interactive(Box::new(OptionsCommand::default()));
+            crate::interactive::start(host, Box::new(OptionsCommand::default()));
             true
         }
         "SPRI_OPTIONS" | "SPRI_OPTIONS_APPLY" => {

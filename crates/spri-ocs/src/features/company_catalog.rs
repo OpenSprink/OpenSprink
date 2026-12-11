@@ -524,12 +524,15 @@ fn run_main(host: &mut dyn HostApi) {
         return;
     };
     let error = take_last_error();
-    host.start_interactive(Box::new(MainCommand {
-        catalog,
-        error,
-        dialog_pending: true,
-        pending_action: None,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(MainCommand {
+            catalog,
+            error,
+            dialog_pending: true,
+            pending_action: None,
+        }),
+    );
 }
 
 fn run_add(host: &mut dyn HostApi) {
@@ -560,12 +563,15 @@ fn run_edit(host: &mut dyn HostApi, index: Option<usize>) {
 
 fn start_draft(host: &mut dyn HostApi, mode: DraftMode, draft: CompanyDraft) {
     let error = take_last_error();
-    host.start_interactive(Box::new(DraftCommand {
-        mode,
-        draft,
-        error,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(DraftCommand {
+            mode,
+            draft,
+            error,
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn run_copy(host: &mut dyn HostApi, index: Option<usize>) {
@@ -609,12 +615,15 @@ fn run_delete(host: &mut dyn HostApi, index: Option<usize>) {
         return;
     };
     let error = take_last_error();
-    host.start_interactive(Box::new(ConfirmDeleteCommand {
-        company,
-        index,
-        error,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(ConfirmDeleteCommand {
+            company,
+            index,
+            error,
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn apply_pending(host: &mut dyn HostApi) {

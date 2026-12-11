@@ -219,7 +219,7 @@ pub fn run_project_command(host: &mut dyn HostApi) {
         })
         .unwrap_or_default();
     let (header, settings) = current_state();
-    host.start_interactive(Box::new(ProjectWindow::new(header, settings, areas)));
+    crate::interactive::start(host, Box::new(ProjectWindow::new(header, settings, areas)));
 }
 
 /// `SPRI_PROJECT_APPLY`: report the stored dialog outcome.

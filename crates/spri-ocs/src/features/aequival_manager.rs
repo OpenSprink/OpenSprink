@@ -573,13 +573,16 @@ fn run_main(host: &mut dyn HostApi) {
         return;
     };
     let error = take_last_error();
-    host.start_interactive(Box::new(MainCommand {
-        library,
-        filter: 0,
-        error,
-        dialog_pending: true,
-        pending_action: None,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(MainCommand {
+            library,
+            filter: 0,
+            error,
+            dialog_pending: true,
+            pending_action: None,
+        }),
+    );
 }
 
 fn find_entry(library: &UserTableLibrary, key: &str) -> Option<LibraryEntry> {
@@ -668,11 +671,14 @@ fn run_delete(host: &mut dyn HostApi, key: Option<&str>) {
         return;
     }
     let error = take_last_error();
-    host.start_interactive(Box::new(ConfirmDeleteCommand {
-        entry,
-        error,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(ConfirmDeleteCommand {
+            entry,
+            error,
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn apply_delete(host: &mut dyn HostApi, key: Option<&str>) {
@@ -718,18 +724,24 @@ fn run_grid(host: &mut dyn HostApi) {
         run_main(host);
         return;
     };
-    host.start_interactive(Box::new(GridCommand {
-        state,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(GridCommand {
+            state,
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn run_import(host: &mut dyn HostApi) {
     let error = take_last_error();
-    host.start_interactive(Box::new(ImportCommand {
-        error,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(ImportCommand {
+            error,
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn run_export(host: &mut dyn HostApi, key: Option<&str>) {
@@ -747,17 +759,23 @@ fn run_export(host: &mut dyn HostApi, key: Option<&str>) {
         return;
     }
     let error = take_last_error();
-    host.start_interactive(Box::new(ExportCommand {
-        entry,
-        error,
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(ExportCommand {
+            entry,
+            error,
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn run_coefficients(host: &mut dyn HostApi) {
-    host.start_interactive(Box::new(CoefficientsCommand {
-        dialog_pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(CoefficientsCommand {
+            dialog_pending: true,
+        }),
+    );
 }
 
 fn apply_pending(host: &mut dyn HostApi) {

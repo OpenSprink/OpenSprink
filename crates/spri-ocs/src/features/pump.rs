@@ -990,7 +990,7 @@ fn start(host: &mut dyn HostApi, _rest: &str) {
     command.required_head_bar = required_head_bar;
     command.matching = matching;
     command.report_text = report_text;
-    host.start_interactive(Box::new(command));
+    crate::interactive::start(host, Box::new(command));
 }
 
 fn apply(host: &mut dyn HostApi, payload: &str) -> Result<(), DrawError> {

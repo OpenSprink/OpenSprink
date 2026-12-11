@@ -395,13 +395,17 @@ fn start_picking(host: &mut dyn HostApi, project: &Project, index: usize) {
                 .collect()
         })
         .unwrap_or_default();
-    host.start_interactive(Box::new(PickCommand {
-        number: area.number.clone(),
-        members: area.members.len(),
-        sprinklers,
-        cursor: None,
-        pick_radius: PICK_RADIUS_M * crate::drawing_units::units_per_metre(host),
-    }));
+    let pick_radius = PICK_RADIUS_M * crate::drawing_units::units_per_metre(host);
+    crate::interactive::start(
+        host,
+        Box::new(PickCommand {
+            number: area.number.clone(),
+            members: area.members.len(),
+            sprinklers,
+            cursor: None,
+            pick_radius,
+        }),
+    );
 }
 
 /// `SPRI_DESIGNAREA [n]`.
@@ -760,16 +764,19 @@ fn start_edit(host: &mut dyn HostApi, number: Option<&str>) -> Outcome {
     let area = &project.design_areas[index];
     let units = crate::units::current();
     use crate::units::Quantity;
-    host.start_interactive(Box::new(EditCommand {
-        original: area.number.clone(),
-        number: area.number.clone(),
-        label: area.label.clone(),
-        group: area.group.clone(),
-        density: units.to_display(Quantity::Density, area.target_density_mm_min),
-        area_m2: units.to_display(Quantity::Area, area.area_m2),
-        members: area.members.len(),
-        pending: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(EditCommand {
+            original: area.number.clone(),
+            number: area.number.clone(),
+            label: area.label.clone(),
+            group: area.group.clone(),
+            density: units.to_display(Quantity::Density, area.target_density_mm_min),
+            area_m2: units.to_display(Quantity::Area, area.area_m2),
+            members: area.members.len(),
+            pending: true,
+        }),
+    );
     Ok(())
 }
 
@@ -933,12 +940,15 @@ fn start_delete(host: &mut dyn HostApi, number: Option<&str>) -> Outcome {
     let project = load(host)?;
     let index = resolve(&project, number)?;
     let area = &project.design_areas[index];
-    host.start_interactive(Box::new(DeleteCommand {
-        number: area.number.clone(),
-        members: area.members.len(),
-        pending: true,
-        group: false,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(DeleteCommand {
+            number: area.number.clone(),
+            members: area.members.len(),
+            pending: true,
+            group: false,
+        }),
+    );
     Ok(())
 }
 
@@ -1063,12 +1073,15 @@ fn start_group_delete(host: &mut dyn HostApi, group: &str) -> Outcome {
     if areas.is_empty() {
         return Err(tf("area.group_unknown", &[("group", &group)]));
     }
-    host.start_interactive(Box::new(DeleteCommand {
-        number: group.to_string(),
-        members: areas.len(),
-        pending: true,
-        group: true,
-    }));
+    crate::interactive::start(
+        host,
+        Box::new(DeleteCommand {
+            number: group.to_string(),
+            members: areas.len(),
+            pending: true,
+            group: true,
+        }),
+    );
     Ok(())
 }
 

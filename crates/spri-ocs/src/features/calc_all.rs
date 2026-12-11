@@ -150,7 +150,7 @@ fn run(host: &mut dyn HostApi, group: Option<&str>) {
     for row in &rows {
         host.push_info(&row_line(row));
     }
-    host.start_interactive(Box::new(CalcAllWindow::new(rows)));
+    crate::interactive::start(host, Box::new(CalcAllWindow::new(rows)));
 }
 
 fn row_line(row: &AreaRow) -> String {

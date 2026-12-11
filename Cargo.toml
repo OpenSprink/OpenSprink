@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/spri-model", "crates/spri-hydraulics", "crates/spri-catalog", "crates/spri-calc", "crates/spri-design", "crates/spri-io", "crates/spri-cli", "crates/spri-ocs", "crates/spri-geom", "crates/spri-symbols"]
 
 [workspace.package]
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 rust-version = "1.80"
 license = "GPL-3.0-only"

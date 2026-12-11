@@ -141,7 +141,7 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
         return true;
     };
     match load_library(&path) {
-        Ok(library) => host.start_interactive(Box::new(PremixCommand::new(path, library))),
+        Ok(library) => crate::interactive::start(host, Box::new(PremixCommand::new(path, library))),
         Err(error) => host.push_error(&format!("SPRI_PREMIX: {error}")),
     }
     true
