@@ -842,6 +842,37 @@ fn texts(controls: &[DialogControl]) -> Vec<String> {
     out
 }
 
+/// The panel's label/value rows (a row of a label column and a value column).
+fn facts(controls: &[DialogControl]) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    fn walk(controls: &[DialogControl], out: &mut Vec<(String, String)>) {
+        for control in controls {
+            match control {
+                DialogControl::Row { controls, .. } => {
+                    if let [DialogControl::Column {
+                        controls: labels, ..
+                    }, DialogControl::Column {
+                        controls: values, ..
+                    }] = controls.as_slice()
+                    {
+                        for pair in texts(labels).into_iter().zip(texts(values)) {
+                            out.push(pair);
+                        }
+                    } else {
+                        walk(controls, out);
+                    }
+                }
+                DialogControl::Column { controls, .. } | DialogControl::Fields { controls, .. } => {
+                    walk(controls, out)
+                }
+                _ => {}
+            }
+        }
+    }
+    walk(controls, &mut out);
+    out
+}
+
 /// Data rows of one `# <title>` section of `export_formats::csv_text`.
 fn csv_rows(text: &str, title: &str) -> Vec<Vec<String>> {
     let mut rows = Vec::new();
@@ -975,31 +1006,38 @@ fn assert_cross_format(fixture: Fixture, scenario: Scenario) {
     };
     let dock = panel::build_controls(Some(&project), None, figures);
     let dock_lines = texts(&dock);
-    let verdict_line = dock_lines
-        .iter()
-        .find(|line| {
+    assert!(
+        dock_lines.iter().any(|line| {
             line.contains("Water supply adequate") || line.contains("Water supply inadequate")
-        })
-        .expect("panel verdict");
-    let panel_available = number_after(verdict_line, "available ")
-        .or_else(|| number_after(verdict_line, "only "))
-        .expect("panel available pressure");
-    let panel_required = first_number(verdict_line).expect("panel required pressure");
+        }),
+        "panel verdict: {dock_lines:?}"
+    );
+    let dock_facts = facts(&dock);
+    let fact = |label: &str| {
+        dock_facts
+            .iter()
+            .find(|(name, _)| name.contains(label))
+            .and_then(|(_, value)| first_number(value))
+            .unwrap_or_else(|| panic!("panel {label}: {dock_facts:?}"))
+    };
     close(
-        panel_available,
+        fact("Available pressure"),
         available,
         0.0051,
         "panel vs report available pressure",
     );
     close(
-        panel_required,
+        fact("Required pressure"),
         required.abs(),
         0.0051,
         "panel vs report required pressure",
     );
-    // Detailed verdict: "… <required> … at <flow> l/min; …".
-    let panel_flow = number_after(verdict_line, " at ").expect("panel design flow");
-    close(panel_flow, design_flow, 0.05, "panel vs report design flow");
+    close(
+        fact("Design flow"),
+        design_flow,
+        0.05,
+        "panel vs report design flow",
+    );
 
     // Command line report (`SPRI_RESULTS`) prints the same two pressures.
     host.info.clear();
@@ -1034,9 +1072,11 @@ fn assert_cross_format(fixture: Fixture, scenario: Scenario) {
     let window_text = texts(&window.controls).join("\n");
     let sufficient = !summary_verdict.contains("insufficient");
     assert_eq!(
-        !verdict_line.contains("insufficient"),
+        !dock_lines
+            .iter()
+            .any(|line| line.contains("Water supply inadequate")),
         sufficient,
-        "panel verdict disagrees with the summary: {verdict_line}"
+        "panel verdict disagrees with the summary: {dock_lines:?}"
     );
     assert_eq!(
         !html_verdict.contains("insufficient"),
@@ -1227,11 +1267,10 @@ fn assert_cross_format(fixture: Fixture, scenario: Scenario) {
     // --- min/max pressure ----------------------------------------------
     let min_max = row_value(&rows, t("fmt.pressure_min_max")).expect("summary min/max");
     let min_max_numbers = numbers(&min_max);
-    let panel_envelope = dock_lines
+    let panel_envelope = dock_facts
         .iter()
-        .find(|line| line.contains("flowing"))
-        .and_then(|line| {
-            let range = line.split('·').nth(1)?;
+        .find(|(label, _)| label.contains("Sprinkler pressure"))
+        .and_then(|(_, range)| {
             let values = numbers(range);
             (values.len() >= 2).then_some((values[0], values[1]))
         })

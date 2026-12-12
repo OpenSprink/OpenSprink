@@ -101,6 +101,42 @@ fn panel_figures(meta: &ReportMeta) -> SupplyFigures {
     }
 }
 
+/// The dock panel's label/value rows: label (without its bullet) → value.
+fn panel_fact(controls: &[DialogControl], name: &str) -> Option<String> {
+    fn walk(controls: &[DialogControl], name: &str) -> Option<String> {
+        for control in controls {
+            match control {
+                DialogControl::Row { controls, .. } => {
+                    if let [DialogControl::Column {
+                        controls: labels, ..
+                    }, DialogControl::Column {
+                        controls: values, ..
+                    }] = controls.as_slice()
+                    {
+                        let found = texts(labels)
+                            .into_iter()
+                            .zip(texts(values))
+                            .find(|(label, _)| label.trim_start_matches('•').trim() == name);
+                        if let Some((_, value)) = found {
+                            return Some(value);
+                        }
+                    } else if let Some(value) = walk(controls, name) {
+                        return Some(value);
+                    }
+                }
+                DialogControl::Column { controls, .. } | DialogControl::Fields { controls, .. } => {
+                    if let Some(value) = walk(controls, name) {
+                        return Some(value);
+                    }
+                }
+                _ => {}
+            }
+        }
+        None
+    }
+    walk(controls, name)
+}
+
 /// All `InfoText` strings of a control tree, in order.
 fn texts(controls: &[DialogControl]) -> Vec<String> {
     let mut out = Vec::new();
@@ -130,26 +166,6 @@ fn texts(controls: &[DialogControl]) -> Vec<String> {
     }
     walk(controls, &mut out);
     out
-}
-
-/// Table rows of the control with `id`, recursively.
-fn table_rows<'a>(controls: &'a [DialogControl], id: &str) -> Option<&'a [Vec<String>]> {
-    for control in controls {
-        match control {
-            DialogControl::Table {
-                id: table_id, rows, ..
-            } if table_id == id => return Some(rows),
-            DialogControl::Row { controls, .. }
-            | DialogControl::Column { controls, .. }
-            | DialogControl::Fields { controls, .. } => {
-                if let Some(rows) = table_rows(controls, id) {
-                    return Some(rows);
-                }
-            }
-            _ => {}
-        }
-    }
-    None
 }
 
 /// Every two-column row in every table of a control tree (the results-window
@@ -217,28 +233,6 @@ fn summary_figure(rows: &[(String, String)], label: &str) -> Option<f64> {
 }
 
 #[test]
-fn panel_result_tables_match_the_results_window_tables() {
-    let (host, project) = solved_tree();
-    let meta = meta_for(&host, &project);
-    let panel_controls = panel::build_controls(Some(&project), None, panel_figures(&meta));
-    let window_controls = results_window::build_panel(&project, &meta);
-    // The window shows the report's own sprinkler/node tables;
-    // the pressure-loss table is the one both show.
-    let panel_rows = table_rows(&panel_controls, "res_pipes").expect("panel result table");
-    let window_rows =
-        table_rows(&window_controls.controls, "res_pipes").expect("results window table");
-    // The dock panel shows the first rows only (PANEL_TABLE_ROWS, the 17 Nov
-    // lock-up); they must be the window's first rows.
-    assert!(!panel_rows.is_empty());
-    assert!(panel_rows.len() <= window_rows.len());
-    assert_eq!(
-        panel_rows,
-        window_rows[..panel_rows.len()].to_vec(),
-        "the pressure-loss table diverges"
-    );
-}
-
-#[test]
 fn report_html_available_pressure_matches_the_results_window() {
     let (host, project) = solved_tree();
     let meta = meta_for(&host, &project);
@@ -257,16 +251,8 @@ fn panel_available_pressure_matches_the_report() {
     let (host, project) = solved_tree_with_pump();
     let meta = meta_for(&host, &project);
     let controls = panel::build_controls(Some(&project), None, panel_figures(&meta));
-    let info = texts(&controls);
-    let verdict = info
-        .iter()
-        .find(|line| {
-            line.contains("Water supply adequate") || line.contains("Water supply inadequate")
-        })
-        .expect("panel supply verdict");
-    let panel_available = number_after(verdict, "available ")
-        .or_else(|| number_after(verdict, "only "))
-        .expect("panel available pressure");
+    let verdict = panel_fact(&controls, "Available pressure").expect("panel available pressure");
+    let panel_available = first_number(&verdict).expect("panel available pressure");
     let report_available = meta.available_bar.expect("report available pressure");
     assert!(
         (panel_available - report_available).abs() < 0.005,
@@ -500,13 +486,8 @@ fn panel_required_pressure_matches_the_standard_check() {
     let meta = meta_for(&host, &project);
     let controls = panel::build_controls(Some(&project), None, panel_figures(&meta));
     let info = texts(&controls);
-    let verdict = info
-        .iter()
-        .find(|line| {
-            line.contains("Water supply adequate") || line.contains("Water supply inadequate")
-        })
-        .expect("panel supply verdict");
-    let diagram_required = first_number(verdict).expect("panel required pressure");
+    let required = panel_fact(&controls, "Required pressure").expect("panel required pressure");
+    let diagram_required = first_number(&required).expect("panel required pressure");
     // The standard check prints its own required supply pressure in the design
     // summary line ("... required supply 3.19 bar"), on the same panel.
     let summary = info
@@ -716,15 +697,8 @@ fn panel_critical_sprinkler_matches_the_report() {
         .min_pressure = Some(spri_model::Pressure::from_bar(pressure - 0.05));
     let meta = meta_for(&host, &project);
     let controls = panel::build_controls(Some(&project), None, panel_figures(&meta));
-    let panel_line = texts(&controls)
-        .into_iter()
-        .find(|line| line.contains("(critical: "))
-        .expect("panel critical sprinkler");
-    let panel_name = panel_line
-        .split("(critical: ")
-        .nth(1)
-        .and_then(|rest| rest.split(')').next())
-        .expect("critical name")
+    let panel_name = panel_fact(&controls, "Critical sprinkler")
+        .expect("panel critical sprinkler")
         .trim()
         .to_string();
 
@@ -791,13 +765,14 @@ fn pump_duty_figures_agree_in_panel_and_results_window() {
     let meta = meta_for(&host, &project);
     let panel_controls = panel::build_controls(Some(&project), None, panel_figures(&meta));
     let window_controls = results_window::build_panel(&project, &meta);
-    let duty_line = |controls: &[DialogControl]| -> String {
-        texts(controls)
-            .into_iter()
-            .find(|line| line.contains("Pump") && line.contains("Q ") && line.contains("H "))
-            .expect("pump duty line")
-    };
-    let panel = duty_line(&panel_controls);
+    let duty = |name: &str| panel_fact(&panel_controls, name).expect(name);
+    let panel = format!(
+        "Q {} H {} suction {} discharge {}",
+        duty("Q"),
+        duty("H"),
+        duty("Suction"),
+        duty("Discharge")
+    );
     // The window shows the report's pump table: label, Q, H, suction,
     // discharge, required, reserve.
     fn pump_row(controls: &[DialogControl], label: &str) -> Option<Vec<String>> {
@@ -968,13 +943,8 @@ fn panel_verdict_flow_matches_the_report_design_flow() {
     let (host, project) = solved_tree_with_pump();
     let meta = meta_for(&host, &project);
     let controls = panel::build_controls(Some(&project), None, panel_figures(&meta));
-    let verdict = texts(&controls)
-        .into_iter()
-        .find(|line| {
-            line.contains("Water supply adequate") || line.contains("Water supply inadequate")
-        })
-        .expect("panel supply verdict");
-    let panel_flow = number_after(&verdict, " at ").expect("panel verdict flow");
+    let verdict = panel_fact(&controls, "Design flow").expect("panel design flow");
+    let panel_flow = first_number(&verdict).expect("panel verdict flow");
     let report_flow = meta.supply_flow_l_min.expect("report design flow");
     assert!(
         (panel_flow - report_flow).abs() <= 0.5,
@@ -1725,14 +1695,8 @@ fn panel_pressure_envelope_matches_the_results_window() {
         .map(|(_, value)| value.clone())
         .expect("results-window pressure envelope");
     let controls = panel::build_controls(Some(&project), None, SupplyFigures::default());
-    let line = texts(&controls)
-        .into_iter()
-        .find(|line| line.starts_with("Sprinklers:"))
-        .expect("panel pressure envelope");
+    let line = panel_fact(&controls, "Sprinkler pressure").expect("panel pressure envelope");
     let panel_values: Vec<f64> = line
-        .split('·')
-        .nth(1)
-        .expect("panel min/max")
         .split('–')
         .filter_map(|part| part.split_whitespace().next()?.parse().ok())
         .collect();

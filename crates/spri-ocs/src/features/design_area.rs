@@ -198,15 +198,13 @@ pub fn make_current(project: &mut Project, index: usize) {
 pub enum Toggle {
     /// Added to the area.
     Added,
-    /// Moved from another area into this one.
-    Moved,
     /// Removed from the area.
     Removed,
 }
 
-/// Toggle `emitter` in area `index`: a member of the area leaves it; a sprinkler
-/// of another area moves into it; any other sprinkler joins it. Keeps `sprinkler_count` and the
-/// emitter's `design_area` in step with `members`.
+/// Toggle `emitter` in area `index`: a member of the area leaves it; any other sprinkler
+/// joins it and stays in its other areas (one head is often part of several calculations).
+/// Keeps `sprinkler_count` and the emitter's `design_area` in step with `members`.
 pub fn toggle(project: &mut Project, index: usize, emitter: EmitterId) -> Toggle {
     let target = project.design_areas[index].id;
     let outcome = if let Some(position) = project.design_areas[index]
@@ -217,27 +215,28 @@ pub fn toggle(project: &mut Project, index: usize, emitter: EmitterId) -> Toggle
         project.design_areas[index].members.remove(position);
         Toggle::Removed
     } else {
-        let mut moved = false;
-        for area in &mut project.design_areas {
-            if let Some(position) = area.members.iter().position(|id| *id == emitter) {
-                area.members.remove(position);
-                moved = true;
-            }
-        }
         project.design_areas[index].members.push(emitter);
-        if moved {
-            Toggle::Moved
-        } else {
-            Toggle::Added
-        }
+        Toggle::Added
     };
     for area in &mut project.design_areas {
         area.sprinkler_count = area.members.len() as i32;
     }
+    let area = match outcome {
+        Toggle::Added => Some(target),
+        Toggle::Removed => first_area_of(project, emitter).map(|i| project.design_areas[i].id),
+    };
     if let Some(model) = project.network.emitters.get_mut(&emitter) {
-        model.design_area = (outcome != Toggle::Removed).then_some(target);
+        model.design_area = area;
     }
     outcome
+}
+
+/// Index of the first design area that has `emitter` as a member.
+pub fn first_area_of(project: &Project, emitter: EmitterId) -> Option<usize> {
+    project
+        .design_areas
+        .iter()
+        .position(|area| area.members.contains(&emitter))
 }
 
 /// Delete area `index`; its sprinklers belong to no area afterwards. The current area becomes the
@@ -245,8 +244,10 @@ pub fn toggle(project: &mut Project, index: usize, emitter: EmitterId) -> Toggle
 pub fn delete(project: &mut Project, index: usize) -> DesignArea {
     let area = project.design_areas.remove(index);
     for id in &area.members {
+        // A head shared with another area stays in that one.
+        let other = first_area_of(project, *id).map(|i| project.design_areas[i].id);
         if let Some(model) = project.network.emitters.get_mut(id) {
-            model.design_area = None;
+            model.design_area = other;
         }
     }
     let was_current = project
@@ -472,9 +473,12 @@ fn apply_pick(host: &mut dyn HostApi, payload: &str) -> Outcome {
                 match toggle(&mut project, index, stamp.id) {
                     Toggle::Removed => {
                         removed += 1;
-                        stamp.design_area_number = None;
+                        // The stamp names an area it is still in (it adds the head to
+                        // that area at the next calculation), or none.
+                        stamp.design_area_number = first_area_of(&project, stamp.id)
+                            .map(|i| project.design_areas[i].number.trim().to_string());
                     }
-                    Toggle::Added | Toggle::Moved => {
+                    Toggle::Added => {
                         added += 1;
                         stamp.design_area_number = Some(number.trim().to_string());
                         // A head picked into a design area flows: picking it activates it.
@@ -981,7 +985,8 @@ fn release(
     for item in find_stamped_entities(host).map_err(|error| error.to_string())? {
         match item.stamp {
             EntityStamp::Emitter(mut stamp) if members.contains(&stamp.id) => {
-                stamp.design_area_number = None;
+                stamp.design_area_number = first_area_of(project, stamp.id)
+                    .map(|i| project.design_areas[i].number.trim().to_string());
                 write_stamp(host, item.handle, &EntityStamp::Emitter(stamp))
                     .map_err(|error| error.to_string())?;
             }
@@ -1161,7 +1166,7 @@ mod tests {
     }
 
     #[test]
-    fn toggling_adds_removes_and_moves_between_areas() {
+    fn toggling_adds_removes_and_shares_between_areas() {
         let (mut project, ids) = project_with(3);
         let a = create(&mut project, "1");
         let b = create(&mut project, "2");
@@ -1176,11 +1181,17 @@ mod tests {
         assert_eq!(toggle(&mut project, a, ids[1]), Toggle::Removed);
         assert_eq!(project.design_areas[a].members, vec![ids[0]]);
         assert_eq!(project.network.emitters[&ids[1]].design_area, None);
-        // A sprinkler of area 1 picked for area 2 moves; it is never in two areas.
-        assert_eq!(toggle(&mut project, b, ids[0]), Toggle::Moved);
-        assert!(project.design_areas[a].members.is_empty());
+        // A sprinkler of area 1 picked for area 2 is in both.
+        assert_eq!(toggle(&mut project, b, ids[0]), Toggle::Added);
+        assert_eq!(project.design_areas[a].members, vec![ids[0]]);
         assert_eq!(project.design_areas[b].members, vec![ids[0]]);
-        assert_eq!(project.design_areas[a].sprinkler_count, 0);
+        assert_eq!(project.design_areas[a].sprinkler_count, 1);
+        // Leaving area 2 keeps it in area 1.
+        assert_eq!(toggle(&mut project, b, ids[0]), Toggle::Removed);
+        assert_eq!(
+            project.network.emitters[&ids[0]].design_area,
+            Some(project.design_areas[a].id)
+        );
     }
 
     #[test]

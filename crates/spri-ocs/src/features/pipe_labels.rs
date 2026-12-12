@@ -19,7 +19,7 @@ use ocs_plugin_api::host::acadrust::types::Vector3;
 use ocs_plugin_api::host::{EntityType, Handle, HostApi, LayerConfig, TableOperation};
 use spri_model::Project;
 
-use super::{Feature, Group, Tool};
+use super::Feature;
 use crate::i18n::t;
 use crate::persist::{self, EntityStamp, ResultStamp};
 use crate::units::Quantity;
@@ -36,13 +36,8 @@ pub static FEATURE: Feature = Feature {
     name: "pipe_labels",
     commands: &["SPRI_PIPE_LABELS"],
     dispatch,
-    tools: &[Tool {
-        group: Group::Draw,
-        command: "SPRI_PIPE_LABELS",
-        label: "ribbon.pipe_labels",
-        icon: include_bytes!("../../icons/labels.svg"),
-        large: false,
-    }],
+    // Toggled from the Labels window (Calculate panel).
+    tools: &[],
 };
 
 fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
@@ -50,28 +45,41 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     if words.next() != Some("SPRI_PIPE_LABELS") {
         return false;
     }
+    let wanted = match words.next().map(str::to_ascii_lowercase).as_deref() {
+        Some("on" | "1") => Some(true),
+        Some("off" | "0") => Some(false),
+        _ => None,
+    };
+    switch(host, wanted);
+    true
+}
+
+/// Switch the pipe labels on or off (`None`: toggle) and store the switch in the drawing.
+pub fn switch(host: &mut dyn HostApi, wanted: Option<bool>) {
     let Ok(Some(mut project)) = persist::load_project(host) else {
         // A drawing without a record: start one so the switch can be stored.
+        let on = wanted.unwrap_or(false);
         let mut project = Project::new();
         project
             .legacy
-            .insert(ENABLED_KEY.to_string(), serde_json::json!(false));
+            .insert(ENABLED_KEY.to_string(), serde_json::json!(on));
         let _ = persist::save_project(host, &project);
-        let _ = remove(host);
-        host.push_info(t("pipelabels.off"));
-        return true;
+        if on {
+            let _ = regenerate(host, &project);
+            host.push_info(t("pipelabels.on"));
+        } else {
+            let _ = remove(host);
+            host.push_info(t("pipelabels.off"));
+        }
+        return;
     };
-    let on = match words.next().map(str::to_ascii_lowercase).as_deref() {
-        Some("on" | "1") => true,
-        Some("off" | "0") => false,
-        _ => !enabled(&project),
-    };
+    let on = wanted.unwrap_or_else(|| !enabled(&project));
     project
         .legacy
         .insert(ENABLED_KEY.to_string(), serde_json::json!(on));
     if let Err(error) = persist::save_project(host, &project) {
         host.push_error(&format!("SPRI_PIPE_LABELS: {error}"));
-        return true;
+        return;
     }
     if on {
         let _ = regenerate(host, &project);
@@ -80,7 +88,6 @@ fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
         let _ = remove(host);
         host.push_info(t("pipelabels.off"));
     }
-    true
 }
 
 /// Whether the drawing shows pipe labels (on unless switched off).

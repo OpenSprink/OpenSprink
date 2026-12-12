@@ -29,7 +29,7 @@ use ocs_plugin_api::dialog::{
 use ocs_plugin_api::host::{CommandStep, HostApi, InteractiveCommand};
 use spri_model::{DesignArea, DesignAreaId, Project, ProtectionColumn};
 
-use crate::features::{Feature, Group, Tool};
+use crate::features::Feature;
 use crate::persist;
 use crate::setup::current_state;
 
@@ -38,14 +38,14 @@ pub static FEATURE: Feature = Feature {
     name: "protection",
     commands: &["SPRI_PROTECTION", "SPRI_PROTECTION_APPLY"],
     dispatch,
-    tools: &[Tool {
-        group: Group::Project,
-        command: "SPRI_PROTECTION",
-        label: "ribbon.protection",
-        icon: include_bytes!("../../icons/project.svg"),
-        large: false,
-    }],
+    // Opened from the Project window (no ribbon button of its own).
+    tools: &[],
 };
+
+/// Open the matrix window (the Project window's protection button).
+pub(crate) fn open(host: &mut dyn HostApi) {
+    start(host);
+}
 
 /// Row label catalog keys; index = matrix row 0…8.
 pub(crate) const ROW_LABELS: [&str; 9] = [

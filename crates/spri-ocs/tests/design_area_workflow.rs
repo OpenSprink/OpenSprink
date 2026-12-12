@@ -188,7 +188,7 @@ fn new_switch_edit_and_delete_areas() {
         .filter(|id| !first.members.contains(id))
         .collect();
 
-    // New area 2 is current and picks a free sprinkler and one of area 1 (which moves).
+    // New area 2 is current and picks a free sprinkler and one of area 1 (now in both).
     dispatch(&mut host, "SPRI_DESIGNAREA_NEW");
     let created = project(&host);
     assert_eq!(created.design_areas.len(), 2);
@@ -198,8 +198,8 @@ fn new_switch_edit_and_delete_areas() {
     assert_eq!(after.design_areas[1].members.len(), 2);
     assert_eq!(
         after.design_areas[0].members.len(),
-        3,
-        "the moved sprinkler left area 1"
+        4,
+        "the shared sprinkler stays in area 1"
     );
     assert_eq!(colour(&host, handles[&free[0]]), CURRENT_AREA_COLOR);
     assert_eq!(colour(&host, handles[&first.members[1]]), Color::ByLayer);

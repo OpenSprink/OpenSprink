@@ -188,12 +188,6 @@ pub fn ribbon_group() -> Option<RibbonGroup> {
                 false,
             ),
             tool(
-                "SPRI_PIPE_UNDO",
-                t("ribbon.pipe_undo"),
-                IconKind::Svg(include_bytes!("../../icons/pipe_undo.svg")),
-                false,
-            ),
-            tool(
                 "SPRI_SUPPLY",
                 t("ribbon.supply"),
                 IconKind::Svg(include_bytes!("../../icons/supply.svg")),

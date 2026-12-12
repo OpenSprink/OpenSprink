@@ -39,6 +39,14 @@ pub static FEATURE: Feature = Feature {
     }],
 };
 
+/// Checkbox of the pipe labels (their own switch, `SPRI_PIPE_LABELS`).
+const PIPE_LABELS_ID: &str = "pipe_labels";
+
+thread_local! {
+    /// The pipe-label switch submitted with the dialog, for `…_APPLY`.
+    static PENDING_PIPE_LABELS: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
+}
+
 /// Index of the "keep current values" choice in the all-on/off selector.
 const KEEP: usize = 0;
 /// Index of "all on".
@@ -71,7 +79,12 @@ fn take_pending() -> Option<PluginSettings> {
 }
 
 /// Build the `SPRI_LABELS_SETUP` dialog for the current values.
-pub fn labels_setup_dialog(settings: &PluginSettings, error: Option<&str>) -> DialogDef {
+/// `pipe_labels`: the drawing's pipe labels (number, length, DN while drawing) are on.
+pub fn labels_setup_dialog(
+    settings: &PluginSettings,
+    pipe_labels: bool,
+    error: Option<&str>,
+) -> DialogDef {
     let mut dialog = DialogDef::new(t("display.labels"))
         .width(620.0)
         .submit_label("OK")
@@ -84,6 +97,11 @@ pub fn labels_setup_dialog(settings: &PluginSettings, error: Option<&str>) -> Di
     }
     dialog
         .with_control(section(t("display.labels_in_the_drawing")))
+        .with_control(checkbox(
+            PIPE_LABELS_ID,
+            t("display.pipe_labels"),
+            pipe_labels,
+        ))
         .with_row(pair(
             checkbox(
                 "node_numbers",
@@ -311,7 +329,16 @@ pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     match name {
         "SPRI_LABELS_SETUP" if rest.is_empty() => {
             let settings = drawing_settings(host);
-            crate::interactive::start(host, Box::new(LabelsSetupCommand::new(settings)));
+            let pipe_labels = persist::load_project(host)
+                .ok()
+                .flatten()
+                .map_or(true, |project| {
+                    crate::features::pipe_labels::enabled(&project)
+                });
+            crate::interactive::start(
+                host,
+                Box::new(LabelsSetupCommand::new(settings, pipe_labels)),
+            );
             true
         }
         "SPRI_LABELS_SETUP" | "SPRI_LABELS_SETUP_APPLY" => {
@@ -368,6 +395,9 @@ fn apply(host: &mut dyn HostApi, payload: &str) -> Result<(), String> {
         ],
     ));
     redraw(host);
+    if let Some(on) = PENDING_PIPE_LABELS.with(std::cell::Cell::take) {
+        crate::features::pipe_labels::switch(host, Some(on));
+    }
     Ok(())
 }
 
@@ -405,14 +435,16 @@ fn redraw(host: &mut dyn HostApi) {
 /// Interactive command that owns the label dialog.
 struct LabelsSetupCommand {
     settings: PluginSettings,
+    pipe_labels: bool,
     dialog_pending: bool,
     error: Option<String>,
 }
 
 impl LabelsSetupCommand {
-    fn new(settings: PluginSettings) -> Self {
+    fn new(settings: PluginSettings, pipe_labels: bool) -> Self {
         Self {
             settings,
+            pipe_labels,
             dialog_pending: true,
             error: None,
         }
@@ -434,7 +466,7 @@ impl InteractiveCommand for LabelsSetupCommand {
 
     fn modal_dialog(&self) -> Option<DialogDef> {
         self.dialog_pending
-            .then(|| labels_setup_dialog(&self.settings, self.error.as_deref()))
+            .then(|| labels_setup_dialog(&self.settings, self.pipe_labels, self.error.as_deref()))
     }
 
     fn on_dialog_response(&mut self, response: DialogResponse) -> CommandStep {
@@ -447,6 +479,10 @@ impl InteractiveCommand for LabelsSetupCommand {
                 Ok(settings) => {
                     self.settings = settings.clone();
                     store_pending(settings);
+                    let pipe_labels = flag(&values, PIPE_LABELS_ID).unwrap_or(self.pipe_labels);
+                    PENDING_PIPE_LABELS.with(|cell| {
+                        cell.set((pipe_labels != self.pipe_labels).then_some(pipe_labels))
+                    });
                     self.dialog_pending = false;
                     crate::command_line::dispatch("SPRI_LABELS_SETUP_APPLY")
                 }
@@ -579,7 +615,7 @@ mod tests {
 
     #[test]
     fn dialog_is_host_renderable() {
-        let dialog = labels_setup_dialog(&PluginSettings::default(), None);
+        let dialog = labels_setup_dialog(&PluginSettings::default(), true, None);
         assert!(dialog.width.is_some_and(|width| width <= 760.0));
         assert!(dialog.rows.len() <= 10);
         let mut ids = std::collections::BTreeSet::new();

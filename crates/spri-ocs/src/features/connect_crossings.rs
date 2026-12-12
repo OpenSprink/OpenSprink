@@ -20,7 +20,7 @@ use ocs_plugin_api::host::{EntityType, Handle, HostApi};
 use spri_geom::{build_network, PipeSegment, TopoCode, TopologyOptions};
 use spri_model::{GeometrySource, PipeId, PipeRole};
 
-use super::{Feature, Group, Tool};
+use super::Feature;
 use crate::draw::DrawError;
 use crate::i18n::{t, tf};
 use crate::persist::{self, EntityStamp, PipeStamp};
@@ -30,13 +30,8 @@ pub static FEATURE: Feature = Feature {
     name: "connect_crossings",
     commands: &["SPRI_CONNECT_CROSSINGS"],
     dispatch,
-    tools: &[Tool {
-        group: Group::Calculate,
-        command: "SPRI_CONNECT_CROSSINGS",
-        label: "ribbon.connect_crossings",
-        icon: include_bytes!("../../icons/pipe_branch.svg"),
-        large: false,
-    }],
+    // Runs inside the network check (SPRI_CHECK); no ribbon button.
+    tools: &[],
 };
 
 fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {

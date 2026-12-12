@@ -810,16 +810,19 @@ fn apply_toggle(host: &mut dyn HostApi, payload: &str) -> Result<(), AreaSearchE
             let Some(EntityStamp::Emitter(mut stamp)) = persist::read_stamp(host, handle)? else {
                 continue;
             };
-            let number_matches = match stamp.design_area_number.as_deref() {
-                Some(number) => number.trim() == area_number.trim(),
-                None => true,
-            };
-            let is_member = members.contains(&stamp.id) && number_matches;
+            // A head can be in several areas; the stamp names only one of them.
+            let is_member = members.contains(&stamp.id);
             if is_member {
                 // Remove from this area only: the head stays active for other areas and runs.
                 // (Deactivating it here dropped it from every area, so a re-picked area
-                // emptied itself on the next calculation.)
-                stamp.design_area_number = None;
+                // emptied itself on the next calculation.) The stamp names another area
+                // the head is still in, or none.
+                stamp.design_area_number = project
+                    .design_areas
+                    .iter()
+                    .enumerate()
+                    .find(|(index, area)| *index != area_index && area.members.contains(&stamp.id))
+                    .map(|(_, area)| area.number.trim().to_string());
                 removed_ids.insert(stamp.id);
                 removed += 1;
             } else {

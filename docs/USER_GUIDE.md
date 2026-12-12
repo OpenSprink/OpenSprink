@@ -702,7 +702,9 @@ The command names used in this guide (the exact names the plugin handles):
 | `SPRI_PUMP` | Place a pump element on a pipe | Draw |
 | `SPRI_SUPPLY` | Place a feed-in symbol | Draw |
 | `SPRI_EDIT` | Edit the selected element (pipe, sprinkler, valve, supply, pump) | Draw |
-| `SPRI_DESIGNAREA` | Create a design area from selected sprinklers | Draw |
+| `SPRI_PIPE` | Draw a pipe run. While drawing: `U` undoes the last point, `E` and a height (+ up, − down) draws a vertical pipe and goes on from its end, a number is a length along the cursor | Draw |
+| `SPRI_DESIGNAREA` | Create a design area from selected sprinklers; a sprinkler can belong to several design areas | Draw |
+| `SPRI_PROTECTION` | Ceiling/in-rack protection matrix (button in the Project window) | Project |
 | `SPRI_EXPORT_SPRICALC` | Write the `Sprink.dat` exchange files | Calculate |
 | `SPRI_OPTIONS` | User interface language | Project |
 

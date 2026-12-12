@@ -185,6 +185,9 @@ impl BuiltinPlugin for SpriPlugin {
                 setup::apply_project_command(host);
                 features::design_area::refresh_display(host);
                 calc::refresh_panel_from_record(host);
+                if setup::take_open_protection() {
+                    features::protection::open(host);
+                }
                 true
             }
             Some("SPRI_SETUP") => {
@@ -607,6 +610,25 @@ mod tests {
             assert!(all_ids.contains(&expected), "missing {expected}");
         }
         assert_eq!(icons, all_ids.len(), "every tool must use an SVG icon");
+        for gone in [
+            "SPRI_PIPE_UNDO",
+            "SPRI_PIPE_LABELS",
+            "SPRI_PROTECTION",
+            "SPRI_CONNECT_CROSSINGS",
+        ] {
+            assert!(!all_ids.contains(&gone), "{gone} has no ribbon button");
+        }
+        // Draw: the two large tools and 15 small ones fill the panel without gaps.
+        let draw = groups
+            .iter()
+            .find(|g| g.title == "Draw")
+            .expect("draw group");
+        let small = draw
+            .tools
+            .iter()
+            .filter(|item| !matches!(item, RibbonItem::LargeTool(_)))
+            .count();
+        assert_eq!((draw.tools.len() - small, small), (2, 15));
 
         match &groups[0].tools[0] {
             RibbonItem::LargeTool(tool) => {

@@ -19,8 +19,8 @@ pub use bootstrap::{
 };
 pub use command::{
     apply_project_command, current_state, default_values, persist_to_drawing, run_project_command,
-    run_setup_command, set_current_state, sync_session_from_drawing, ProjectPage, ProjectWindow,
-    SETTINGS_KEY,
+    run_setup_command, set_current_state, sync_session_from_drawing, take_open_protection,
+    ProjectPage, ProjectWindow, SETTINGS_KEY,
 };
 pub use dialog::{
     default_pipe_series_id, design_basis_dialog, parse_header_submitted, parse_submitted,

@@ -343,6 +343,20 @@ pub struct ProjectWindow {
     open: bool,
 }
 
+/// Control id of the Project window's button to the ceiling/in-rack protection matrix.
+const PROTECTION_ID: &str = "open_protection";
+
+thread_local! {
+    /// The Project window closed through its protection button: open the matrix after
+    /// `SPRI_PROJECT_APPLY` saved the project.
+    static OPEN_PROTECTION: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Whether the protection matrix should open now (and reset the request).
+pub fn take_open_protection() -> bool {
+    OPEN_PROTECTION.with(|cell| cell.replace(false))
+}
+
 impl ProjectWindow {
     /// The window on the General page for `header`/`settings`; `areas` are the drawing's
     /// design-area numbers.
@@ -396,6 +410,14 @@ impl ProjectWindow {
             })
             .collect();
         dialog.rows.push(DialogRow::new(tabs));
+        // Ceiling/in-rack protection is project data with its own matrix window.
+        dialog.rows.push(DialogRow::single(DialogControl::Button {
+            id: PROTECTION_ID.to_string(),
+            label: format!("{}…", t("ribbon.protection")),
+            action: None,
+            align_h: None,
+            width: None,
+        }));
         dialog.rows.push(DialogRow::single(DialogControl::Label {
             id: ERRORS_ID.to_string(),
             text: self
@@ -477,6 +499,11 @@ impl ProjectWindow {
 
     /// A page button or a choice the page layout depends on. `None` when nothing changes.
     pub fn handle_event(&mut self, event: &DialogEvent) -> Option<DialogActionResponse> {
+        if event.control_id == PROTECTION_ID {
+            // Apply the window (with its checks), then open the matrix.
+            OPEN_PROTECTION.with(|cell| cell.set(true));
+            return Some(DialogActionResponse::Submit);
+        }
         let target = ProjectPage::from_id(&event.control_id);
         let relayout = self.page == ProjectPage::General
             && matches!(
@@ -572,6 +599,7 @@ impl InteractiveCommand for ProjectWindow {
         match response {
             DialogResponse::Cancelled => {
                 self.open = false;
+                OPEN_PROTECTION.with(|cell| cell.set(false));
                 CommandStep::Cancel
             }
             DialogResponse::Submitted(values) => self.apply(&values),

@@ -433,7 +433,6 @@ fn ribbon_group_lists_the_drawing_tools_with_svg_icons() {
         "SPRI_BRANCH",
         "SPRI_DISTRIBUTION",
         "SPRI_MAIN",
-        "SPRI_PIPE_UNDO",
         "SPRI_SPRINKLER",
         "SPRI_SUPPLY",
         "SPRI_VALVE",
@@ -441,6 +440,8 @@ fn ribbon_group_lists_the_drawing_tools_with_svg_icons() {
     ] {
         assert!(ids.contains(&expected), "missing {expected}");
     }
+    // Undo point is the `U` option of the pipe command.
+    assert!(!ids.contains(&"SPRI_PIPE_UNDO"));
 }
 
 #[test]
@@ -1600,4 +1601,45 @@ fn edit_of_a_selected_result_overlay_edits_its_pipe() {
     let command = host.take_interactive();
     let dialog = command.modal_dialog().expect("pipe edit dialog");
     assert!(dialog.title.contains("Pipe"), "title: {}", dialog.title);
+}
+
+/// While drawing a pipe: `E` + a height draws a vertical pipe and continues from its top;
+/// `U` steps back; a typed number is a distance along the cursor direction.
+#[test]
+fn pipe_drawing_takes_elevation_undo_and_typed_distance() {
+    use super::pipes::PipeCommand;
+    use ocs_plugin_api::host::InteractiveInputKind;
+    let mut command = PipeCommand::new(PipeParams::default()).with_units_per_metre(1000.0);
+    assert_eq!(command.input_kind(), InteractiveInputKind::Point);
+    assert!(matches!(
+        command.on_point([0.0, 0.0, 0.0]),
+        CommandStep::NeedPoint
+    ));
+    assert_eq!(command.input_kind(), InteractiveInputKind::SingleToken);
+
+    // E, then 3 m up: a vertical segment of 3000 drawing units.
+    assert!(matches!(command.on_text_input("e"), CommandStep::NeedPoint));
+    assert!(command.prompt().contains("m"), "{}", command.prompt());
+    let CommandStep::Dispatch(line) = command.on_text_input("3") else {
+        panic!("expected the segment");
+    };
+    let decoded = crate::command_line::decode(&line);
+    assert!(decoded.starts_with("SPRI_PIPE_SEGMENT "), "{decoded}");
+    assert!(
+        decoded.contains("|0.000000,0.000000,3000.000000"),
+        "{decoded}"
+    );
+
+    // A typed distance follows the cursor direction.
+    command.on_cursor_move([10.0, 0.0, 0.0]);
+    let CommandStep::Dispatch(line) = command.on_text_input("500") else {
+        panic!("expected the segment");
+    };
+    assert!(crate::command_line::decode(&line).contains("|500.000000,0.000000,0.000000"));
+
+    // U undoes the last point.
+    let CommandStep::Dispatch(line) = command.on_text_input("U") else {
+        panic!("expected the undo");
+    };
+    assert_eq!(crate::command_line::decode(&line), "SPRI_PIPE_UNDO");
 }

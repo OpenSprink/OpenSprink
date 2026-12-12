@@ -311,18 +311,27 @@ fn start_pipe(host: &mut dyn HostApi, rest: &str, forced_role: Option<PipeRole>)
     if let Some(role) = forced_role {
         params.role = role;
     }
+    let units_per_metre = crate::drawing_units::units_per_metre(host);
     if had_args {
         remember_pipe_params(&params);
         let project = crate::persist::load_project(host).ok().flatten();
         crate::interactive::start(
             host,
-            Box::new(PipeCommand::new(params).with_project(project)),
+            Box::new(
+                PipeCommand::new(params)
+                    .with_project(project)
+                    .with_units_per_metre(units_per_metre),
+            ),
         );
     } else {
         let project = crate::persist::load_project(host).ok().flatten();
         crate::interactive::start(
             host,
-            Box::new(PipeCommand::new_with_dialog(params, forced_role).with_project(project)),
+            Box::new(
+                PipeCommand::new_with_dialog(params, forced_role)
+                    .with_project(project)
+                    .with_units_per_metre(units_per_metre),
+            ),
         );
     }
 }
@@ -432,7 +441,11 @@ fn apply_segment(host: &mut dyn HostApi, payload: &str) -> Result<(), DrawError>
         extra_equivalent_m: 0.0,
         ..fittings
     };
-    crate::interactive::start(host, Box::new(PipeCommand::continuing(params, next, end)));
+    let units_per_metre = crate::drawing_units::units_per_metre(host);
+    crate::interactive::start(
+        host,
+        Box::new(PipeCommand::continuing(params, next, end).with_units_per_metre(units_per_metre)),
+    );
     Ok(())
 }
 
@@ -465,13 +478,13 @@ fn undo_segment(host: &mut dyn HostApi) -> Result<(), DrawError> {
     }
     crate::undo::end(host);
     host.push_info(t("pipes.point_undone"));
+    let units_per_metre = crate::drawing_units::units_per_metre(host);
     crate::interactive::start(
         host,
-        Box::new(PipeCommand::continuing(
-            segment.params,
-            segment.fittings,
-            segment.start,
-        )),
+        Box::new(
+            PipeCommand::continuing(segment.params, segment.fittings, segment.start)
+                .with_units_per_metre(units_per_metre),
+        ),
     );
     Ok(())
 }

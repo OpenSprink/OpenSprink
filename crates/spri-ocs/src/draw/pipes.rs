@@ -10,7 +10,9 @@ use std::collections::{BTreeMap, HashMap};
 use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogResponse, DialogRow, DialogValue};
 use ocs_plugin_api::host::acadrust::entities::Line;
 use ocs_plugin_api::host::acadrust::types::Vector3;
-use ocs_plugin_api::host::{CommandStep, Handle, HostApi, InteractiveCommand, PreviewWire};
+use ocs_plugin_api::host::{
+    CommandStep, Handle, HostApi, InteractiveCommand, InteractiveInputKind, PreviewWire,
+};
 use spri_model::{FittingCount, FittingKind, GeometrySource, Length, PipeId, PipeRole};
 
 use super::DrawError;
@@ -940,6 +942,12 @@ pub struct PipeCommand {
     /// Stored project record, for the dialog's solver-matched equivalent
     /// length. `None` = no record yet.
     project: Option<spri_model::Project>,
+    /// `E` was typed: the next input is the elevation change.
+    awaiting_elevation: bool,
+    /// Last cursor position, the direction of a typed distance.
+    cursor: Option<[f64; 3]>,
+    /// Drawing units per metre (elevation changes are typed in display units).
+    units_per_metre: f64,
 }
 
 impl PipeCommand {
@@ -952,6 +960,9 @@ impl PipeCommand {
             dialog_pending: false,
             forced_role: None,
             project: None,
+            awaiting_elevation: false,
+            cursor: None,
+            units_per_metre: 1.0,
         }
     }
 
@@ -964,6 +975,9 @@ impl PipeCommand {
             dialog_pending: true,
             forced_role,
             project: None,
+            awaiting_elevation: false,
+            cursor: None,
+            units_per_metre: 1.0,
         }
     }
 
@@ -977,7 +991,40 @@ impl PipeCommand {
             dialog_pending: false,
             forced_role: None,
             project: None,
+            awaiting_elevation: false,
+            cursor: None,
+            units_per_metre: 1.0,
         }
+    }
+
+    /// Drawing units per metre, for the typed elevation change (`E`).
+    pub fn with_units_per_metre(mut self, units_per_metre: f64) -> Self {
+        if units_per_metre.is_finite() && units_per_metre > 0.0 {
+            self.units_per_metre = units_per_metre;
+        }
+        self
+    }
+
+    /// A typed option letter: `U` steps back one point, `E` asks for an elevation change.
+    fn on_option(&mut self, text: &str) -> CommandStep {
+        match text.to_ascii_uppercase().as_str() {
+            "U" | "UNDO" | "Z" => crate::command_line::dispatch("SPRI_PIPE_UNDO"),
+            "E" | "ELEVATION" | "H" | "HOEHE" | "HÖHE" => {
+                self.awaiting_elevation = true;
+                CommandStep::NeedPoint
+            }
+            _ => CommandStep::NeedPoint,
+        }
+    }
+
+    /// The segment from the last point to `end`, drawn by `SPRI_PIPE_SEGMENT`.
+    fn segment_to(&self, end: [f64; 3]) -> CommandStep {
+        let Some(last) = self.points.last().copied() else {
+            return CommandStep::NeedPoint;
+        };
+        let apply = encode_apply_with_fittings(&self.params, &self.fittings, &[last, end]);
+        let payload = apply.strip_prefix("SPRI_PIPE_APPLY ").unwrap_or(&apply);
+        crate::command_line::dispatch(format!("SPRI_PIPE_SEGMENT {payload}"))
     }
 
     /// Attach the stored project record for the dialog's equivalent-length
@@ -992,33 +1039,98 @@ impl InteractiveCommand for PipeCommand {
     fn prompt(&self) -> String {
         if self.points.is_empty() {
             t("pipes.specify_reference_point").to_string()
+        } else if self.awaiting_elevation {
+            tf(
+                "pipes.elevation_change",
+                &[("unit", &crate::units::current().unit(Quantity::Length))],
+            )
         } else {
             t("pipes.specify_next_point_or_enter").to_string()
         }
+    }
+
+    /// While drawing, typed letters are options (`U` undo, `E` elevation); typed
+    /// coordinates still arrive as points.
+    fn input_kind(&self) -> InteractiveInputKind {
+        if self.dialog_pending || self.points.is_empty() {
+            InteractiveInputKind::Point
+        } else {
+            InteractiveInputKind::SingleToken
+        }
+    }
+
+    fn on_text_input(&mut self, text: &str) -> CommandStep {
+        let text = text.trim();
+        let Some(last) = self.points.last().copied() else {
+            return CommandStep::NeedPoint;
+        };
+        if self.awaiting_elevation {
+            let Some(display) = crate::units::parse_number(text) else {
+                // Not a number: back to the point prompt (Enter or a letter cancels E).
+                self.awaiting_elevation = false;
+                return self.on_option(text);
+            };
+            self.awaiting_elevation = false;
+            let metres = crate::units::current().from_display(Quantity::Length, display);
+            let rise = metres * self.units_per_metre;
+            if !rise.is_finite() || rise.abs() < 1e-9 {
+                return CommandStep::NeedPoint;
+            }
+            // A vertical pipe of that length; the run goes on from its end.
+            return self.segment_to([last[0], last[1], last[2] + rise]);
+        }
+        if let Some(distance) = crate::units::parse_number(text) {
+            // Direct distance entry along the cursor direction (the host leaves numbers to
+            // a command that reads text).
+            let Some(cursor) = self.cursor else {
+                return CommandStep::NeedPoint;
+            };
+            let d = [
+                cursor[0] - last[0],
+                cursor[1] - last[1],
+                cursor[2] - last[2],
+            ];
+            let length = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt();
+            if length < 1e-12 || !distance.is_finite() || distance == 0.0 {
+                return CommandStep::NeedPoint;
+            }
+            let scale = distance / length;
+            return self.on_point([
+                last[0] + d[0] * scale,
+                last[1] + d[1] * scale,
+                last[2] + d[2] * scale,
+            ]);
+        }
+        self.on_option(text)
     }
 
     fn on_point(&mut self, pt: [f64; 3]) -> CommandStep {
         if let Some(step) = crate::draw::point_while_dialog(self.dialog_pending) {
             return step;
         }
-        let Some(last) = self.points.last().copied() else {
+        if self.points.is_empty() {
             self.points.push(pt);
             return CommandStep::NeedPoint;
-        };
+        }
         // Each segment is drawn as soon as its end point is given, so Esc keeps what is
-        // drawn and `SPRI_PIPE_UNDO` can step back one point.
+        // drawn and `U` (`SPRI_PIPE_UNDO`) can step back one point.
         // The end fitting goes on this segment's end; the next segment moves it on.
-        let apply = encode_apply_with_fittings(&self.params, &self.fittings, &[last, pt]);
-        let payload = apply.strip_prefix("SPRI_PIPE_APPLY ").unwrap_or(&apply);
-        crate::command_line::dispatch(format!("SPRI_PIPE_SEGMENT {payload}"))
+        self.awaiting_elevation = false;
+        self.segment_to(pt)
     }
 
     fn on_enter(&mut self) -> CommandStep {
+        if self.awaiting_elevation {
+            // Enter at the elevation prompt goes back to the point prompt.
+            self.awaiting_elevation = false;
+            return CommandStep::NeedPoint;
+        }
         // Everything drawn is already committed.
         CommandStep::Done
     }
 
     fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {
+        self.cursor = Some(pt);
         let Some(last) = self.points.last().copied() else {
             return Vec::new();
         };

@@ -5,19 +5,15 @@
 //! shows (registering a panel with an existing id replaces its content). Buttons carry plugin
 //! commands as their action, which the host dispatches directly.
 
-/// Rows of each result table shown in the dock panel.
-const PANEL_TABLE_ROWS: usize = 20;
-
 use crate::i18n::{t, tf};
 use crate::units::Quantity;
 use std::sync::Mutex;
 
-use ocs_plugin_api::dialog::{DialogControl, PanelDef};
+use ocs_plugin_api::dialog::{DialogControl, PanelDef, TextStyle};
 use ocs_plugin_api::host::HostApi;
 use spri_model::Project;
 
 use crate::calc::critical_sprinkler;
-use crate::calc::export_formats;
 
 /// Panel id and its toggle command.
 pub const PANEL_ID: &str = "spri_sprinkler";
@@ -152,6 +148,36 @@ fn info(text: impl Into<String>) -> DialogControl {
         text: text.into(),
         align_h: None,
     }
+}
+
+fn styled(text: impl Into<String>, style: TextStyle) -> DialogControl {
+    DialogControl::StyledText {
+        text: text.into(),
+        style,
+        align_h: None,
+    }
+}
+
+/// Label/value rows as two aligned columns: labels plain with a bullet, values in `style`.
+fn fact_table(facts: Vec<(String, String, TextStyle)>) -> DialogControl {
+    let mut labels = Vec::new();
+    let mut values = Vec::new();
+    for (label, value, style) in facts {
+        labels.push(styled(format!("•  {label}"), TextStyle::Normal));
+        values.push(styled(value, style));
+    }
+    row(vec![
+        DialogControl::Column {
+            controls: labels,
+            align_h: None,
+            align_v: None,
+        },
+        DialogControl::Column {
+            controls: values,
+            align_h: None,
+            align_v: None,
+        },
+    ])
 }
 
 fn button(id: &str, label: &str, action: &str) -> DialogControl {
@@ -558,7 +584,7 @@ pub fn build_controls(
     }
     controls.push(section("sec_areas", t("panel.design_areas"), area_rows));
 
-    // 4. Result
+    // 4. Result: a coloured verdict, then label/value rows (values bold).
     let mut result_rows = Vec::new();
     match project.and_then(|p| p.results.as_ref().map(|r| (p, r))) {
         Some((p, r)) => {
@@ -567,7 +593,7 @@ pub fn build_controls(
                 .and_then(|value| value.as_bool())
                 .unwrap_or(false)
             {
-                result_rows.push(info(t("panel.results_stale")));
+                result_rows.push(styled(t("panel.results_stale"), TextStyle::Warning));
             }
             let meta = crate::calc::export::ReportMeta {
                 available_bar: supply.available_bar,
@@ -584,108 +610,181 @@ pub fn build_controls(
                 outcome,
                 crate::calc::export::SupplyOutcome::NoIntersection(_)
             );
-            let verdict = crate::calc::export::supply_verdict_text(
-                &meta,
-                crate::calc::export::VerdictStyle::Detailed,
-            );
-            result_rows.push(info(verdict));
-            for pump in &supply.pumps {
-                let n_ok = || t("exp.n_ok").to_string();
-                result_rows.push(info(tf(
-                    "panel.pump_q_l_min_h",
-                    &[
-                        ("label", &pump.label),
-                        (
-                            "flow_l_min",
-                            &if no_intersection {
-                                n_ok()
-                            } else {
-                                units.format(Quantity::Flow, pump.flow_l_min, 0)
-                            },
+            let pressure = |bar: f64| units.format(Quantity::Pressure, bar, 2);
+            let mut facts: Vec<(String, String, TextStyle)> = Vec::new();
+            let headline = match &outcome {
+                crate::calc::export::SupplyOutcome::Sufficient {
+                    required_bar,
+                    available_bar,
+                    reserve_bar,
+                } => {
+                    facts.push((
+                        t("panel.f.required").into(),
+                        pressure(*required_bar),
+                        TextStyle::Strong,
+                    ));
+                    facts.push((
+                        t("panel.f.available").into(),
+                        pressure(*available_bar),
+                        TextStyle::Strong,
+                    ));
+                    facts.push((
+                        t("panel.f.reserve").into(),
+                        pressure(*reserve_bar),
+                        TextStyle::Success,
+                    ));
+                    styled(t("fmt.supply_sufficient"), TextStyle::Success)
+                }
+                crate::calc::export::SupplyOutcome::Insufficient {
+                    required_bar,
+                    available_bar,
+                    shortfall_bar,
+                } => {
+                    facts.push((
+                        t("panel.f.required").into(),
+                        pressure(*required_bar),
+                        TextStyle::Strong,
+                    ));
+                    facts.push((
+                        t("panel.f.available").into(),
+                        pressure(*available_bar),
+                        TextStyle::Strong,
+                    ));
+                    facts.push((
+                        t("panel.f.shortfall").into(),
+                        pressure(*shortfall_bar),
+                        TextStyle::Danger,
+                    ));
+                    styled(t("fmt.supply_insufficient"), TextStyle::Danger)
+                }
+                crate::calc::export::SupplyOutcome::NoIntersection(_) => {
+                    styled(t("exp.no_intersection_pump_curve"), TextStyle::Danger)
+                }
+                crate::calc::export::SupplyOutcome::Undetermined => {
+                    if let Some(required) = supply.required_bar {
+                        facts.push((
+                            t("panel.f.required").into(),
+                            pressure(required),
+                            TextStyle::Strong,
+                        ));
+                    }
+                    styled(
+                        crate::calc::export::supply_verdict_text(
+                            &meta,
+                            crate::calc::export::VerdictStyle::Short,
                         ),
-                        (
-                            "head_bar",
-                            &if no_intersection {
-                                n_ok()
-                            } else {
-                                units.format(Quantity::Pressure, pump.head_bar, 2)
-                            },
-                        ),
-                        (
-                            "suction_bar",
-                            &units.format(Quantity::Pressure, pump.suction_bar, 2),
-                        ),
-                        (
-                            "discharge_bar",
-                            &units.format(Quantity::Pressure, pump.discharge_bar, 2),
-                        ),
-                    ],
-                )));
+                        TextStyle::Warning,
+                    )
+                }
+            };
+            result_rows.push(headline);
+            if let Some(flow) = supply.flow_l_min {
+                facts.push((
+                    t("panel.f.design_flow").into(),
+                    units.format(Quantity::Flow, flow, 1),
+                    TextStyle::Strong,
+                ));
             }
             if let Some(envelope) = crate::calc::export::pressure_envelope(r) {
-                let critical = critical_sprinkler(p, r)
-                    .and_then(|(id, _)| p.network.emitters.get(&id))
-                    .map(|e| {
-                        tf(
-                            "panel.critical_sprinkler",
-                            &[(
-                                "name",
-                                &if e.number.is_empty() {
-                                    &e.label
-                                } else {
-                                    &e.number
-                                },
-                            )],
-                        )
-                    })
-                    .unwrap_or_default();
-                result_rows.push(info(tf(
-                    "panel.sprinklers_flowing_bar",
-                    &[
-                        ("count", &envelope.count.to_string()),
-                        (
-                            "min",
-                            &units.format_value(Quantity::Pressure, envelope.min_bar, 2),
-                        ),
-                        (
-                            "max",
-                            &units.format(Quantity::Pressure, envelope.max_bar, 2),
-                        ),
-                        ("critical", &critical),
-                    ],
-                )));
+                facts.push((
+                    t("panel.f.sprinklers_flowing").into(),
+                    envelope.count.to_string(),
+                    TextStyle::Strong,
+                ));
+                facts.push((
+                    t("panel.f.sprinkler_pressure").into(),
+                    format!(
+                        "{} – {}",
+                        units.format_value(Quantity::Pressure, envelope.min_bar, 2),
+                        pressure(envelope.max_bar)
+                    ),
+                    TextStyle::Strong,
+                ));
+                if let Some(e) =
+                    critical_sprinkler(p, r).and_then(|(id, _)| p.network.emitters.get(&id))
+                {
+                    let name = if e.number.is_empty() {
+                        &e.label
+                    } else {
+                        &e.number
+                    };
+                    facts.push((
+                        t("panel.f.critical").into(),
+                        name.clone(),
+                        TextStyle::Strong,
+                    ));
+                }
             }
             let vmax = crate::calc::export::max_velocity(r);
-            result_rows.push(info(tf(
-                "panel.max_velocity_m_s_iterations",
-                &[
-                    ("vmax", &units.format(Quantity::Velocity, vmax, 1)),
+            let limit = settings.effective_velocity_limit_m_s();
+            facts.push((
+                t("panel.f.max_velocity").into(),
+                tf(
+                    "panel.f.velocity_of_limit",
+                    &[
+                        ("vmax", &units.format(Quantity::Velocity, vmax, 1)),
+                        ("limit", &units.format(Quantity::Velocity, limit, 1)),
+                    ],
+                ),
+                if vmax > limit {
+                    TextStyle::Warning
+                } else {
+                    TextStyle::Strong
+                },
+            ));
+            result_rows.push(fact_table(facts));
+            for pump in &supply.pumps {
+                let n_ok = || t("exp.n_ok").to_string();
+                result_rows.push(styled(
+                    tf("panel.f.pump", &[("label", &pump.label)]),
+                    TextStyle::Heading,
+                ));
+                result_rows.push(fact_table(vec![
                     (
-                        "effective_velocity_limit_m_s",
-                        &units.format(
-                            Quantity::Velocity,
-                            settings.effective_velocity_limit_m_s(),
-                            1,
-                        ),
+                        "Q".to_string(),
+                        if no_intersection {
+                            n_ok()
+                        } else {
+                            units.format(Quantity::Flow, pump.flow_l_min, 0)
+                        },
+                        TextStyle::Strong,
                     ),
                     (
-                        "iterations",
-                        &r.summary
-                            .iterations
-                            .map(|i| i.to_string())
-                            .unwrap_or_else(|| "–".into()),
+                        "H".to_string(),
+                        if no_intersection {
+                            n_ok()
+                        } else {
+                            pressure(pump.head_bar)
+                        },
+                        TextStyle::Strong,
                     ),
-                ],
-            )));
+                    (
+                        t("panel.f.suction").into(),
+                        pressure(pump.suction_bar),
+                        TextStyle::Strong,
+                    ),
+                    (
+                        t("panel.f.discharge").into(),
+                        pressure(pump.discharge_bar),
+                        TextStyle::Strong,
+                    ),
+                ]));
+            }
             if r.warnings.is_empty() {
-                result_rows.push(info(t("panel.no_warnings")));
+                result_rows.push(styled(
+                    format!("✔ {}", t("panel.no_warnings")),
+                    TextStyle::Success,
+                ));
             } else {
-                result_rows.push(info(tf(
-                    "panel.warning_s",
-                    &[("count", &r.warnings.len()), ("value", &String::new())],
-                )));
+                result_rows.push(styled(
+                    tf(
+                        "panel.warning_s",
+                        &[("count", &r.warnings.len()), ("value", &String::new())],
+                    ),
+                    TextStyle::Warning,
+                ));
                 for w in r.warnings.iter().take(8) {
-                    result_rows.push(info(format!("  • {}", w.message)));
+                    result_rows.push(styled(format!("•  {}", w.message), TextStyle::Normal));
                 }
                 if r.warnings.len() > 8 {
                     result_rows.push(info(tf(
@@ -720,50 +819,8 @@ pub fn build_controls(
         }
     }
 
-    // 5b. Output pages: the flags the run stores, shown here.
-    if let Some(p) = project {
-        let titles = crate::features::output_pages::enabled_titles(p);
-        controls.push(section(
-            "sec_pages",
-            t("panel.output_pages"),
-            vec![
-                info(tf("panel.pages_on", &[("pages", &titles.join(" · "))])),
-                row(vec![button("pages", t("panel.show_pages"), "SPRI_PAGES")]),
-            ],
-        ));
-    }
-
-    // 6. Result tables (Ergebnisse): pipes with C/fittings/static Δp/flow
-    // direction, sprinklers with required flow/status, node pressure
-    // (require-correct results). The same tables feed the report/export.
-    if let Some(p) = project {
-        if p.results.is_some() {
-            let tables = export_formats::report_tables(p);
-            for (id, table) in [
-                ("res_pipes", &tables.pipes),
-                ("res_sprinklers", &tables.sprinklers),
-                ("res_nodes", &tables.nodes),
-            ] {
-                // Only the first rows: the whole table lives in the result
-                // window (SPRI_RESULTS). A 1000-row table here made every panel
-                // repaint exhaust memory on large drawings.
-                controls.push(DialogControl::Table {
-                    id: id.to_string(),
-                    label: Some(table.title.clone()),
-                    headers: table.headers.clone(),
-                    rows: table.rows.iter().take(PANEL_TABLE_ROWS).cloned().collect(),
-                    allow_add: false,
-                    allow_delete: false,
-                });
-                if table.rows.len() > PANEL_TABLE_ROWS {
-                    controls.push(info(tf(
-                        "panel.table_more_rows",
-                        &[("shown", &PANEL_TABLE_ROWS), ("total", &table.rows.len())],
-                    )));
-                }
-            }
-        }
-    }
+    // The output pages and the result tables live in the Results window (SPRI_RESULTS):
+    // in a 340 px panel they were unreadable.
 
     // 7. Display
     let mode = crate::calc::colour_mode();
@@ -821,10 +878,12 @@ mod tests {
     fn texts(controls: &[DialogControl], out: &mut Vec<String>) {
         for c in controls {
             match c {
-                DialogControl::InfoText { text, .. } => out.push(text.clone()),
-                DialogControl::Fields { controls, .. } | DialogControl::Row { controls, .. } => {
-                    texts(controls, out)
+                DialogControl::InfoText { text, .. } | DialogControl::StyledText { text, .. } => {
+                    out.push(text.clone())
                 }
+                DialogControl::Fields { controls, .. }
+                | DialogControl::Row { controls, .. }
+                | DialogControl::Column { controls, .. } => texts(controls, out),
                 _ => {}
             }
         }
@@ -868,12 +927,16 @@ mod tests {
         );
         let mut all = Vec::new();
         texts(&controls, &mut all);
-        let verdict = all
-            .iter()
-            .find(|line| line.contains("Water supply inadequate"))
-            .expect("supply verdict");
-        assert!(verdict.contains("256"), "{verdict}");
-        assert!(!verdict.contains("805"), "{verdict}");
+        assert!(
+            all.iter()
+                .any(|line| line.contains("Water supply inadequate")),
+            "supply verdict: {all:?}"
+        );
+        assert!(all.iter().any(|line| line.contains("256")), "{all:?}");
+        assert!(!all.iter().any(|line| line.contains("805")), "{all:?}");
+        // The verdict is coloured, the shortfall red.
+        let text = format!("{controls:?}");
+        assert!(text.contains("Danger"), "{text}");
     }
 
     #[test]
@@ -911,76 +974,15 @@ mod tests {
         );
     }
 
+    /// The result tables and the output pages live in the Results window only.
     #[test]
-    fn result_tables_include_pipes_sprinklers_and_nodes() {
+    fn the_panel_has_no_result_tables_or_output_pages() {
         let mut project = Project::new();
         project.results = Some(spri_model::Results::default());
         let controls = build_controls(Some(&project), None, SupplyFigures::default());
-        fn collect<'a>(controls: &'a [DialogControl], out: &mut Vec<&'a DialogControl>) {
-            for control in controls {
-                out.push(control);
-                if let DialogControl::Fields { controls, .. }
-                | DialogControl::Row { controls, .. } = control
-                {
-                    collect(controls, out);
-                }
-            }
-        }
-        let mut all = Vec::new();
-        collect(&controls, &mut all);
-        let headers = |id: &str| {
-            all.iter().find_map(|control| match control {
-                DialogControl::Table {
-                    id: table_id,
-                    headers,
-                    ..
-                } if table_id == id => Some(headers.clone()),
-                _ => None,
-            })
-        };
-        let pipes = headers("res_pipes").expect("pipe result table");
-        assert!(pipes.iter().any(|column| column == "K-factor"));
-        assert!(headers("res_sprinklers")
-            .expect("sprinkler result table")
-            .iter()
-            .any(|column| column == "Required flow (l/min)"));
-        assert!(headers("res_nodes")
-            .expect("node result table")
-            .iter()
-            .any(|column| column == "Elevation (m)"));
-    }
-
-    #[test]
-    fn output_pages_expose_the_parity_c_flags() {
-        let controls = build_controls(Some(&Project::new()), None, SupplyFigures::default());
-        fn title_of<'a>(controls: &'a [DialogControl], id: &str) -> Option<&'a str> {
-            for control in controls {
-                match control {
-                    DialogControl::Fields {
-                        id: section, title, ..
-                    } if section == id => {
-                        return title.as_deref();
-                    }
-                    DialogControl::Fields { controls, .. }
-                    | DialogControl::Row { controls, .. } => {
-                        if let Some(title) = title_of(controls, id) {
-                            return Some(title);
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            None
-        }
-        assert_eq!(title_of(&controls, "sec_pages"), Some("Output pages"));
-        let mut all = Vec::new();
-        texts(&controls, &mut all);
-        let pages = all
-            .iter()
-            .find(|t| t.contains("Summary sheet"))
-            .expect("enabled page titles");
-        assert!(pages.contains("Detailed worksheet"), "{pages}");
-        assert!(!pages.contains("Node analysis"), "Flag_3 is off: {pages}");
+        let text = format!("{controls:?}");
+        assert!(!text.contains("Table {"), "{text}");
+        assert!(!text.contains("sec_pages"), "{text}");
     }
 
     #[test]
