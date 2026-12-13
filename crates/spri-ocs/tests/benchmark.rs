@@ -2,12 +2,13 @@
 //! calculated with the plugin's own `SPRI_CALC` and compared with the results
 //! a licensed commercial program printed for the same drawing.
 //!
-//! The comparison works on the printed granularity. The reference report lists
-//! one row per network segment (geometric length + flow) and one row per
-//! sprinkler (K-factor, pressure, flow); it omits one row per report (the first
-//! segment of branch R1, a known printing quirk), so one drawn pipe may stay
-//! unpaired. Pipes are grouped by their printed length and paired by nearest
-//! flow; sprinklers by K-factor and ascending flow.
+//! The comparison works on the printed granularity. The reference lists one row
+//! per network segment (geometric length + flow) and one row per sprinkler
+//! (K-factor, pressure, flow). Its printed report omits one row per report (the
+//! first segment of branch R1, a known printing quirk), so the test allows one
+//! extra drawn pipe; pipes are compared as sorted flow sets (pairing individual
+//! rows is fragile — rows are omitted and many segments share a length),
+//! sprinklers by K-factor and ascending flow.
 //!
 //! Both programs resolve a pipe's bore from an equivalent-length table; the
 //! drawings select the same published table the reference program used

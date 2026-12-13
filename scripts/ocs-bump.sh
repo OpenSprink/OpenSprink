@@ -80,4 +80,18 @@ if grep -rnE "(^|[^0-9.])${old_rel_re}([^0-9]|$)" "${TEXT_FILES[@]}" crates/spri
     die "old release ${old_rel} still mentioned (above)"
 fi
 
+# Changelog entry for the new version, above the newest one.
+if [ -f CHANGELOG.md ]; then
+    entry="## ${NEW_VERSION} — $(date -u +%Y-%m-%d)
+
+Requires Open CAD Studio ${new_rel}.
+
+- Built for Open CAD Studio ${new_rel} (plugin API v${NEW_API}). Builds for ${old_rel} do not
+  load in ${new_rel}; earlier releases stay available for older Open CAD Studio versions.
+"
+    awk -v entry="$entry" '!done && /^## / { print entry; done = 1 } { print }' CHANGELOG.md > CHANGELOG.md.new
+    mv CHANGELOG.md.new CHANGELOG.md
+    grep -q "^## ${NEW_VERSION} " CHANGELOG.md || die "CHANGELOG.md entry not added"
+fi
+
 echo "$OLD_TAG $OLD_API $NEW_VERSION"

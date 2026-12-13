@@ -129,12 +129,6 @@ pub fn ribbon_group() -> Option<RibbonGroup> {
                 icon: IconKind::Svg(include_bytes!("../../icons/colours.svg")),
                 event: ModuleEvent::Command("SPRI_COLOR".to_string()),
             }),
-            RibbonItem::LabeledTool(ToolDef {
-                id: "SPRI_PANEL",
-                label: t("ribbon.panel"),
-                icon: IconKind::Svg(include_bytes!("../../icons/panel.svg")),
-                event: ModuleEvent::Command("SPRI_PANEL".to_string()),
-            }),
         ],
     })
 }
@@ -727,14 +721,20 @@ fn report_stored_without_entity(
         .iter()
         .filter_map(|item| item.stamp.id().map(|id| id.to_string()))
         .collect();
+    // Elements deleted from the drawing stay in the project record until the next successful
+    // calculation rewrites it. Listing each one made every check after an edit name "a new
+    // pipe" (101 lines in one drawing whose calculation could not finish, Dec 2026): one
+    // summary line with a few numbers instead.
+    let mut missing: Vec<String> = Vec::new();
     let mut report = |kind: String, number: &str, id: String| {
         if found_ids.contains(&id) {
             return;
         }
-        host.push_info(&tf(
-            "calc.stored_element_without_entity",
-            &[("kind", &kind), ("number", &number), ("id", &id)],
-        ));
+        missing.push(if number.trim().is_empty() {
+            kind
+        } else {
+            format!("{kind} {number}")
+        });
     };
     for supply in project.network.supplies.values() {
         report(
@@ -797,6 +797,26 @@ fn report_stored_without_entity(
             pump.id.to_string(),
         );
     }
+    if missing.is_empty() {
+        return;
+    }
+    const SHOWN: usize = 5;
+    let mut examples = missing
+        .iter()
+        .take(SHOWN)
+        .cloned()
+        .collect::<Vec<_>>()
+        .join(", ");
+    if missing.len() > SHOWN {
+        examples.push_str(", …");
+    }
+    host.push_info(&tf(
+        "calc.stored_elements_without_entity",
+        &[
+            ("count", &missing.len().to_string()),
+            ("examples", &examples),
+        ],
+    ));
 }
 
 /// `SPRI_CALC`: gather → choose active sprinklers → solve → persist results → display.
@@ -1116,6 +1136,19 @@ fn run_calc_with_area(host: &mut dyn HostApi, area_index: Option<usize>) {
     crate::features::progress::phase(host, 100, "progress.done");
 }
 
+/// Number of calculations that stored their results in this session. A command that runs
+/// `SPRI_CALC` first (the delivery time) compares it before and after, so a failed run is
+/// never followed by work on the previous results.
+pub(crate) static STORED_RUNS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Run `SPRI_CALC` with the project's design area; `true` if it stored new results.
+pub(crate) fn calculate_now(host: &mut dyn HostApi) -> bool {
+    use std::sync::atomic::Ordering;
+    let before = STORED_RUNS.load(Ordering::SeqCst);
+    run_calc(host);
+    STORED_RUNS.load(Ordering::SeqCst) != before
+}
+
 /// Stores solved results and refreshes the result display — the common tail of
 /// `SPRI_CALC` and the worst-sprinkler modes.
 pub(crate) fn store_results(
@@ -1127,6 +1160,7 @@ pub(crate) fn store_results(
     host.push_undo(undo_label);
     persist::save_project(host, project)
         .map_err(|error| tf("calc.cannot_store_results", &[("error", &error)]))?;
+    STORED_RUNS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     if let Err(error) = persist::write_result_rows(host, project) {
         host.push_error(&tf(
             "calc.cannot_write_the_result_rows",

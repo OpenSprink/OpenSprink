@@ -208,9 +208,20 @@ is not linked, or a node numbering problem. Fix those before calculating.
 5. **Design basis** — design density, design area, discharge duration, hose
    allowance, storage type/class, friction law (Hazen–Williams, Darcy–Weisbach,
    power law for premix foam), default C-factor, pipe roughness, fluid (water,
-   premix or custom density/viscosity), the velocity warning limit, dry-system air
-   pressure and accelerator, the reducer equivalent length, and the sprinkler-tee
-   option.
+   premix or custom density/viscosity), the velocity warning limit, the reducer
+   equivalent length, and the sprinkler-tee option.
+6. **Dry system** — only for dry and pre-action systems; the data of the water
+   delivery time (section 4, *Water delivery time*):
+   - **Dry pipe valve**: generic 5.5 : 1, Tyco DPV-1, Viking G-6000/G-4000 or
+     Reliable DDX-LP. The valve sets the trip ratio and the minimum air pressure.
+   - **Air pressure = valve minimum for the static pressure** (default) takes the valve's minimum
+     supervisory air pressure for the static water pressure at the valve, from the
+     manufacturer's table (generic valve: trip pressure + 20 psi, the NFPA 13
+     rule). Clear it to enter your own air pressure (gauge).
+   - **Dry pipe valve with quick-opening device** and the **Accelerator trip**: *pressure drop + delay* (default 3.5 psi and
+     1 s, the Reliable Model B1 data sheet) or a *fixed trip time*. Use the fixed
+     time for devices whose data sheet gives no drop, for example the Tyco ACC-1:
+     enter the time from the manufacturer or from a trip test.
 
 **What you will see** after the last dialog:
 
@@ -290,6 +301,67 @@ pump duty point (section 6).
 
 If the drawing stores no results yet, `SPRI_RESULTS` answers
 `SPRI_RESULTS: no stored results; run SPRI_CALC first`.
+
+### Water delivery time (`SPRI_DELIVERY`)
+
+> **Unverified – use at your own risk.** The water delivery time has not been
+> verified. Unlike the Hazen–Williams calculation, which was tested against a
+> baseline of results from established calculation programs, it has **no
+> baseline**: it has not been checked against any approved or listed simulator
+> or against real-world trip tests. The checks below only show that the model
+> reproduces textbook solutions and one published research program; they are not
+> a verification. Do not rely on the result; confirm the delivery time with a
+> listed program or a trip test.
+
+Dry and pre-action systems only (ribbon: **Calculate** ▸ **Delivery time**).
+
+1. Click **Delivery time**. The plugin calculates the drawing first (`SPRI_CALC`,
+   the project's design area), so the delivery time always belongs to the current
+   drawing. If the calculation stops with an error, there is no delivery time.
+2. The delivery time then runs with the open sprinklers you picked before, or, if
+   you have not picked any, with the standard's number chosen automatically: the
+   most remote sprinkler by pipe length, the next one on its branch line, and for
+   four the two on the adjacent branch line (NFPA 13 Table 8.2.4.3.2: 1 for light
+   hazard, 2 for ordinary hazard, 4 for extra hazard and high-piled storage;
+   NFPA 13 8.2.4.4).
+3. A window shows the result: the delivery time against the standard's limit,
+   the valve trip and transit times, the valve and air figures, first water at each
+   open sprinkler, and the notes.
+4. To choose the open sprinklers yourself, click **Choose open sprinklers…** in the
+   window. Pick the most remote sprinklers (the prompt shows how many you picked and
+   how many the standard asks for; pick one again to remove it; a window picks
+   several) and press **Enter**: the delivery time runs again with them and the
+   window opens again.
+
+The picked sprinklers open together at time 0. The calculation then follows the
+system: the air vents through the open sprinklers, the valve trips (differential
+or accelerator), and the water fills the pipes, pushing the remaining air out. The
+**water delivery time** is first water at the last of the open sprinklers, so with
+several picked it is the time at the farthest one. The command line shows it, for
+example
+
+```
+Water delivery time 23.4 s (valve trip 6.1 s; first water at the last of 2 open sprinkler(s)). Limit 50 s (NFPA 13-2025 Table 8.2.4.3.2 (ordinary hazard, 2 sprinklers, 50 s)).
+```
+
+The result is stored with the calculation results and appears in the results
+window and the report, with the valve, air pressure, trip pressure, open sprinklers
+and the method. A new calculation replaces the results and with them the delivery
+time: click **Delivery time** again (the picked sprinklers are remembered).
+
+The results window and the report show the unverified notice with every delivery
+time. Read the result at most as a rough design check:
+
+- The end point is **first water**, without a safety factor. NFPA 13 and FM time
+  until the design pressure is reached and maintained; that build-up is not
+  included. Add any margin you need yourself.
+- NFPA 13 8.2.4.3 accepts calculated delivery times from a **listed** program
+  only; this calculation is not listed.
+- Air in dead-end mains and branch lines is treated as trapped and compressed. For
+  systems with a large dead-end main this can give a shorter time than other
+  programs; see `docs/DELIVERY_TIME.md`.
+- Pumps, foam premix and looped (gridded) dry systems are not calculated; the
+  command says why.
 
 ### The results window (`SPRI_RESULTS`)
 
@@ -680,9 +752,10 @@ The command names used in this guide (the exact names the plugin handles):
 | `SPRI_SETUP` | Create/refresh layers, text styles and symbol blocks | Project |
 | `SPRI_PROJECT` | Project data in a series of dialogs; saved in the drawing | Project |
 | `SPRI_IMPORT_SPRICAD` | Import the SpriCAD objects of the saved drawing | Project |
-| `SPRI_PANEL` | Open/refresh the dock panel | Calculate |
+| `SPRI_PANEL` | Open/refresh the dock panel | Project |
 | `SPRI_CHECK` | Network and fitting check with a digest | Calculate |
 | `SPRI_CALC` | Calculate and store the results | Calculate |
+| `SPRI_DELIVERY` | Water delivery time of a dry or pre-action system: calculates the drawing, then shows the delivery time in a window (choose the open sprinklers from there) | Calculate |
 | `SPRI_RESULTS` | Results dock panel | Calculate |
 | `SPRI_RESULTS_EXPORT` | Export dialog (PDF, Excel, CSV, HTML) | Calculate |
 | `SPRI_REPORT` | Same export dialog (alias) | Calculate |
@@ -690,6 +763,7 @@ The command names used in this guide (the exact names the plugin handles):
 | `SPRI_LABELS` | Result labels on/off | Calculate |
 | `SPRI_LABELS_SETUP` | Choose what the labels show | Calculate |
 | `SPRI_PAGES` | Print the ten output-page flags | Calculate |
+| `SPRI_FIND` | Find a node, pipe, sprinkler, valve or supply by number (`12`, `N12`, `R12-1`); selects every hit; a node selects the pipes, sprinklers and valves connected to it (no zoom) | Calculate |
 | `SPRI_TABLES_CHECK` | Compare the project table with the library | Catalogs |
 | `SPRI_TABLES_UPDATE` | Review the differences (no write) | Catalogs |
 | `SPRI_TABLES_UPDATE_APPLY` | Apply the library values to the project | Catalogs |
@@ -702,7 +776,7 @@ The command names used in this guide (the exact names the plugin handles):
 | `SPRI_PUMP` | Place a pump element on a pipe | Draw |
 | `SPRI_SUPPLY` | Place a feed-in symbol | Draw |
 | `SPRI_EDIT` | Edit the selected element (pipe, sprinkler, valve, supply, pump) | Draw |
-| `SPRI_PIPE` | Draw a pipe run. While drawing: `U` undoes the last point, `E` and a height (+ up, − down) draws a vertical pipe and goes on from its end, a number is a length along the cursor | Draw |
+| `SPRI_PIPE` | Draw a pipe run. Ortho, polar tracking and snaps work as in any drawing command. While drawing: Ctrl+Z undoes the last point, a relative point such as `@0,0,3000` (drawing units) draws a vertical pipe and goes on from its end, a number is a length along the cursor | Draw |
 | `SPRI_DESIGNAREA` | Create a design area from selected sprinklers; a sprinkler can belong to several design areas | Draw |
 | `SPRI_PROTECTION` | Ceiling/in-rack protection matrix (button in the Project window) | Project |
 | `SPRI_EXPORT_SPRICALC` | Write the `Sprink.dat` exchange files | Calculate |

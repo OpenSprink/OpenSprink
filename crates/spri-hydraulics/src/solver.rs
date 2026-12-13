@@ -86,6 +86,15 @@ const G_MIN_PUMP_BAR_PER_LPM: f64 = 1.0e-9;
 const CHECK_VALVE_RESISTANCE_BAR_PER_LPM: f64 = 1.0e-6;
 /// Head difference (bar) above which a closed check valve or a stopped pump restarts.
 const RESTART_BAR: f64 = 1.0e-9;
+
+/// Reverse flow that closes a check valve, l/min: above the rounding noise of a link carrying
+/// no water (≈1e-11 l/min), far below anything a result shows.
+const CHECK_CLOSE_LPM: f64 = 1.0e-6;
+
+/// Curvature of the reverse-flow law of a pump (its closed discharge check valve), bar per
+/// (l/min)²: 0.1 bar above the shut-off head leaks about 3e-3 l/min back, nothing on any
+/// printed figure, and the law joins the curve smoothly at zero flow.
+const PUMP_REVERSE_BAR_PER_LPM2: f64 = 1.0e4;
 /// Resistance of a [`LinkLaw::Ideal`] link in bar per (l/min). The link is a static-only
 /// connection: its only physical effect is the elevation term already
 /// present in the head equation. The solver still needs a strictly positive gradient, so the
@@ -316,6 +325,22 @@ impl Law {
                 _ => (model.head(q), model.gradient(q)),
             },
             Law::Linear { r } => (r * q, *r),
+            Law::Pump { curve } if q < 0.0 => {
+                // Reverse flow meets the closed discharge check valve every fire pump has
+                // (EN 12845 10.6, NFPA 20 4.27): below zero flow the head needed rises from the
+                // shut-off head with the curve's own slope plus PUMP_REVERSE_BAR_PER_LPM2·q².
+                // Extending the curve's first (rising) stretch below zero instead let one pump
+                // of two parallel tank + pump supplies drive 3500 l/min backwards through the
+                // other at 7.3 bar, a state the solver could not converge in (Dec 2026). The
+                // join at q = 0 is smooth (value and gradient), so a pump dead-ended behind a
+                // closed check valve settles at zero flow instead of Newton bouncing across a
+                // kink.
+                let slope = curve.dhead_dq(0.0);
+                let head = curve.head_bar(0.0) + slope * q + PUMP_REVERSE_BAR_PER_LPM2 * q * q;
+                let g =
+                    (slope.abs() - 2.0 * PUMP_REVERSE_BAR_PER_LPM2 * q).max(G_MIN_PUMP_BAR_PER_LPM);
+                (-head, g)
+            }
             Law::Pump { curve } => {
                 // h = −H(q); a falling curve has −H' > 0. A rising stretch (a published
                 // curve's pre-peak hump) has −H' < 0; use its magnitude so the Newton
@@ -1003,7 +1028,10 @@ impl Solver {
                 .all(|(j, r)| r.abs() <= flow_tol + node_scale[j]);
             // A line search is only valid along continuity-preserving directions.
             feasible = !changed && alpha == 1.0 || (!changed && feasible);
-            if !changed && balanced && self.max_head_residual(&head) <= self.options.head_tol_bar {
+            if !changed
+                && balanced
+                && self.max_head_residual(&head, &floating) <= self.options.head_tol_bar
+            {
                 // Complementarity at the solution: an open outlet needs a positive gauge
                 // pressure. One that converged at p ≤ 0 (its flow is regularisation noise, the
                 // exact answer is "closed") is closed and the iteration continues.
@@ -1143,13 +1171,19 @@ impl Solver {
     /// Complementarity switching (module docs). Returns `true` if any status changed.
     fn update_active_sets(&mut self, head: &[f64]) -> bool {
         let mut changed = false;
+        let floating = self.floating_nodes();
         for l in &mut self.links {
             if l.flips >= MAX_STATUS_FLIPS || !matches!(l.kind, Kind::CheckValve | Kind::Pump) {
                 continue;
             }
             let dh = head[l.from] - head[l.to];
             let restart = match (&l.kind, &l.law) {
-                (Kind::CheckValve, _) => dh > RESTART_BAR,
+                // A closed check valve whose downstream side is a floating island has nothing
+                // holding it shut (the island has no head): it reopens, and closes again if
+                // water then really flows back. Without this an idle pump between a suction and
+                // a discharge check valve stayed cut off for good once rounding noise had closed
+                // the suction valve, though its shut-off head beat the header (Dec 2026).
+                (Kind::CheckValve, _) => dh > RESTART_BAR || (floating[l.to] && !floating[l.from]),
                 // A stopped pump restarts when the head it must overcome is below the
                 // highest head it can produce. That is the shut-off head of a normally
                 // falling curve and the pre-peak maximum of a published hump curve.
@@ -1165,7 +1199,8 @@ impl Solver {
                 (Kind::Pump, Law::Pump { curve }) => {
                     l.q < 0.0 && -dh > curve.max_head_bar() + RESTART_BAR
                 }
-                _ => l.q < 0.0,
+                // Reverse flow, not the rounding noise of a link at zero flow.
+                _ => l.q < -CHECK_CLOSE_LPM,
             };
             if l.active && stop {
                 l.active = false;
@@ -1244,16 +1279,20 @@ impl Solver {
     }
 
     /// Largest `|h(q) − ΔH|` over active links and emitters, in bar.
-    fn max_head_residual(&self, head: &[f64]) -> f64 {
+    /// Largest law residual over active links and outlets, bar. Elements on a floating island
+    /// (cut off by closed check valves or stopped pumps) have no defined head and no flow and
+    /// are skipped, as in the balance check: an idle pump between two closed check valves kept
+    /// its 8.4 bar shut-off "residual" and the solve never converged (Dec 2026).
+    fn max_head_residual(&self, head: &[f64], floating: &[bool]) -> f64 {
         let links = self
             .links
             .iter()
-            .filter(|l| l.active)
+            .filter(|l| l.active && !floating[l.from] && !floating[l.to])
             .map(|l| (l.law.eval(l.q).0 - (head[l.from] - head[l.to])).abs());
         let emitters = self.nodes.iter().enumerate().flat_map(|(j, n)| {
             n.outlets
                 .iter()
-                .filter(|(o, _)| o.active)
+                .filter(move |(o, _)| o.active && !floating[j])
                 .map(move |(o, _)| (o.law.eval(o.q).0 - (head[j] - n.atm)).abs())
         });
         links.chain(emitters).fold(0.0, nan_max)

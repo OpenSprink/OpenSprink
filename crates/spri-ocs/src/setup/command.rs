@@ -20,9 +20,10 @@ use spri_model::ProjectHeader;
 
 use super::bootstrap::BootstrapReport;
 use super::dialog::{
-    cover_dialog, design_basis_dialog, is_storage_hazard, parse_cover_submitted,
-    parse_extras_submitted, parse_header_submitted, parse_storage_submitted, parse_submitted,
-    project_dialog, project_extras_dialog, storage_dialog, PluginSettings, ValidationError,
+    cover_dialog, design_basis_dialog, dry_dialog, is_storage_hazard, parse_cover_submitted,
+    parse_dry_submitted, parse_extras_submitted, parse_header_submitted, parse_storage_submitted,
+    parse_submitted, project_dialog, project_extras_dialog, storage_dialog, PluginSettings,
+    SystemType, ValidationError,
 };
 
 /// In-process project state between dialogs.
@@ -292,15 +293,19 @@ pub enum ProjectPage {
     Cover,
     /// Design basis (`design_basis_dialog`).
     Basis,
+    /// Dry valve, air pressure and accelerator, only for dry and pre-action
+    /// systems (`dry_dialog`).
+    Dry,
 }
 
 impl ProjectPage {
-    const ALL: [ProjectPage; 5] = [
+    const ALL: [ProjectPage; 6] = [
         ProjectPage::General,
         ProjectPage::Storage,
         ProjectPage::Extras,
         ProjectPage::Cover,
         ProjectPage::Basis,
+        ProjectPage::Dry,
     ];
 
     fn id(self) -> &'static str {
@@ -310,6 +315,7 @@ impl ProjectPage {
             Self::Extras => "page_extras",
             Self::Cover => "page_cover",
             Self::Basis => "page_basis",
+            Self::Dry => "page_dry",
         }
     }
 
@@ -320,6 +326,7 @@ impl ProjectPage {
             Self::Extras => t("setup.page_extras"),
             Self::Cover => t("setup.page_cover"),
             Self::Basis => t("setup.page_basis"),
+            Self::Dry => t("setup.page_dry"),
         }
     }
 
@@ -375,8 +382,13 @@ impl ProjectWindow {
     pub fn pages(&self) -> Vec<ProjectPage> {
         ProjectPage::ALL
             .into_iter()
-            .filter(|page| {
-                *page != ProjectPage::Storage || is_storage_hazard(&self.header.hazard_class)
+            .filter(|page| match page {
+                ProjectPage::Storage => is_storage_hazard(&self.header.hazard_class),
+                ProjectPage::Dry => matches!(
+                    self.settings.system,
+                    SystemType::Dry | SystemType::PreAction
+                ),
+                _ => true,
             })
             .collect()
     }
@@ -464,6 +476,7 @@ impl ProjectWindow {
             }
             ProjectPage::Cover => cover_dialog(header, settings),
             ProjectPage::Basis => design_basis_dialog(header, settings),
+            ProjectPage::Dry => dry_dialog(header, settings),
         }
     }
 
@@ -491,6 +504,7 @@ impl ProjectWindow {
             }
             ProjectPage::Cover => (parse_cover_submitted(values, header), settings.clone()),
             ProjectPage::Basis => parse_submitted(values, header, settings).map_err(errors)?,
+            ProjectPage::Dry => parse_dry_submitted(values, header, settings).map_err(errors)?,
         };
         self.header = next_header;
         self.settings = next_settings;

@@ -11,7 +11,7 @@
 //!   **Project** (`SPRI_PROJECT`, `SPRI_SETUP`),
 //!   **Draw** (`SPRI_PIPE`, `SPRI_SPRINKLER`, `SPRI_CONVERT`, `SPRI_SUPPLY`,
 //!   `SPRI_VALVE`, `SPRI_DESIGNAREA`) and
-//!   **Calculate** (`SPRI_CHECK`, `SPRI_CALC`, `SPRI_RESULTS`, `SPRI_LABELS`).
+//!   **Calculate** (`SPRI_CHECK`, `SPRI_CALC`, `SPRI_DELIVERY`, `SPRI_RESULTS`, `SPRI_LABELS`).
 //!   Every tool uses an embedded SVG from `crates/spri-ocs/icons/`.
 //! * Settings dialogs are owned by the interactive command
 //!   (`InteractiveCommand::modal_dialog` / `on_dialog_response`): OCS's
@@ -252,6 +252,12 @@ impl CadModule for SprinklerModule {
                         icon: IconKind::Svg(include_bytes!("../icons/setup.svg")),
                         event: ModuleEvent::Command("SPRI_SETUP".to_string()),
                     }),
+                    RibbonItem::LabeledTool(ToolDef {
+                        id: "SPRI_PANEL",
+                        label: t("ribbon.panel"),
+                        icon: IconKind::Svg(include_bytes!("../icons/panel.svg")),
+                        event: ModuleEvent::Command("SPRI_PANEL".to_string()),
+                    }),
                 ],
             }];
             // Calculate sits before Draw: the ribbon collapses panels from the right when the
@@ -289,6 +295,7 @@ const TOOL_ORDER: &[&str] = &[
     // Project
     "SPRI_PROJECT",
     "SPRI_SETUP",
+    "SPRI_PANEL",
     "SPRI_OPTIONS",
     "SPRI_FLOORS",
     "SPRI_PROTECTION",
@@ -324,11 +331,11 @@ const TOOL_ORDER: &[&str] = &[
     "SPRI_VIEW_ISO_RIGHT",
     // Calculate
     "SPRI_CALC",
+    "SPRI_DELIVERY",
     "SPRI_CHECK",
     "SPRI_RESULTS",
     "SPRI_CLEAR_RESULTS",
     "SPRI_REPORT",
-    "SPRI_PANEL",
     "SPRI_STATUS",
     "SPRI_LABELS_SETUP",
     "SPRI_COLOR",

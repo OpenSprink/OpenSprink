@@ -191,12 +191,18 @@ fn number_search_reports_hits_and_misses() {
     assert!(dispatch(&mut host, "SPRI_CALC"));
     assert!(host.errors.is_empty(), "errors: {:?}", host.errors);
 
-    host.info.clear();
+    // The ribbon button (no number) asks for one at the command line.
+    host.interactive = None;
     assert!(dispatch(&mut host, "SPRI_FIND"));
-    assert!(host
-        .info
-        .join("\n")
-        .contains("enter a node, pipe or branch number"));
+    let prompt = host
+        .interactive
+        .take()
+        .expect("SPRI_FIND asks for a number");
+    assert!(
+        prompt.prompt().contains("Enter a number to find"),
+        "{}",
+        prompt.prompt()
+    );
 
     host.info.clear();
     assert!(dispatch(&mut host, "SPRI_FIND ZZZ999"));

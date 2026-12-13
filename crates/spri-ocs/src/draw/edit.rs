@@ -95,6 +95,10 @@ struct EditCommand {
     supply_params: Option<SupplyParams>,
     /// Pump parameters after a pump/group change in the pump dialog.
     pump_params: Option<PumpParams>,
+    /// Sprinkler parameters after a hose model change in the open dialog.
+    emitter_params: Option<SprinklerParams>,
+    /// Valve parameters after a kind change in the open dialog.
+    valve_params: Option<ValveParams>,
     error: Option<String>,
 }
 
@@ -106,8 +110,32 @@ impl EditCommand {
             pump_group: None,
             supply_params: None,
             pump_params: None,
+            emitter_params: None,
+            valve_params: None,
             error: None,
         }
+    }
+
+    /// The sprinkler values the dialog shows: the first element's, or the live-changed ones.
+    fn shown_emitter(&self) -> SprinklerParams {
+        self.emitter_params
+            .clone()
+            .unwrap_or_else(|| match &self.selection.first {
+                EntityStamp::Emitter(stamp) => sprinkler_params_from_stamp(stamp),
+                _ => SprinklerParams::default(),
+            })
+    }
+
+    /// The valve values the dialog shows: the first element's, or the live-changed ones.
+    fn shown_valve(&self) -> ValveParams {
+        self.valve_params
+            .clone()
+            .unwrap_or_else(|| match &self.selection.first {
+                EntityStamp::Valve(stamp) => {
+                    valve_params_from_stamp(stamp, self.selection.project.as_ref())
+                }
+                _ => ValveParams::default(),
+            })
     }
 
     /// The pump shown in the pump dialog and its group.
@@ -233,22 +261,12 @@ impl InteractiveCommand for EditCommand {
                 dialog
             }
             EditKind::Emitter => {
-                let params = match &self.selection.first {
-                    EntityStamp::Emitter(stamp) => sprinkler_params_from_stamp(stamp),
-                    _ => SprinklerParams::default(),
-                };
-                let mut dialog = sprinkler_dialog(&params);
+                let mut dialog = sprinkler_dialog(&self.shown_emitter());
                 dialog.title = self.title(t("symbols.title"));
                 dialog
             }
             EditKind::Valve => {
-                let params = match &self.selection.first {
-                    EntityStamp::Valve(stamp) => {
-                        valve_params_from_stamp(stamp, self.selection.project.as_ref())
-                    }
-                    _ => ValveParams::default(),
-                };
-                let mut dialog = valve_dialog_params(&params);
+                let mut dialog = valve_dialog_params(&self.shown_valve());
                 dialog.title = self.title(t("dedit.valve"));
                 dialog
             }
@@ -294,6 +312,24 @@ impl InteractiveCommand for EditCommand {
         event: ocs_plugin_api::dialog::DialogEvent,
     ) -> ocs_plugin_api::dialog::DialogActionResponse {
         use ocs_plugin_api::dialog::DialogActionResponse;
+        let live = match self.selection.kind {
+            EditKind::Emitter => {
+                crate::draw::symbols::sprinkler_dialog_event(&event, &self.shown_emitter())
+                    .map(|next| self.emitter_params = Some(next))
+            }
+            EditKind::Valve => {
+                crate::draw::symbols::valve_dialog_event(&event, &self.shown_valve())
+                    .map(|next| self.valve_params = Some(next))
+            }
+            _ => None,
+        };
+        if live.is_some() {
+            self.error = None;
+            return match self.modal_dialog() {
+                Some(dialog) => DialogActionResponse::ReplaceDialog(Box::new(dialog)),
+                None => DialogActionResponse::None,
+            };
+        }
         if self.selection.kind == EditKind::Pump {
             let (params, group) = self.shown_pump();
             let Some((next, group)) =
@@ -377,10 +413,12 @@ impl InteractiveCommand for EditCommand {
         }
         // The dialog's own values as shown, parsed like the submitted ones: a multi-element edit
         // compares the two to find the fields the user changed.
+        let live = (self.emitter_params.take(), self.valve_params.take());
         let shown_values = self
             .modal_dialog()
             .map(|dialog| crate::setup::default_values(&dialog))
             .unwrap_or_default();
+        (self.emitter_params, self.valve_params) = live;
         let plan = match self.selection.kind {
             EditKind::Pipe => {
                 let (current, current_c, current_fittings) = match &self.selection.first {
@@ -408,21 +446,19 @@ impl InteractiveCommand for EditCommand {
                 )
             }
             EditKind::Emitter => {
-                let current = match &self.selection.first {
+                let original = match &self.selection.first {
                     EntityStamp::Emitter(stamp) => sprinkler_params_from_stamp(stamp),
                     _ => SprinklerParams::default(),
                 };
-                emitter_plan(&values, &shown_values, handles, &current)
+                emitter_plan(
+                    &values,
+                    &shown_values,
+                    handles,
+                    &self.shown_emitter(),
+                    &original,
+                )
             }
-            EditKind::Valve => {
-                let current = match &self.selection.first {
-                    EntityStamp::Valve(stamp) => {
-                        valve_params_from_stamp(stamp, self.selection.project.as_ref())
-                    }
-                    _ => ValveParams::default(),
-                };
-                valve_plan(&values, handles, &current)
-            }
+            EditKind::Valve => valve_plan(&values, handles, &self.shown_valve()),
             EditKind::Supply => {
                 let current =
                     self.supply_params
@@ -555,14 +591,15 @@ fn emitter_plan(
     shown_values: &std::collections::HashMap<String, DialogValue>,
     handles: Vec<Handle>,
     current: &SprinklerParams,
+    original: &SprinklerParams,
 ) -> Result<EditPlan, String> {
     let params =
         sprinkler_params_from_values(values, current).map_err(|error| error.to_string())?;
     Ok(EditPlan::Emitter {
         handles,
         params,
-        shown: sprinkler_params_from_values(shown_values, current)
-            .unwrap_or_else(|_| current.clone()),
+        shown: sprinkler_params_from_values(shown_values, original)
+            .unwrap_or_else(|_| original.clone()),
     })
 }
 

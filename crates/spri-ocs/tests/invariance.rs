@@ -497,6 +497,8 @@ fn alternative_slug(field: &str, current: &str) -> String {
         "friction_method" => &["HazenWilliams", "DarcyWeisbach", "PowerLaw"],
         "active_area_favourability" => &["MostFavourable", "LeastFavourable"],
         "price_sprinkler_fitting" => &["never", "always", "also-zero-length"],
+        "dry_valve" => &["generic", "tyco-dpv1", "viking-g", "reliable-ddx-lp"],
+        "dry_accelerator_method" => &["pressure-drop", "fixed-time"],
         _ => &[],
     };
     if let Some(index) = alternatives.iter().position(|slug| *slug == current) {
@@ -1565,7 +1567,7 @@ fn field_lists_cover_every_serialized_field() {
     let settings = settings_keys(&project);
     assert_eq!(
         settings.len(),
-        19,
+        25,
         "plugin settings field list: {settings:?}"
     );
 }

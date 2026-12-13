@@ -1,6 +1,8 @@
 name: ocs-bump
 
-# Every day: retarget the plugin at the newest Open CAD Studio release.
+# Every Monday morning: retarget the plugin at the newest Open CAD Studio release.
+# Open CAD Studio publishes its weekly release on Sunday afternoon or evening (UTC);
+# a later release can be picked up with "Run workflow" (workflow_dispatch).
 #
 # * Nothing to do when crates/spri-ocs/Cargo.toml already pins that release.
 # * Otherwise scripts/ocs-bump.sh moves the pin, the plugin API version, the
@@ -18,7 +20,7 @@ name: ocs-bump
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 4 * * 1"  # Monday 04:17 UTC
   workflow_dispatch:
 
 permissions:

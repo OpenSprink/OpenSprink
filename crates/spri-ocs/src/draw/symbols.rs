@@ -597,6 +597,19 @@ impl InteractiveCommand for SprinklerCommand {
             .then(|| sprinkler_dialog_with_error(&self.params, self.error.as_deref()))
     }
 
+    fn on_dialog_action(
+        &mut self,
+        event: ocs_plugin_api::dialog::DialogEvent,
+    ) -> ocs_plugin_api::dialog::DialogActionResponse {
+        use ocs_plugin_api::dialog::DialogActionResponse;
+        let Some(next) = sprinkler_dialog_event(&event, &self.params) else {
+            return DialogActionResponse::None;
+        };
+        self.params = next;
+        self.error = None;
+        DialogActionResponse::ReplaceDialog(Box::new(sprinkler_dialog(&self.params)))
+    }
+
     fn on_dialog_response(&mut self, response: DialogResponse) -> CommandStep {
         match response {
             DialogResponse::Cancelled => {
@@ -1430,16 +1443,78 @@ impl ValveParams {
 /// Stamp key of the chosen manufacturer valve ([`ValveParams::product`]).
 pub(crate) const VALVE_PRODUCT_KEY: &str = "vprod";
 
-/// The product choices of the valve dialog: the conservative table default,
-/// then every published manufacturer valve.
-fn valve_product_options() -> Vec<String> {
+/// The manufacturer data kind of a valve kind; `None` for kinds without published valves
+/// (gate, globe, butterfly).
+fn open_valve_kind(kind: ValveKind) -> Option<spri_catalog::open_valves::OpenValveKind> {
+    use spri_catalog::open_valves::OpenValveKind as Open;
+    match kind {
+        ValveKind::WetAlarm => Some(Open::WetAlarm),
+        ValveKind::DryAlarm => Some(Open::DryAlarm),
+        ValveKind::Deluge => Some(Open::Deluge),
+        ValveKind::Check => Some(Open::Check),
+        _ => None,
+    }
+}
+
+/// The product choices of the valve dialog for `kind`: the conservative table default,
+/// then the published manufacturer valves of that kind only.
+fn valve_product_options(kind: ValveKind) -> Vec<String> {
+    let wanted = open_valve_kind(kind);
     std::iter::once(t("symbols.valve_product_default").to_string())
         .chain(
             spri_catalog::open_valves::open_valve_products()
                 .into_iter()
+                .filter(|(_, product_kind)| Some(*product_kind) == wanted)
                 .map(|(key, _)| key),
         )
         .collect()
+}
+
+/// A changed valve kind in the open valve dialog: the parameters to show again, with the
+/// product list of the new kind (a product of another kind falls back to the table default).
+pub fn valve_dialog_event(
+    event: &ocs_plugin_api::dialog::DialogEvent,
+    current: &ValveParams,
+) -> Option<ValveParams> {
+    if event.control_id != "kind" || event.action != "change" {
+        return None;
+    }
+    let kind = choice_index(&event.current_values, "kind")
+        .and_then(|index| ValveKind::ALL.get(index).copied())?;
+    let mut values = event.current_values.clone();
+    values.remove("product");
+    let mut next = valve_params_from_values(&values, current).unwrap_or_else(|_| current.clone());
+    next.kind = kind;
+    if !valve_product_options(kind)
+        .iter()
+        .skip(1)
+        .any(|option| *option == next.product)
+    {
+        next.product = String::new();
+    }
+    Some(next)
+}
+
+/// A changed flexible hose model in the open sprinkler dialog: the parameters to show again,
+/// with the new model's lengths in the length list.
+pub fn sprinkler_dialog_event(
+    event: &ocs_plugin_api::dialog::DialogEvent,
+    current: &SprinklerParams,
+) -> Option<SprinklerParams> {
+    if event.control_id != "flex" || event.action != "change" {
+        return None;
+    }
+    let (model, _) = flex_from_values(&event.current_values, current);
+    let mut values = event.current_values.clone();
+    values.remove("flex");
+    values.remove("flex_len");
+    let mut next =
+        sprinkler_params_from_values(&values, current).unwrap_or_else(|_| current.clone());
+    if model != current.flex_model {
+        next.flex_length_mm = 0;
+    }
+    next.flex_model = model;
+    Some(next)
 }
 
 /// Build the valve dialog (`Armatur`).
@@ -1480,7 +1555,7 @@ pub fn valve_dialog_params_with_error(current: &ValveParams, error: Option<&str>
             default: current.use_table,
         })
         .with_control({
-            let options = valve_product_options();
+            let options = valve_product_options(current.kind);
             let default_index = options
                 .iter()
                 .position(|option| *option == current.product)
@@ -1523,7 +1598,7 @@ pub fn valve_params_from_values(
         .unwrap_or_else(|| current.label.clone());
     let product = match choice_index(values, "product") {
         Some(0) => String::new(),
-        Some(index) => valve_product_options()
+        Some(index) => valve_product_options(kind)
             .get(index)
             .cloned()
             .unwrap_or_else(|| current.product.clone()),
@@ -1771,6 +1846,15 @@ impl InteractiveCommand for PointSymbolCommand {
         event: ocs_plugin_api::dialog::DialogEvent,
     ) -> ocs_plugin_api::dialog::DialogActionResponse {
         use ocs_plugin_api::dialog::DialogActionResponse;
+        if let Some(SymbolSettings::Valve) = &self.settings {
+            let current = valve_params_from_payload(&self.payload);
+            let Some(next) = valve_dialog_event(&event, &current) else {
+                return DialogActionResponse::None;
+            };
+            self.payload = encode_valve_params(&next);
+            self.error = None;
+            return DialogActionResponse::ReplaceDialog(Box::new(valve_dialog_params(&next)));
+        }
         let Some(SymbolSettings::Supply { params, pumps }) = &self.settings else {
             return DialogActionResponse::None;
         };
@@ -2073,11 +2157,146 @@ mod tests {
         assert_eq!(point, [1.0, 2.0, 3.0]);
     }
 
+    fn event(
+        control: &str,
+        current_values: HashMap<String, DialogValue>,
+    ) -> ocs_plugin_api::dialog::DialogEvent {
+        ocs_plugin_api::dialog::DialogEvent {
+            control_id: control.to_string(),
+            action: "change".to_string(),
+            value: current_values.get(control).cloned(),
+            current_values,
+        }
+    }
+
+    #[test]
+    fn the_valve_product_list_holds_only_the_chosen_kind() {
+        let all = spri_catalog::open_valves::open_valve_products();
+        for kind in ValveKind::ALL {
+            let options = valve_product_options(kind);
+            for option in options.iter().skip(1) {
+                let (_, product_kind) = all.iter().find(|(key, _)| key == option).expect("known");
+                assert_eq!(
+                    Some(*product_kind),
+                    open_valve_kind(kind),
+                    "{option} under {kind:?}"
+                );
+            }
+            let published = all
+                .iter()
+                .filter(|(_, product_kind)| Some(*product_kind) == open_valve_kind(kind))
+                .count();
+            assert_eq!(options.len(), published + 1, "{kind:?}");
+        }
+        assert_eq!(valve_product_options(ValveKind::Gate).len(), 1);
+        assert!(valve_product_options(ValveKind::WetAlarm).len() > 1);
+    }
+
+    #[test]
+    fn changing_the_valve_kind_refilters_the_products() {
+        let wet = ValveKind::ALL
+            .iter()
+            .position(|kind| *kind == ValveKind::WetAlarm)
+            .unwrap();
+        let dry = ValveKind::ALL
+            .iter()
+            .position(|kind| *kind == ValveKind::DryAlarm)
+            .unwrap();
+        let current = ValveParams {
+            kind: ValveKind::WetAlarm,
+            product: valve_product_options(ValveKind::WetAlarm)[1].clone(),
+            label: "V1".to_string(),
+            ..ValveParams::default()
+        };
+        // Other values survive, the wet product is dropped for a dry valve.
+        let next = valve_dialog_event(
+            &event(
+                "kind",
+                values(&[
+                    ("kind", choice(dry)),
+                    ("product", choice(1)),
+                    ("label", DialogValue::Text("V2".into())),
+                ]),
+            ),
+            &current,
+        )
+        .expect("kind change");
+        assert_eq!(next.kind, ValveKind::DryAlarm);
+        assert!(next.product.is_empty());
+        assert_eq!(next.label, "V2");
+        let dialog = valve_dialog_params(&next);
+        let products = dialog
+            .rows
+            .iter()
+            .flat_map(|row| row.controls.iter())
+            .find_map(|control| match control {
+                DialogControl::Choice { id, options, .. } if id == "product" => {
+                    Some(options.clone())
+                }
+                _ => None,
+            })
+            .expect("product choice");
+        assert_eq!(products, valve_product_options(ValveKind::DryAlarm));
+        // The same kind keeps its product.
+        let same = valve_dialog_event(&event("kind", values(&[("kind", choice(wet))])), &current)
+            .expect("kind change");
+        assert_eq!(same.product, current.product);
+        // Other controls do not rebuild the dialog.
+        assert!(valve_dialog_event(&event("label", values(&[])), &current).is_none());
+    }
+
+    #[test]
+    fn picking_a_hose_model_offers_its_lengths_at_once() {
+        let models = spri_catalog::flex_hoses::flex_hoses();
+        let model = &models[0];
+        let current = SprinklerParams::default();
+        let next = sprinkler_dialog_event(
+            &event(
+                "flex",
+                values(&[("flex", choice(1)), ("flex_len", choice(0))]),
+            ),
+            &current,
+        )
+        .expect("model change");
+        assert_eq!(next.flex_model, model.id);
+        let dialog = sprinkler_dialog(&next);
+        let lengths = dialog
+            .rows
+            .iter()
+            .flat_map(|row| row.controls.iter())
+            .find_map(|control| match control {
+                DialogControl::Choice { id, options, .. } if id == "flex_len" => {
+                    Some(options.clone())
+                }
+                _ => None,
+            })
+            .expect("length choice");
+        let expected: Vec<String> = model
+            .lengths
+            .iter()
+            .map(|l| format!("{} mm", l.length_mm))
+            .collect();
+        assert_eq!(lengths, expected);
+        // OK with the last length takes it without another round.
+        let last = model.lengths.len() - 1;
+        let submitted = sprinkler_params_from_values(
+            &values(&[("flex", choice(1)), ("flex_len", choice(last))]),
+            &next,
+        )
+        .expect("valid");
+        assert_eq!(submitted.flex_length_mm, model.lengths[last].length_mm);
+        assert!(flex_length_missing(&submitted).is_none());
+    }
+
     #[test]
     fn a_manufacturer_valve_round_trips_and_reaches_the_stamp() {
-        let products = valve_product_options();
+        let wet = ValveKind::ALL
+            .iter()
+            .position(|kind| *kind == ValveKind::WetAlarm)
+            .expect("wet alarm valve");
+        let products = valve_product_options(ValveKind::WetAlarm);
         assert!(products.len() > 1, "the open valve data offers products");
-        let submitted = values(&[("kind", choice(1)), ("product", choice(1))]);
+        let submitted = values(&[("kind", choice(wet)), ("product", choice(1))]);
         let params = valve_params_from_values(&submitted, &ValveParams::default()).expect("valid");
         assert_eq!(params.product, products[1]);
         let payload = encode_valve_params(&params);

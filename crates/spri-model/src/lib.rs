@@ -64,7 +64,10 @@ pub use project::{
     AreaFavourability, DesignArea, Floor, FrictionMethod, Project, ProjectHeader, ProtectionColumn,
     LEGACY_COVER_KEYS, SCHEMA_VERSION,
 };
-pub use results::{EmitterResult, NodeResult, PipeResult, Results, RunSnapshot, Summary, Warning};
+pub use results::{
+    DeliveryHead, DeliveryRecord, EmitterResult, NodeResult, PipeResult, Results, RunSnapshot,
+    Summary, Warning,
+};
 pub use tables::{
     fnv1a64, hash_json, now_unix_s, Acknowledgement, BasisCitation, EquivalentRow,
     EquivalentTableSnapshot, MigrationRecord, PipeVariantSnapshot, PremixSnapshot, ProjectTables,

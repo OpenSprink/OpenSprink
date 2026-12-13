@@ -6,8 +6,15 @@
 //! the host opened it a second time and the user had to enter everything twice.
 //!
 //! [`OneDialogPerResponse`] hands out each dialog once: after `modal_dialog` returned one, it
-//! returns `None` until the command received a dialog response. A command that wants another
-//! dialog after that response still gets it.
+//! returns `None` until the command received a dialog response.
+//!
+//! The same timing lost every dialog a command wanted to show again after OK (the project
+//! window with a validation error on Apply, Dec 2026): the host had already asked, got `None`,
+//! and never asked again, so the window closed, nothing was saved and the error was not shown.
+//! Every dialog is therefore handed out with `validate_on_submit`: OK reaches the command as an
+//! `accept`/`submit` event first. The command's response is run then; if it wants a dialog
+//! again, that dialog replaces the open one (the window stays, with the error); otherwise the
+//! window closes and the step is returned when the host's response arrives.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -28,6 +35,8 @@ pub struct OneDialogPerResponse {
     inner: Box<dyn InteractiveCommand>,
     /// A dialog was handed out and its response has not arrived yet.
     served: AtomicBool,
+    /// The step of an OK already handled at the submit event, for the host's response.
+    submitted: Option<CommandStep>,
 }
 
 impl OneDialogPerResponse {
@@ -35,6 +44,7 @@ impl OneDialogPerResponse {
         Self {
             inner,
             served: AtomicBool::new(false),
+            submitted: None,
         }
     }
 }
@@ -74,7 +84,7 @@ impl InteractiveCommand for OneDialogPerResponse {
         if self.served.load(Ordering::Relaxed) {
             return None;
         }
-        let dialog = self.inner.modal_dialog();
+        let dialog = self.inner.modal_dialog().map(validated);
         if dialog.is_some() {
             self.served.store(true, Ordering::Relaxed);
         }
@@ -82,6 +92,10 @@ impl InteractiveCommand for OneDialogPerResponse {
     }
     fn on_dialog_response(&mut self, response: DialogResponse) -> CommandStep {
         self.served.store(false, Ordering::Relaxed);
+        if let Some(step) = self.submitted.take() {
+            // The OK was handled at its submit event; this is the host closing the window.
+            return step;
+        }
         self.inner.on_dialog_response(response)
     }
     fn take_pending_panel_updates(
@@ -90,7 +104,29 @@ impl InteractiveCommand for OneDialogPerResponse {
         self.inner.take_pending_panel_updates()
     }
     fn on_dialog_action(&mut self, event: DialogEvent) -> DialogActionResponse {
-        self.inner.on_dialog_action(event)
+        if event.control_id != "accept" || event.action != "submit" {
+            // A dialog the command rebuilds in place (page switch, live choice) keeps OK on the
+            // submit event too.
+            return match self.inner.on_dialog_action(event) {
+                DialogActionResponse::ReplaceDialog(next) => {
+                    DialogActionResponse::ReplaceDialog(Box::new(validated(*next)))
+                }
+                other => other,
+            };
+        }
+        self.served.store(false, Ordering::Relaxed);
+        let step = self
+            .inner
+            .on_dialog_response(DialogResponse::Submitted(event.current_values));
+        if matches!(step, CommandStep::NeedPoint) {
+            if let Some(next) = self.inner.modal_dialog() {
+                // Shown again (an error, the next page): keep the window open with it.
+                self.served.store(true, Ordering::Relaxed);
+                return DialogActionResponse::ReplaceDialog(Box::new(validated(next)));
+            }
+        }
+        self.submitted = Some(step);
+        DialogActionResponse::Submit
     }
     fn on_undo_step(&mut self) -> Option<CommandStep> {
         self.inner.on_undo_step()
@@ -101,6 +137,12 @@ impl InteractiveCommand for OneDialogPerResponse {
     fn on_text_input(&mut self, text: &str) -> CommandStep {
         self.inner.on_text_input(text)
     }
+}
+
+/// `dialog` with OK routed through the submit event (module docs).
+fn validated(mut dialog: DialogDef) -> DialogDef {
+    dialog.validate_on_submit = true;
+    dialog
 }
 
 #[cfg(test)]
@@ -147,5 +189,43 @@ mod tests {
             command.modal_dialog().is_some(),
             "a new dialog after a response"
         );
+    }
+
+    fn submit() -> DialogEvent {
+        DialogEvent {
+            control_id: "accept".to_string(),
+            action: "submit".to_string(),
+            value: None,
+            current_values: Default::default(),
+        }
+    }
+
+    /// OK on a dialog the command wants to show again (a validation error): the window stays
+    /// open with it instead of closing for good.
+    #[test]
+    fn a_dialog_shown_again_after_ok_stays_open() {
+        let mut command = OneDialogPerResponse::new(Box::new(OneDialog { pending: true }));
+        let dialog = command.modal_dialog().expect("dialog");
+        assert!(
+            dialog.validate_on_submit,
+            "OK goes through the submit event"
+        );
+        // pending → false → the command needs none: closes, step returned on the response.
+        assert!(matches!(
+            command.on_dialog_action(submit()),
+            DialogActionResponse::Submit
+        ));
+        assert!(command.modal_dialog().is_none());
+        assert!(matches!(
+            command.on_dialog_response(DialogResponse::Submitted(Default::default())),
+            CommandStep::NeedPoint
+        ));
+
+        // Wants it again after OK: replaced in place.
+        let mut again = OneDialogPerResponse::new(Box::new(OneDialog { pending: false }));
+        match again.on_dialog_action(submit()) {
+            DialogActionResponse::ReplaceDialog(next) => assert!(next.validate_on_submit),
+            _ => panic!("the window must stay open"),
+        }
     }
 }

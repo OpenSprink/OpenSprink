@@ -43,7 +43,12 @@ jobs:
             exit 0
           fi
           previous="$(gh release view --json tagName -q .tagName 2>/dev/null || true)"
-          notes="Built against Open CAD Studio **$ocs** (plugin API v$api).
+          # This version's CHANGELOG.md section (up to the next `## `).
+          changes="$(awk -v v="## $version " 'index($0, v) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md 2>/dev/null || true)"
+          [ -n "$changes" ] || { echo "::error::CHANGELOG.md has no section for $version"; exit 1; }
+          notes="$changes
+
+          Built against Open CAD Studio **$ocs** (plugin API v$api).
 
           - Requires Open CAD Studio $ocs or newer.${previous:+ On an older Open CAD Studio, use an earlier release such as [$previous](https://github.com/$GITHUB_REPOSITORY/releases/tag/$previous).}
 

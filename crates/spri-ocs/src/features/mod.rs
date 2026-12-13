@@ -18,9 +18,11 @@ pub mod check_digest;
 pub mod company_catalog;
 pub mod connect_crossings;
 pub mod curve_svg;
+pub mod delivery;
 pub mod design_area;
 pub mod display;
 pub mod dry;
+pub mod dry_valves;
 pub mod find;
 pub mod fittings3d;
 pub mod floors;
@@ -140,6 +142,7 @@ pub static FEATURES: &[&Feature] = &[
     &area_search::FEATURE,
     &company_catalog::FEATURE,
     &connect_crossings::FEATURE,
+    &delivery::FEATURE,
     &design_area::FEATURE,
     &display::FEATURE,
     &find::FEATURE,

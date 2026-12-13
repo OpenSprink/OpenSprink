@@ -721,3 +721,56 @@ fn required_supply_is_found_behind_a_check_valve_and_a_riser() {
         "required feed pressure {required:.3} bar"
     );
 }
+
+/// Two supply trains, each with an inline check valve before the common header (the check
+/// valves on two pump discharges). Both sides of each valve lead to a supply, so the side
+/// without sprinklers is upstream; the weaker train's valve closes instead of taking water
+/// from the stronger one (refused as "check-valve-in-loop" before, Dec 2026).
+#[test]
+fn check_valves_on_two_supply_trains_point_into_the_system() {
+    let mut project = Project::new();
+    let tank_a = node(&mut project, "A0", 0.0);
+    let a1 = node(&mut project, "A1", 0.0);
+    let tank_b = node(&mut project, "B0", 0.0);
+    let b1 = node(&mut project, "B1", 0.0);
+    let header = node(&mut project, "H", 0.0);
+    let leaf = node(&mut project, "L", 0.0);
+    pipe(&mut project, "R A0-A1", tank_a, a1, 50, 2.0);
+    let a_line = pipe(&mut project, "R A1-H", a1, header, 50, 2.0);
+    pipe(&mut project, "R B0-B1", tank_b, b1, 50, 2.0);
+    let b_line = pipe(&mut project, "R B1-H", b1, header, 50, 2.0);
+    pipe(&mut project, "R H-L", header, leaf, 50, 10.0);
+    sprinkle(&mut project, leaf, 80.0);
+    fixed_supply(&mut project, tank_a, 6.0);
+    fixed_supply(&mut project, tank_b, 3.0);
+    valve(&mut project, "CVA", ValveKind::Check, a1, a1);
+    valve(&mut project, "CVB", ValveKind::Check, b1, b1);
+
+    let results =
+        solve_project_with_table(&project, &catalog(), &CalcOptions::default()).expect("solve");
+    assert!(results.summary.converged);
+    // Signed along each line's from → to (train → header).
+    let qa = results.pipe[&a_line].flow.l_min();
+    let qb = results.pipe[&b_line].flow.l_min();
+    assert!(qa > 1.0, "the strong train feeds the system: {qa} l/min");
+    assert!(
+        qb.abs() < 1e-6,
+        "the weak train's check valve is closed: {qb} l/min"
+    );
+}
+
+/// Both sides of a check valve lead to a supply and to sprinklers: the message names the
+/// real reason (not a loop) and the valve.
+#[test]
+fn a_check_valve_with_supplies_and_sprinklers_on_both_sides_is_named() {
+    let (mut project, [feed, middle, leaf], _) = chain();
+    let far = node(&mut project, "4", 0.0);
+    pipe(&mut project, "R 3-4", leaf, far, 50, 5.0);
+    fixed_supply(&mut project, far, 6.0);
+    sprinkle(&mut project, feed, 80.0);
+    valve(&mut project, "CV1", ValveKind::Check, middle, middle);
+    let error = solve_project_with_table(&project, &catalog(), &CalcOptions::default())
+        .expect_err("direction cannot be told");
+    assert_eq!(error.code(), Some("check-valve-direction"), "{error}");
+    assert!(error.to_string().contains("CV1"), "{error}");
+}

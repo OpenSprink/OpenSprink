@@ -144,7 +144,7 @@ fn a_project_record_supply_without_an_entity_is_named_and_ignored() {
     assert!(dispatch(&mut host, "SPRI_CHECK"));
     let text = host.info.join("\n");
     assert!(text.contains("E7"), "{text}");
-    assert!(text.contains("no drawing entity"), "{text}");
+    assert!(text.contains("no longer in the drawing"), "{text}");
 }
 
 #[test]

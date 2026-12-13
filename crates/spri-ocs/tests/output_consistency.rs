@@ -1744,9 +1744,9 @@ fn pdf_design_area_max_protection_uses_the_member_fallback() {
 
 #[test]
 fn dry_delivery_time_stays_with_the_run_settings() {
-    // The dry trip/delivery time is recomputed for the stored results from
-    // `run_settings`; the air pressure is not in `RunSnapshot`, so a live
-    // project-dialog edit changes the displayed trip time without a new run.
+    // The dry trip/delivery time is simulated with the run and stored in
+    // `Results::delivery`; a live project-dialog edit of the air pressure
+    // must not change the displayed trip time without a new run.
     use spri_model::{
         Emitter, EmitterId, EmitterKind, EmitterResult, Flow, KFactor, Length, Node, NodeId, Pipe,
         PipeId, PipeResult, PipeRole, Pressure, Results, RunSnapshot, Supply, SupplyId, SupplyKind,
@@ -1812,12 +1812,28 @@ fn dry_delivery_time_stays_with_the_run_settings() {
         system_type: "dry".to_string(),
         standard: "vds".to_string(),
         dry_accelerator: Some(false),
-        dry_air_pressure_bar: Some(3.0),
         header: Some(spri_model::ProjectHeader {
             hazard_class: "OH1".to_string(),
             ..project.header.clone()
         }),
         ..RunSnapshot::default()
+    });
+    // The delivery time the run simulated with its own air pressure.
+    results.delivery = Some(spri_model::DeliveryRecord {
+        valve: "generic".to_string(),
+        air_gauge_bar: 2.0,
+        air_from_valve: true,
+        trip_ratio: 5.5,
+        trip_s: Some(1.5),
+        heads: vec![spri_model::DeliveryHead {
+            emitter: emitter_id,
+            k_l_min_bar: 80.0,
+            first_water_s: Some(9.0),
+        }],
+        delivery_s: Some(9.0),
+        transit_s: Some(7.5),
+        time_limit_s: 600.0,
+        ..spri_model::DeliveryRecord::default()
     });
     project.results = Some(results);
 
@@ -1828,7 +1844,8 @@ fn dry_delivery_time_stays_with_the_run_settings() {
             serde_json::json!({
                 "system": "dry",
                 "standard": "vds",
-                "dry_air_pressure_bar": air_pressure_bar,
+                "dry_air_auto": false,
+                "dry_air_gauge_bar": air_pressure_bar,
             }),
         );
         spri_ocs::features::dry::summary(&changed)
@@ -1836,11 +1853,12 @@ fn dry_delivery_time_stays_with_the_run_settings() {
             .expect("dry delivery summary")
             .trip_s
     };
-    let stored_run = with_air(3.0);
-    let after_edit = with_air(10.0);
+    let stored_run = with_air(2.0);
+    assert_eq!(stored_run, 1.5);
+    let after_edit = with_air(8.0);
     assert!(
         (stored_run - after_edit).abs() < 1e-9,
-        "trip time {stored_run} s with the run's 3 bar air, {after_edit} s after only \
+        "trip time {stored_run} s with the run's stored simulation, {after_edit} s after only \
          editing the project-dialog air pressure; the stored run did not change"
     );
 }

@@ -16,16 +16,21 @@
 //! * **System volume** (Rohrleitungsvolumen) of all pipes downstream of the
 //!   dry/pre-action alarm valve: `V = Σ π/4 · d² · L` from the model
 //!   (the dry-pipe volume is a required report output).
-//! * **Water delivery time** (Fließzeit / Füllzeit) as the design check the
-//!   research recommends first: `t = t_trip + Σ L_i / v_i` along the critical
-//!   path, with the solver's stored local pipe velocity
-//!   (`PipeResult::velocity_m_s`) and the geometric pipe length (fittings
-//!   excluded). The trip time comes from the isothermal lumped
-//!   gas-blowdown equation (Eq. 3/5; Nam 2008). The flow time itself is computed for every system
-//!   ([`SystemSummary::flow_time_s`]); the trip/volume check and its standard
-//!   limits stay dry/pre-action. Standard limits and stop criteria come from
-//!   the standards: NFPA 13-2025 Table 8.2.4.3.2,
-//!   VdS CEA 4001 §10.2, FM DS 2-0 2.2.1.11.
+//! * **Water delivery time** (Fließzeit / Füllzeit) of dry and pre-action
+//!   systems: the transient simulation `spri_calc::delivery` (air venting
+//!   through the open heads, valve trip, rigid water columns filling the
+//!   tree, trapped air in dead ends) runs on its own command after the
+//!   calculation (`SPRI_DELIVERY`, [`super::delivery`], [`calculate_delivery`])
+//!   and is stored in [`spri_model::Results::delivery`]. The open heads are
+//!   the sprinklers the designer selects as the most remote ones (NFPA 13
+//!   §8.2.4.3), or by default the standard's count by the remote-branch-line
+//!   rule (§8.2.4.4). End point: first water at the last open head, no
+//!   safety factor. Valve trip ratio and minimum air pressure come from the
+//!   valve catalogue ([`super::dry_valves`]). Standard limits and open-head
+//!   counts: NFPA 13-2025 Table 8.2.4.3.2, VdS CEA 4001 §10.2,
+//!   FM DS 2-0 2.2.1.11.
+//! * **Flow time** `Σ L_i / v_i` along the critical path of the steady
+//!   solution ([`SystemSummary::flow_time_s`]), for every system.
 //! * **Deluge** (Sprühflutanlage): all open nozzles/sprinklers of the
 //!   protection area flow simultaneously; the run must not ask for a remote
 //!   design area. [`apply_to_project`] merges several areas into one before
@@ -44,30 +49,9 @@ use crate::i18n::{t, tf};
 use crate::units::Quantity;
 use std::collections::BTreeSet;
 
-use spri_model::network::SupplyKind;
-use spri_model::{EmitterKind, Project, ProjectHeader, ValveKind, HEAD_BAR_PER_M};
+use spri_model::{DeliveryHead, DeliveryRecord, Project, ProjectHeader, ValveKind};
 
 use crate::setup::{PluginSettings, Standard, SystemType};
-
-/// Prefactor of the isothermal gas-blowdown relaxation time for air
-/// (`γ = 1.4`): `t* = 1.728 · V / (A_U · a_0)`.
-///
-/// Isothermal gas-blowdown Eq. (3); the printed prefactor is
-/// inverted, the numeric check gives 1.728.
-const ISOTHERMAL_RELAXATION_PREFACTOR: f64 = 1.728;
-/// Speed of sound in air at about 20 °C in m/s.
-const SPEED_OF_SOUND_AIR_M_S: f64 = 340.0;
-/// Default differential pressure ratio of a dry alarm valve; EN 12259-3 limits
-/// it to 5…6.5 (Eq. 4).
-const DEFAULT_VALVE_DPR: f64 = 5.5;
-/// Effective trip-time cap of an accelerator / quick-opening device in s.
-/// EN 12259-3 requires <30 s; electronic accelerators measured 2–3 s, the
-/// research recommends `t_trip = min(t_gas, t_accel)`. 5 s is
-/// the conservative upper end for the check.
-const ACCELERATOR_TRIP_CAP_S: f64 = 5.0;
-/// Orifice area from the K-factor: `A_U[mm²] ≈ K / 0.84`
-/// (Eq. 6, ideal-orifice convention).
-const K_TO_ORIFICE_DIVISOR: f64 = 0.84;
 
 /// Project-record key holding the index of the design area that the last
 /// calculation used (`SPRI_CALC_APPLY <index>`), so the dry/pre-action and
@@ -242,6 +226,9 @@ pub struct SystemSummary {
     pub notes: Vec<String>,
     /// Standard-limit warnings (volume, delivery time).
     pub warnings: Vec<String>,
+    /// The delivery-time part of [`Self::warnings`] (no time, limit
+    /// exceeded, open-sprinkler count, air beyond the valve table).
+    pub delivery_warnings: Vec<String>,
 }
 
 /// Pipe-network volume downstream of the dry/pre-action alarm valve.
@@ -259,37 +246,45 @@ pub struct VolumeSummary {
     pub exceeded: bool,
 }
 
-/// Water-delivery-time design check.
+/// Water-delivery-time design check (from the stored simulation).
 #[derive(Debug, Clone, PartialEq)]
 pub struct DeliverySummary {
-    /// Valve trip time (gas blowdown or accelerator cap), s.
+    /// Valve trip time, s from the opening of the heads.
     pub trip_s: f64,
-    /// Water-front transit time `Σ L_i / v_i` along the critical path, s
-    /// (local `v_i = Q_i / (π (D_i/2)²)` from the stored results,
-    /// geometric length, fittings excluded).
+    /// Transit time from the trip to the last first water, s.
     pub transit_s: f64,
-    /// Total water delivery time `trip + transit`, s.
+    /// Water delivery time (first water at the last open head), s.
     pub delivery_s: f64,
-    /// Number of initially open sprinklers used by the standard.
+    /// Number of initially open sprinklers in the run.
     pub open_sprinklers: usize,
-    /// Total open-orifice area of those sprinklers, mm².
-    pub orifice_area_mm2: f64,
-    /// Flow through the open orifices at the test pressure, l/min.
-    pub flow_l_min: f64,
+    /// Number of initially open sprinklers the standard asks for.
+    pub required_open: usize,
+    /// The designer selected the open sprinklers.
+    pub heads_selected: bool,
+    /// First water per open head, s.
+    pub heads: Vec<(spri_model::EmitterId, f64)>,
     /// Standard limit, s.
     pub limit_s: f64,
     /// Clause/source of the time limit.
     pub limit_clause: &'static str,
-    /// Standard end point (first water vs design pressure maintained).
+    /// Standard end point and how it relates to the calculated first water.
     pub endpoint: &'static str,
     /// Whether the computed time exceeds the standard limit.
     pub exceeded: bool,
-    /// Air pressure used for the trip phase, bar(a).
-    pub air_pressure_bar_a: f64,
-    /// Valve differential pressure ratio used.
-    pub valve_dpr: f64,
-    /// Whether the accelerator trip cap was applied.
-    pub accelerator: bool,
+    /// Supervisory air pressure at the start, bar gauge.
+    pub air_gauge_bar: f64,
+    /// Whether the air pressure is the valve's minimum.
+    pub air_from_valve: bool,
+    /// Static water pressure at the valve, bar gauge.
+    pub static_at_valve_bar: f64,
+    /// Valve differential trip ratio (water : air).
+    pub trip_ratio: f64,
+    /// Air pressure at which the valve trips, bar gauge.
+    pub trip_gauge_bar: f64,
+    /// Whether the accelerator tripped the valve.
+    pub tripped_by_accelerator: bool,
+    /// Dry valve model label.
+    pub valve: String,
 }
 
 /// System summary for the active drawing using the settings the run used.
@@ -324,12 +319,6 @@ pub(crate) fn run_settings(project: &Project) -> PluginSettings {
     }
     if let Some(accelerator) = run.dry_accelerator {
         settings.dry_accelerator = accelerator;
-    }
-    if let Some(air_pressure) = run
-        .dry_air_pressure_bar
-        .filter(|pressure| pressure.is_finite() && *pressure > 0.0)
-    {
-        settings.dry_air_pressure_bar = air_pressure;
     }
     settings
 }
@@ -410,7 +399,7 @@ pub(crate) fn run_snapshot(
         system_type: setting_slug(&settings.system),
         valve_kind: Some(crate::calc::live_valve_kind(project)),
         dry_accelerator: Some(settings.dry_accelerator),
-        dry_air_pressure_bar: Some(settings.dry_air_pressure_bar),
+        dry_air_pressure_bar: None,
         standard: setting_slug(&settings.standard),
         active_area_id: area.map(|area| area.id),
         active_area_number: area.map(|area| area.number.clone()).unwrap_or_default(),
@@ -457,18 +446,21 @@ pub fn summary_with(
     let flow_time_s = flow_time.map(|(seconds, _)| seconds);
     let flow_time_node = flow_time.map(|(_, node)| node);
     let volume = dry_like.then(|| volume_summary(project, settings.standard, settings));
-    let delivery = volume.as_ref().and_then(|volume| {
-        delivery_summary(
-            project,
-            header,
-            settings,
-            volume.volume_m3,
-            design_density_mm_min,
-            flow_time_s,
-        )
-    });
+    let record = project
+        .results
+        .as_ref()
+        .and_then(|results| results.delivery.as_ref());
+    let delivery = dry_like
+        .then(|| delivery_summary(project, header, settings, design_density_mm_min, record))
+        .flatten();
 
     let mut warnings = Vec::new();
+    let mut delivery_warnings = Vec::new();
+    // Every delivery result carries the disclaimer first: unlike the
+    // Hazen–Williams calculation it has no baseline and is unverified.
+    if dry_like && record.is_some() {
+        delivery_warnings.push(t("dry.delivery_unverified").to_string());
+    }
     if let Some(volume) = &volume {
         if volume.exceeded {
             let limit = volume
@@ -496,7 +488,7 @@ pub fn summary_with(
     }
     if let Some(delivery) = &delivery {
         if delivery.exceeded {
-            warnings.push(tf(
+            delivery_warnings.push(tf(
                 "dry.water_delivery_time_s_exceeds",
                 &[
                     ("delivery_s", &format!("{:.0}", delivery.delivery_s)),
@@ -514,9 +506,31 @@ pub fn summary_with(
             warnings.push(t("dry.dry_system_volume_is_0").to_string());
         }
         if delivery.is_none() && volume.as_ref().is_some_and(|volume| volume.volume_m3 > 0.0) {
-            warnings.push(t("dry.water_delivery_time_not_computed").to_string());
+            delivery_warnings.push(delivery_missing_reason(project, record));
+        }
+        if let Some(delivery) = &delivery {
+            if delivery.open_sprinklers != delivery.required_open {
+                delivery_warnings.push(tf(
+                    "dry.open_count_differs",
+                    &[
+                        ("count", &delivery.open_sprinklers),
+                        ("required", &delivery.required_open),
+                        ("clause", &delivery.limit_clause),
+                    ],
+                ));
+            }
+            if delivery.air_from_valve && record.is_some_and(|record| record.air_beyond_table) {
+                delivery_warnings.push(tf(
+                    "dry.air_beyond_valve_table",
+                    &[(
+                        "static",
+                        &units.format(Quantity::Pressure, delivery.static_at_valve_bar, 2),
+                    )],
+                ));
+            }
         }
     }
+    warnings.extend(delivery_warnings.iter().cloned());
 
     let mut notes = Vec::new();
     match system {
@@ -524,7 +538,22 @@ pub fn summary_with(
             notes.push(delivery_method().to_string());
             notes.push(tf("dry.assumptions", &[("text", &delivery_assumptions())]));
             if let Some(delivery) = &delivery {
+                notes.push(delivery_inputs_note(delivery));
+                notes.push(if delivery.heads_selected {
+                    tf(
+                        "dry.heads_selected",
+                        &[("count", &delivery.open_sprinklers)],
+                    )
+                } else {
+                    tf(
+                        "dry.heads_automatic",
+                        &[("count", &delivery.open_sprinklers)],
+                    )
+                });
                 notes.push(delivery.endpoint.to_string());
+                if settings.standard == Standard::Nfpa {
+                    notes.push(t("dry.nfpa_listed_program").to_string());
+                }
             }
         }
         SystemType::Deluge => notes.push(t("dry.deluge_all_open_nozzles_sprinklers").to_string()),
@@ -545,6 +574,7 @@ pub fn summary_with(
         delivery,
         notes,
         warnings,
+        delivery_warnings,
     }
 }
 
@@ -838,140 +868,233 @@ fn volume_limit(standard: Standard, accelerator: bool) -> (Option<f64>, &'static
     }
 }
 
-/// Delivery-time check for a known dry volume.
+/// Delivery-time check from the stored simulation record (`None` when the
+/// run has no record, the simulation failed or the water did not arrive).
 fn delivery_summary(
     project: &Project,
     header: &ProjectHeader,
     settings: &PluginSettings,
-    volume_m3: f64,
     design_density_mm_min: f64,
-    transit_s: Option<f64>,
+    record: Option<&DeliveryRecord>,
 ) -> Option<DeliverySummary> {
-    if !volume_m3.is_finite() || volume_m3 <= 0.0 {
-        return None;
-    }
-    let service_bar = supply_static_bar(project)?;
+    let record = record.filter(|record| record.error.is_none())?;
+    let delivery_s = record.delivery_s?;
+    let heads = record
+        .heads
+        .iter()
+        .map(|head| head.first_water_s.map(|time| (head.emitter, time)))
+        .collect::<Option<Vec<_>>>()?;
     let hazard = run_hazard_class(project).unwrap_or(&header.hazard_class);
-    let (open_sprinklers, limit_s, limit_clause, endpoint) = delivery_requirement(
+    let (required_open, limit_s, limit_clause, endpoint) = delivery_requirement(
         settings.standard,
         settings.system,
         hazard,
         design_density_mm_min,
     );
-    let heads = open_heads(project, open_sprinklers);
-    if heads.is_empty() {
-        return None;
-    }
-    let test_pressure_bar = test_pressure_bar(project).unwrap_or(service_bar).max(0.0);
-    if test_pressure_bar <= 0.0 {
-        return None;
-    }
-    // Each head follows its own `Q = K·pⁿ` law: carrying
-    // `(K, n)` is required for Lechler nozzles with n = 0.4.
-    let flow_l_min: f64 = heads
-        .iter()
-        .map(|(k, n)| k * test_pressure_bar.powf(*n))
-        .sum();
-    if !flow_l_min.is_finite() || flow_l_min <= 0.0 {
-        return None;
-    }
-    // Effective open-orifice area at the test pressure. For n = 0.5 this is
-    // exactly `ΣK / 0.84`; for other exponents the flow-based form keeps the
-    // air-relaxation and transit phases dimensionally consistent.
-    let orifice_area_mm2 = flow_l_min / (K_TO_ORIFICE_DIVISOR * test_pressure_bar.sqrt());
-    if !orifice_area_mm2.is_finite() || orifice_area_mm2 <= 0.0 {
-        return None;
-    }
-    let orifice_area_m2 = orifice_area_mm2 * 1.0e-6;
-
-    let air_pressure_bar_a = settings.dry_air_pressure_bar.clamp(1.01, 20.0);
-    let trip_abs_bar = (service_bar / DEFAULT_VALVE_DPR + 1.0).max(1.0);
-    let relaxation_s =
-        ISOTHERMAL_RELAXATION_PREFACTOR * volume_m3 / (orifice_area_m2 * SPEED_OF_SOUND_AIR_M_S);
-    let mut trip_s = if trip_abs_bar < air_pressure_bar_a {
-        -(trip_abs_bar / air_pressure_bar_a).ln() * relaxation_s
-    } else {
-        0.0
-    };
-    if settings.dry_accelerator {
-        trip_s = trip_s.min(ACCELERATOR_TRIP_CAP_S);
-    }
-
-    // Water-front transit: Σ L_i / v_i along the critical path from the
-    // stored results, not the lumped ΣV/ΣQ.
-    let transit_s = transit_s?;
-    let delivery_s = trip_s + transit_s;
-
+    let valve = setting_from_slug::<super::dry_valves::DryValve>(&record.valve)
+        .map(|valve| valve.label().to_string())
+        .unwrap_or_else(|| record.valve.clone());
     Some(DeliverySummary {
-        trip_s,
-        transit_s,
+        trip_s: record.trip_s.unwrap_or(0.0),
+        transit_s: record.transit_s.unwrap_or(0.0),
         delivery_s,
-        open_sprinklers,
-        orifice_area_mm2,
-        flow_l_min,
+        open_sprinklers: heads.len(),
+        required_open,
+        heads_selected: record.heads_selected,
+        heads,
         limit_s,
         limit_clause,
         endpoint,
         exceeded: delivery_s > limit_s,
-        air_pressure_bar_a,
-        valve_dpr: DEFAULT_VALVE_DPR,
-        accelerator: settings.dry_accelerator,
+        air_gauge_bar: record.air_gauge_bar,
+        air_from_valve: record.air_from_valve,
+        static_at_valve_bar: record.static_at_valve_bar,
+        trip_ratio: record.trip_ratio,
+        trip_gauge_bar: record.trip_gauge_bar,
+        tripped_by_accelerator: record.tripped_by_accelerator,
+        valve,
     })
 }
 
-/// Static pressure available at the feed point in bar.
-fn supply_static_bar(project: &Project) -> Option<f64> {
-    let supply = project.network.supplies.values().next()?;
-    match &supply.kind {
-        SupplyKind::FixedPressure(pressure) => Some(pressure.bar()),
-        SupplyKind::Curve(points) => points
-            .iter()
-            .map(|point| point.pressure.bar())
-            .reduce(f64::max),
-        SupplyKind::Tank { level_m } => Some(level_m.m() * HEAD_BAR_PER_M),
+/// Why a dry/pre-action run shows no delivery time.
+fn delivery_missing_reason(project: &Project, record: Option<&DeliveryRecord>) -> String {
+    match record {
+        None if project.results.is_some() => t("dry.delivery_recalculate").to_string(),
+        None => t("dry.water_delivery_time_not_computed").to_string(),
+        Some(DeliveryRecord {
+            error: Some(error), ..
+        }) => tf("dry.delivery_failed", &[("reason", error)]),
+        Some(record) => tf(
+            "dry.delivery_not_reached",
+            &[("limit_s", &format!("{:.0}", record.time_limit_s))],
+        ),
     }
 }
 
-/// Pressure at the open heads during transit: the lowest calculated flowing
-/// sprinkler pressure, else the supply static pressure.
-fn test_pressure_bar(project: &Project) -> Option<f64> {
-    if let Some(results) = project.results.as_ref() {
-        let mut minimum: Option<f64> = None;
-        for emitter in results.emitter.values() {
-            if emitter.flow.l_min().abs() <= 0.0 {
-                continue;
-            }
-            let pressure = emitter.pressure.bar();
-            if pressure.is_finite() && pressure > 0.0 {
-                minimum = Some(minimum.map_or(pressure, |current| current.min(pressure)));
-            }
-        }
-        if minimum.is_some() {
-            return minimum;
-        }
-    }
-    supply_static_bar(project)
+/// The run's valve, air and trip figures as one report note.
+fn delivery_inputs_note(delivery: &DeliverySummary) -> String {
+    let units = crate::units::current();
+    let pressure = |bar: f64| units.format(Quantity::Pressure, bar, 2);
+    tf(
+        "dry.delivery_inputs",
+        &[
+            ("valve", &delivery.valve),
+            ("ratio", &format!("{:.2}", delivery.trip_ratio)),
+            ("static", &pressure(delivery.static_at_valve_bar)),
+            ("air", &pressure(delivery.air_gauge_bar)),
+            (
+                "air_source",
+                &if delivery.air_from_valve {
+                    t("dry.air_from_valve")
+                } else {
+                    t("dry.air_entered")
+                },
+            ),
+            ("trip_pressure", &pressure(delivery.trip_gauge_bar)),
+            (
+                "trip_by",
+                &if delivery.tripped_by_accelerator {
+                    t("dry.tripped_by_accelerator")
+                } else {
+                    t("dry.tripped_by_differential")
+                },
+            ),
+        ],
+    )
 }
 
-/// `(K, n)` of the open heads. The smallest K-values are used so the orifice
-/// area (and therefore the delivery time) is conservative.
-fn open_heads(project: &Project, count: usize) -> Vec<(f64, f64)> {
-    let mut values: Vec<(f64, f64)> = project
-        .network
-        .emitters
-        .values()
-        .filter(|emitter| matches!(emitter.kind, EmitterKind::Sprinkler | EmitterKind::Nozzle))
-        .map(|emitter| (emitter.k_factor.l_min_bar(), emitter.k_factor.exponent()))
-        .filter(|(k, n)| k.is_finite() && *k > 0.0 && n.is_finite() && *n > 0.0)
+/// Time the simulation may run before it gives up, s.
+const DELIVERY_MAX_TIME_S: f64 = 600.0;
+
+/// Runs the water-delivery-time simulation for a solved dry/pre-action
+/// project (`None` for other systems), with the `selected` sprinklers open;
+/// none selected = the standard's count by the remote-branch-line rule.
+/// Reads the run's header; the dry valve, air and accelerator come from
+/// `settings`. Run by `SPRI_DELIVERY`, separately from the calculation.
+pub(crate) fn calculate_delivery(
+    project: &Project,
+    settings: &PluginSettings,
+    selected: &[spri_model::EmitterId],
+) -> Option<DeliveryRecord> {
+    use spri_calc::delivery::{
+        delivery_input, simulate, Accelerator, DeliverySettings, GasSpec, Numerics, OpenHeads,
+        TripCriterion, TripSpec,
+    };
+    if !matches!(settings.system, SystemType::Dry | SystemType::PreAction) {
+        return None;
+    }
+    let header = run_header(project);
+    let density = design_area_of_results(project)
+        .map(|area| area.target_density_mm_min)
+        .filter(|value| value.is_finite() && *value > 0.0)
+        .unwrap_or(header.design_density_mm_min);
+    let (open_heads, _, _, _) = delivery_requirement(
+        settings.standard,
+        settings.system,
+        &header.hazard_class,
+        density,
+    );
+    let accelerator = settings
+        .dry_accelerator
+        .then_some(match settings.dry_accelerator_method {
+            super::dry_valves::AcceleratorMethod::PressureDrop => Accelerator::PressureDrop {
+                drop_pa: settings.dry_accelerator_drop_bar * 1.0e5,
+                delay_s: settings.dry_accelerator_delay_s,
+            },
+            super::dry_valves::AcceleratorMethod::FixedTime => Accelerator::Time {
+                trip_s: settings.dry_accelerator_time_s,
+            },
+        });
+    let mut record = DeliveryRecord {
+        valve: setting_slug(&settings.dry_valve),
+        time_limit_s: DELIVERY_MAX_TIME_S,
+        heads_selected: !selected.is_empty(),
+        ..DeliveryRecord::default()
+    };
+    let opts = crate::calc::calc_options_for_results(project);
+    let delivery_settings = DeliverySettings {
+        open_heads: if selected.is_empty() {
+            OpenHeads::Remote(open_heads)
+        } else {
+            OpenHeads::Selected(selected.to_vec())
+        },
+        // Air pressure and trip ratio follow from the static pressure at the
+        // valve, known once the network is extracted.
+        gas: GasSpec::air(0.0),
+        trip: TripSpec {
+            criterion: TripCriterion::Ratio(1.0),
+            accelerator,
+        },
+        numerics: Numerics {
+            max_time_s: DELIVERY_MAX_TIME_S,
+            ..Numerics::default()
+        },
+    };
+    let mut prepared = match delivery_input(project, &opts, &delivery_settings) {
+        Ok(prepared) => prepared,
+        Err(error) => {
+            record.error = Some(error.to_string());
+            return Some(record);
+        }
+    };
+    let static_bar = prepared.input.static_at_valve_pa() / 1.0e5;
+    let trip_ratio = settings.dry_valve.trip_ratio(static_bar);
+    let (air_gauge_bar, air_beyond_table) = if settings.dry_air_auto {
+        let minimum = settings.dry_valve.minimum_air(static_bar);
+        (minimum.gauge_bar, minimum.beyond_table)
+    } else {
+        (settings.dry_air_gauge_bar, false)
+    };
+    prepared.input.gas = GasSpec::air(air_gauge_bar * 1.0e5);
+    prepared.input.trip.criterion = TripCriterion::Ratio(trip_ratio);
+    record.static_at_valve_bar = static_bar;
+    record.trip_ratio = trip_ratio;
+    record.air_gauge_bar = air_gauge_bar;
+    record.air_from_valve = settings.dry_air_auto;
+    record.air_beyond_table = air_beyond_table;
+    record.trip_gauge_bar = prepared.input.trip_pressure_pa() / 1.0e5;
+    let result = match crate::profile::timed("calc_delivery_time", || simulate(&prepared.input)) {
+        Ok(result) => result,
+        Err(error) => {
+            record.error = Some(error.to_string());
+            return Some(record);
+        }
+    };
+    record.dry_volume_m3 = result.dry_volume_m3;
+    record.trip_s = result.trip_s;
+    record.tripped_by_accelerator = result.tripped_by_accelerator;
+    record.delivery_s = result.delivery_s;
+    record.transit_s = result.transit_s;
+    record.heads = prepared
+        .open_emitters
+        .iter()
+        .zip(&prepared.input.open_heads)
+        .zip(&result.heads)
+        .map(|((&emitter, head), arrival)| DeliveryHead {
+            emitter,
+            k_l_min_bar: head.k_l_min_bar,
+            first_water_s: arrival.first_water_s,
+        })
         .collect();
-    values.sort_by(|a, b| a.0.total_cmp(&b.0));
-    if values.is_empty() {
-        // No placed sprinkler: use the default K80 so the check still
-        // gives a number, and report it as an assumption.
-        return vec![(80.0, 0.5); count];
-    }
-    let last = values.len() - 1;
-    (0..count).map(|index| values[index.min(last)]).collect()
+    Some(record)
+}
+
+/// The open-sprinkler count and its clause the run's standard and hazard ask
+/// for (NFPA 13 Table 8.2.4.3.2, FM DS 2-0, VdS 1).
+pub(crate) fn required_open_heads(project: &Project) -> (usize, &'static str) {
+    let settings = run_settings(project);
+    let header = run_header(project);
+    let density = design_area_of_results(project)
+        .map(|area| area.target_density_mm_min)
+        .filter(|value| value.is_finite() && *value > 0.0)
+        .unwrap_or(header.design_density_mm_min);
+    let (count, _, clause, _) = delivery_requirement(
+        settings.standard,
+        settings.system,
+        &header.hazard_class,
+        density,
+    );
+    (count, clause)
 }
 
 /// Open-sprinkler count, time limit, clause and end point per standard.
@@ -1042,9 +1165,12 @@ fn fm_open_and_limit(hazard: &str, system: SystemType) -> (usize, f64, &'static 
 mod tests {
     use super::*;
     use spri_model::ids::{DesignAreaId, EmitterId, NodeId, PipeId, SupplyId, ValveId};
+    use spri_model::network::SupplyKind;
     use spri_model::network::{Network, PipeRole};
     use spri_model::units::{Flow, Length, Pressure};
-    use spri_model::{DesignArea, Emitter, Node, Pipe, PipeResult, Results, Supply, Valve};
+    use spri_model::{
+        DesignArea, Emitter, EmitterKind, Node, Pipe, PipeResult, Results, Supply, Valve,
+    };
 
     fn header_with(area_m2: f64, density_mm_min: f64) -> ProjectHeader {
         let mut header = ProjectHeader::with_water_defaults();
@@ -1241,65 +1367,126 @@ mod tests {
         );
     }
 
-    #[test]
-    fn delivery_time_matches_the_hand_calculation() {
+    /// A stored record with two open heads (2.0 s trip, first water 30 s / 32 s).
+    fn record() -> DeliveryRecord {
+        DeliveryRecord {
+            valve: "tyco-dpv1".to_string(),
+            dry_volume_m3: 1.2,
+            air_gauge_bar: 1.72,
+            air_from_valve: true,
+            static_at_valve_bar: 6.9,
+            trip_ratio: 5.5,
+            trip_gauge_bar: 6.9 / 5.5,
+            trip_s: Some(2.0),
+            heads: vec![
+                DeliveryHead {
+                    emitter: EmitterId::new(),
+                    k_l_min_bar: 80.0,
+                    first_water_s: Some(32.0),
+                },
+                DeliveryHead {
+                    emitter: EmitterId::new(),
+                    k_l_min_bar: 80.0,
+                    first_water_s: Some(30.0),
+                },
+            ],
+            delivery_s: Some(32.0),
+            transit_s: Some(30.0),
+            time_limit_s: 600.0,
+            ..DeliveryRecord::default()
+        }
+    }
+
+    fn dry_project_with(record: Option<DeliveryRecord>) -> Project {
         let mut network = Network::new();
         let a = add_node(&mut network, "N1");
         let b = add_node(&mut network, "N2");
-        let c = add_node(&mut network, "N3");
-        add_supply(&mut network, a, 4.0);
-        let ab = add_pipe(&mut network, a, b, 53.0, 10.0);
-        let bc = add_pipe(&mut network, b, c, 82.5, 20.0);
-        add_sprinkler(&mut network, c, "S1");
+        add_supply(&mut network, a, 6.0);
+        add_pipe(&mut network, a, b, 53.0, 10.0);
+        add_sprinkler(&mut network, b, "S1");
         let mut project = Project::new();
         project.tables = spri_catalog::project_tables::native_default_tables();
         project.network = network;
+        project.header.hazard_class = "OH1".to_string();
         spri_calc::augment_table_with_model_diameters(&project.network, &mut project.tables);
-        // Series chain: both pipes carry the full open-head flow.
-        let flow = 80.0 * 4.0_f64.sqrt();
-        set_pipe_flow(&mut project, ab, flow);
-        set_pipe_flow(&mut project, bc, flow);
+        project.results = Some(Results {
+            delivery: record,
+            ..Results::default()
+        });
+        project
+    }
 
-        let header = header_with(100.0, 5.0);
+    #[test]
+    fn delivery_check_reads_the_stored_simulation() {
+        let project = dry_project_with(Some(record()));
         let summary = summary_with(
             &project,
-            &header,
-            &settings_for(Standard::Vds, SystemType::Dry),
+            &header_with(100.0, 5.0),
+            &settings_for(Standard::Nfpa, SystemType::Dry),
         );
         let delivery = summary.delivery.expect("dry delivery");
-
-        // Hand calculation:
-        // V = 0.128994 m³ (project-table diameters 53.0/82.5 mm),
-        // A_U = 80/0.84 mm², a0 = 340 m/s.
-        // In a series chain Σ L/v = V/Q, so this also pins the old lumped
-        // value; the two-branch test below is the one that separates them.
-        let volume =
-            std::f64::consts::FRAC_PI_4 * (0.053_f64.powi(2) * 10.0 + 0.0825_f64.powi(2) * 20.0);
-        let area_m2 = 80.0 / 0.84 * 1e-6;
-        let relaxation = 1.728 * volume / (area_m2 * 340.0);
-        let trip = -(1.727_272_7_f64 / 3.0_f64).ln() * relaxation;
-        let transit = volume * 1000.0 / flow * 60.0;
-
-        assert!(
-            (delivery.trip_s - trip).abs() < 1e-3,
-            "trip {}",
-            delivery.trip_s
-        );
-        assert!(
-            (delivery.transit_s - transit).abs() < 1e-3,
-            "transit {}",
-            delivery.transit_s
-        );
-        assert!(
-            (delivery.delivery_s - (trip + transit)).abs() < 1e-3,
-            "delivery {}",
-            delivery.delivery_s
-        );
-        assert!((delivery.delivery_s - (trip + transit)).abs() < 1e-2);
-        assert!((delivery.delivery_s - 52.1).abs() < 0.2);
-        assert_eq!(delivery.open_sprinklers, 1);
-        assert_eq!(delivery.limit_s, 90.0);
+        assert_eq!(delivery.trip_s, 2.0);
+        assert_eq!(delivery.transit_s, 30.0);
+        assert_eq!(delivery.delivery_s, 32.0);
+        assert_eq!(delivery.open_sprinklers, 2);
+        assert_eq!(delivery.heads.len(), 2);
+        assert_eq!(delivery.valve, "Tyco DPV-1");
+        // OH1 under NFPA 13: 50 s.
+        assert_eq!(delivery.limit_s, 50.0);
         assert!(!delivery.exceeded);
+        assert!(summary.notes.iter().any(|note| note.contains("Tyco DPV-1")));
+
+        let mut slow = record();
+        slow.delivery_s = Some(55.0);
+        slow.heads[0].first_water_s = Some(55.0);
+        let summary = summary_with(
+            &dry_project_with(Some(slow)),
+            &header_with(100.0, 5.0),
+            &settings_for(Standard::Nfpa, SystemType::Dry),
+        );
+        assert!(summary.delivery.expect("delivery").exceeded);
+        assert!(summary
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("55 s exceeds the 50 s")));
+    }
+
+    #[test]
+    fn missing_or_failed_delivery_is_reported_not_estimated() {
+        let settings = settings_for(Standard::Vds, SystemType::Dry);
+        let header = header_with(100.0, 5.0);
+        // Calculated, but the delivery time not run (or an older record).
+        let summary = summary_with(&dry_project_with(None), &header, &settings);
+        assert!(summary.delivery.is_none());
+        assert!(
+            summary
+                .delivery_warnings
+                .iter()
+                .any(|warning| warning.contains("SPRI_DELIVERY")),
+            "{:?}",
+            summary.warnings
+        );
+        // The simulation refused the drawing.
+        let failed = DeliveryRecord {
+            error: Some("the dry system contains a loop (pipe 3)".to_string()),
+            ..DeliveryRecord::default()
+        };
+        let summary = summary_with(&dry_project_with(Some(failed)), &header, &settings);
+        assert!(summary.delivery.is_none());
+        assert!(summary
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("contains a loop")));
+        // The water did not arrive within the simulated time.
+        let mut stalled = record();
+        stalled.delivery_s = None;
+        stalled.heads[0].first_water_s = None;
+        let summary = summary_with(&dry_project_with(Some(stalled)), &header, &settings);
+        assert!(summary.delivery.is_none());
+        assert!(summary
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("within 600 s")));
     }
 
     #[test]
@@ -1411,10 +1598,6 @@ mod tests {
             &settings_for(Standard::Vds, SystemType::Dry),
         );
         let transit = summary.flow_time_s.expect("flow time");
-        assert!(
-            (summary.delivery.expect("delivery").transit_s - transit).abs() < 1e-12,
-            "the delivery check uses the same flow time"
-        );
 
         // Hand calculation (Q in m³/s, D in m): v = Q / (π (D/2)²).
         let volume_flow = |q_l_min: f64, d_m: f64| {

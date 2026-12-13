@@ -72,6 +72,18 @@ pub enum CalcError {
         valve: String,
     },
 
+    /// A check valve's direction cannot be told: both of its sides (or neither) lead to a
+    /// water supply, and neither side is free of sprinklers. Code `check-valve-direction`.
+    #[error(
+        "check valve '{valve}' has an ambiguous flow direction (check-valve-direction: \
+         both of its sides, or neither, lead to a water supply and to sprinklers; place it \
+         between one supply or pump train and the system)"
+    )]
+    CheckValveDirection {
+        /// Presentation number of the valve.
+        valve: String,
+    },
+
     /// A [`CalcScenario`](crate::CalcScenario) element (pipe, emitter, active
     /// emitter) is not in the project — a scenario typo fails loudly instead
     /// of being dropped silently.
@@ -147,6 +159,7 @@ impl CalcError {
         match self {
             CalcError::ValveNotInline { .. } => Some("valve-not-inline"),
             CalcError::CheckValveInLoop { .. } => Some("check-valve-in-loop"),
+            CalcError::CheckValveDirection { .. } => Some("check-valve-direction"),
             CalcError::SupplyNotSet { .. } => Some("supply-not-set"),
             _ => None,
         }

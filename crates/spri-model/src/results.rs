@@ -98,6 +98,65 @@ pub struct Warning {
     pub message: String,
 }
 
+/// Water delivery time of a dry/pre-action system as calculated with the run
+/// (`spri_calc::delivery`, rigid water columns and venting air).
+///
+/// Times count from the opening of the heads. The end point is **first
+/// water** at each open head; no safety factor is applied.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct DeliveryRecord {
+    /// Why the simulation could not run (English text); every other field
+    /// is then empty or zero.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    /// Pipe volume downstream of the dry valve, m³.
+    pub dry_volume_m3: f64,
+    /// Dry valve model the run used (plugin setting slug).
+    #[serde(default)]
+    pub valve: String,
+    /// Supervisory air/nitrogen pressure at the start, bar gauge.
+    pub air_gauge_bar: f64,
+    /// The static pressure lies above the valve table's last row.
+    #[serde(default)]
+    pub air_beyond_table: bool,
+    /// Whether [`DeliveryRecord::air_gauge_bar`] is the valve's minimum
+    /// (from its table) rather than a value entered by the user.
+    pub air_from_valve: bool,
+    /// Static water pressure at the valve used for the trip point, bar gauge.
+    pub static_at_valve_bar: f64,
+    /// Valve differential trip ratio (water : air) used.
+    pub trip_ratio: f64,
+    /// Air pressure at which the valve trips, bar gauge.
+    pub trip_gauge_bar: f64,
+    /// Valve trip time, s (`None` = did not trip within the time limit).
+    pub trip_s: Option<f64>,
+    /// Whether the accelerator tripped the valve (before the differential).
+    pub tripped_by_accelerator: bool,
+    /// First water per open head, most remote first.
+    pub heads: Vec<DeliveryHead>,
+    /// The designer selected the open heads (otherwise the remote-branch-line
+    /// rule chose them).
+    #[serde(default)]
+    pub heads_selected: bool,
+    /// Water delivery time (latest first water of the open heads), s.
+    pub delivery_s: Option<f64>,
+    /// Transit time `delivery − trip`, s.
+    pub transit_s: Option<f64>,
+    /// Simulated time limit, s (reported when the water did not arrive).
+    pub time_limit_s: f64,
+}
+
+/// One initially open head of a [`DeliveryRecord`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DeliveryHead {
+    /// The emitter.
+    pub emitter: EmitterId,
+    /// K-factor used, l/min/bar^0.5.
+    pub k_l_min_bar: f64,
+    /// First water, s (`None` = not reached).
+    pub first_water_s: Option<f64>,
+}
+
 /// What one calculation run used, stored with its [`Results`] so every output
 /// describes the run instead of the settings that happen to be live now.
 ///
@@ -120,8 +179,9 @@ pub struct RunSnapshot {
     /// before the snapshot existed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dry_accelerator: Option<bool>,
-    /// Supervisory air/nitrogen pressure the dry/pre-action trip time used,
-    /// bar(a); `None` on records written before the snapshot carried it.
+    /// Legacy: supervisory air pressure of the old trip-time estimate,
+    /// bar(a). No longer written; the delivery time stores its own
+    /// inputs in [`Results::delivery`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dry_air_pressure_bar: Option<f64>,
     /// Standard slug (`vds`, `nfpa`, `fm`).
@@ -178,6 +238,10 @@ pub struct Results {
     /// records written before the snapshot existed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub run: Option<RunSnapshot>,
+    /// Water delivery time of a dry/pre-action run (transient simulation);
+    /// `None` for other systems and for records written before it existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<DeliveryRecord>,
     /// Fingerprint of the model settings (compat profile, friction law,
     /// tolerances, catalog versions …) that produced these results, so a
     /// result can be reproduced years later.

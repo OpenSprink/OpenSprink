@@ -948,6 +948,8 @@ pub struct PipeCommand {
     cursor: Option<[f64; 3]>,
     /// Drawing units per metre (elevation changes are typed in display units).
     units_per_metre: f64,
+    /// Started after a drawn segment: its start point is that segment's end.
+    continues_run: bool,
 }
 
 impl PipeCommand {
@@ -963,6 +965,7 @@ impl PipeCommand {
             awaiting_elevation: false,
             cursor: None,
             units_per_metre: 1.0,
+            continues_run: false,
         }
     }
 
@@ -978,6 +981,7 @@ impl PipeCommand {
             awaiting_elevation: false,
             cursor: None,
             units_per_metre: 1.0,
+            continues_run: false,
         }
     }
 
@@ -994,6 +998,7 @@ impl PipeCommand {
             awaiting_elevation: false,
             cursor: None,
             units_per_metre: 1.0,
+            continues_run: true,
         }
     }
 
@@ -1049,14 +1054,30 @@ impl InteractiveCommand for PipeCommand {
         }
     }
 
-    /// While drawing, typed letters are options (`U` undo, `E` elevation); typed
-    /// coordinates still arrive as points.
+    /// Always a point step. A text step (which the typed `U`/`E` options of 0.1.4 needed)
+    /// switches off the host's ortho, polar tracking and snap overrides and its elevation
+    /// keeping, so the next click fell to elevation 0. Undo is Ctrl+Z ([`Self::on_undo_step`]);
+    /// an elevation change is a relative point (`@0,0,3000`) or ortho along Z with a typed
+    /// distance, both handled by the host.
     fn input_kind(&self) -> InteractiveInputKind {
-        if self.dialog_pending || self.points.is_empty() {
-            InteractiveInputKind::Point
-        } else {
+        if self.awaiting_elevation {
             InteractiveInputKind::SingleToken
+        } else {
+            InteractiveInputKind::Point
         }
+    }
+
+    /// Ctrl+Z while drawing: remove the last drawn segment and go on from its start; before
+    /// any segment, forget the start point.
+    fn on_undo_step(&mut self) -> Option<CommandStep> {
+        if self.dialog_pending || self.points.is_empty() {
+            return None;
+        }
+        if self.continues_run {
+            return Some(crate::command_line::dispatch("SPRI_PIPE_UNDO"));
+        }
+        self.points.clear();
+        Some(CommandStep::NeedPoint)
     }
 
     fn on_text_input(&mut self, text: &str) -> CommandStep {

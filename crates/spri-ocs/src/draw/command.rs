@@ -753,11 +753,23 @@ fn start_valve(host: &mut dyn HostApi, rest: &str) {
     crate::interactive::start(host, Box::new(command));
 }
 
+/// Place one valve, then keep placing the same valve at further picks until Enter or Esc.
 fn apply_valve_command(host: &mut dyn HostApi, payload: &str) -> Result<(), DrawError> {
     let (params, point) = decode_valve_apply(payload)?;
-    apply_valve_params(host, &params, point)?;
-    remember_valve_kind(params.kind);
-    Ok(())
+    let result = apply_valve_params(host, &params, point);
+    if result.is_ok() {
+        remember_valve_kind(params.kind);
+    }
+    // A pick that missed a pipe reports why and still waits for the next one.
+    crate::interactive::start(
+        host,
+        Box::new(PointSymbolCommand::new(
+            "SPRI_VALVE_APPLY",
+            crate::draw::symbols::encode_valve_params(&params),
+            t("dcmd.select_valve_location"),
+        )),
+    );
+    result
 }
 
 // ---------------------------------------------------------------------------

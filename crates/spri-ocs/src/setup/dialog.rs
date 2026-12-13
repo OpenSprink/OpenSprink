@@ -287,6 +287,11 @@ impl CalculationMode {
     }
 }
 
+/// Lowest supervisory air pressure the dialog accepts, bar gauge.
+pub const DRY_AIR_MIN_BAR: f64 = 0.1;
+/// Highest supervisory air pressure the dialog accepts, bar gauge.
+pub const DRY_AIR_MAX_BAR: f64 = 10.0;
+
 /// Plugin-only settings that do not belong in [`ProjectHeader`].
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
@@ -296,13 +301,28 @@ pub struct PluginSettings {
     /// System type (Anlagenart). Drives the valve column and the dry/deluge
     /// checks; non-wet types are calculated, not refused.
     pub system: SystemType,
-    /// Dry/pre-action supervisory air or nitrogen pressure in bar (absolute)
-    /// for the water-delivery-time check. Typical 1.5–4 bar(a).
-    pub dry_air_pressure_bar: f64,
+    /// Dry pipe valve model: trip ratio and minimum air pressure for the
+    /// water-delivery-time calculation.
+    pub dry_valve: crate::features::dry_valves::DryValve,
+    /// Supervisory air pressure = the valve's minimum for the static water
+    /// pressure; `false` uses [`Self::dry_air_gauge_bar`].
+    pub dry_air_auto: bool,
+    /// Supervisory air or nitrogen pressure entered by the user, bar gauge
+    /// (used when [`Self::dry_air_auto`] is off).
+    pub dry_air_gauge_bar: f64,
     /// Dry/pre-action valve has an accelerator or quick-exhaust
-    /// (Schnellöffner/Schnellentlüfter). Caps the trip time and raises the VdS
-    /// volume guidance from 1.5 to 4.0 m³.
+    /// (Schnellöffner/Schnellentlüfter). Trips the valve per
+    /// [`Self::dry_accelerator_method`] and raises the VdS volume guidance
+    /// from 1.5 to 4.0 m³.
     pub dry_accelerator: bool,
+    /// How the accelerator trips the valve.
+    pub dry_accelerator_method: crate::features::dry_valves::AcceleratorMethod,
+    /// Air pressure drop that trips the accelerator, bar.
+    pub dry_accelerator_drop_bar: f64,
+    /// Mechanical delay after that drop, s.
+    pub dry_accelerator_delay_s: f64,
+    /// Fixed accelerator trip time after the heads open, s.
+    pub dry_accelerator_time_s: f64,
     /// Display units.
     pub units: Units,
     /// Velocity warning threshold in m/s; `0.0` disables the warning. This is
@@ -347,8 +367,14 @@ impl Default for PluginSettings {
         Self {
             standard: Standard::Vds,
             system: SystemType::Wet,
-            dry_air_pressure_bar: 3.0,
+            dry_valve: crate::features::dry_valves::DryValve::Generic,
+            dry_air_auto: true,
+            dry_air_gauge_bar: 2.0,
             dry_accelerator: false,
+            dry_accelerator_method: crate::features::dry_valves::AcceleratorMethod::PressureDrop,
+            dry_accelerator_drop_bar: crate::features::dry_valves::DEFAULT_ACCELERATOR_DROP_BAR,
+            dry_accelerator_delay_s: crate::features::dry_valves::DEFAULT_ACCELERATOR_DELAY_S,
+            dry_accelerator_time_s: crate::features::dry_valves::DEFAULT_ACCELERATOR_TIME_S,
             units: Units::Metric,
             velocity_limit_m_s: Standard::Vds.default_velocity_limit_m_s(),
             velocity_limit_from_standard: true,
@@ -479,12 +505,15 @@ pub enum ValidationError {
         /// Rejected value in m/s.
         value: f64,
     },
-    /// Dry/pre-action air pressure must be a sane absolute pressure.
-    #[error("{}", crate::i18n::tf("dialog.dry_system_air_pressure_vordruck", &[("value", &crate::units::shown(crate::units::Quantity::Pressure, *.value)), ("min", &crate::units::shown(crate::units::Quantity::Pressure, 1.01)), ("max", &crate::units::shown(crate::units::Quantity::Pressure, 20.0))]))]
+    /// Dry/pre-action air pressure must be a sane gauge pressure.
+    #[error("{}", crate::i18n::tf("dialog.dry_system_air_pressure_vordruck", &[("value", &crate::units::shown(crate::units::Quantity::Pressure, *.value)), ("min", &crate::units::shown(crate::units::Quantity::Pressure, DRY_AIR_MIN_BAR)), ("max", &crate::units::shown(crate::units::Quantity::Pressure, DRY_AIR_MAX_BAR))]))]
     DryAirPressure {
-        /// Rejected value in bar(a).
+        /// Rejected value in bar gauge.
         value: f64,
     },
+    /// Accelerator pressure drop, delay or time out of range.
+    #[error("{}", crate::i18n::tf("dialog.dry_accelerator_values", &[]))]
+    DryAccelerator,
     /// Power-law calculation selected without a premix fluid.
     #[error(
         "{}", crate::i18n::tf("dialog.power_law_calculation_needs_a", &[])
@@ -521,17 +550,20 @@ pub fn validate(
             value: header.c_value_default,
         });
     }
-    if !header.design_density_mm_min.is_finite() || header.design_density_mm_min <= 0.0 {
+    // Design density, area and duration of 0 mean "not set": an imported drawing without a
+    // hazard class has none, and the calculation then skips the standard check. Refusing them
+    // made the whole project window unsavable for such a drawing (Dec 2026).
+    if !header.design_density_mm_min.is_finite() || header.design_density_mm_min < 0.0 {
         errors.push(ValidationError::DesignDensity {
             value: header.design_density_mm_min,
         });
     }
-    if !header.design_area_m2.is_finite() || header.design_area_m2 <= 0.0 {
+    if !header.design_area_m2.is_finite() || header.design_area_m2 < 0.0 {
         errors.push(ValidationError::DesignArea {
             value: header.design_area_m2,
         });
     }
-    if !header.design_duration_min.is_finite() || header.design_duration_min <= 0.0 {
+    if !header.design_duration_min.is_finite() || header.design_duration_min < 0.0 {
         errors.push(ValidationError::DesignDuration {
             value: header.design_duration_min,
         });
@@ -584,12 +616,20 @@ pub fn validate(
     } else if velocity > 100.0 {
         errors.push(ValidationError::VelocityTooHigh { value: velocity });
     }
-    if !settings.dry_air_pressure_bar.is_finite()
-        || !(1.01..=20.0).contains(&settings.dry_air_pressure_bar)
+    if !settings.dry_air_gauge_bar.is_finite()
+        || !(DRY_AIR_MIN_BAR..=DRY_AIR_MAX_BAR).contains(&settings.dry_air_gauge_bar)
     {
         errors.push(ValidationError::DryAirPressure {
-            value: settings.dry_air_pressure_bar,
+            value: settings.dry_air_gauge_bar,
         });
+    }
+    let in_range =
+        |value: f64, low: f64, high: f64| value.is_finite() && (low..=high).contains(&value);
+    if !(in_range(settings.dry_accelerator_drop_bar, 0.001, 5.0)
+        && in_range(settings.dry_accelerator_delay_s, 0.0, 600.0)
+        && in_range(settings.dry_accelerator_time_s, 0.0, 600.0))
+    {
+        errors.push(ValidationError::DryAccelerator);
     }
     if !(1..=10_000).contains(&settings.plot_scale) {
         errors.push(ValidationError::PlotScale {
@@ -810,12 +850,7 @@ fn apply_submitted(
             header.friction_method = FrictionMethod::DarcyWeisbach;
         }
     }
-    if let Some(value) = number_si(values, "dry_air_pressure_bar", units, Quantity::Pressure) {
-        next.dry_air_pressure_bar = value;
-    }
-    if let Some(value) = flag(values, "dry_accelerator") {
-        next.dry_accelerator = value;
-    }
+    apply_dry_values(values, units, &mut next);
     if let Some(index) = choice(values, "units") {
         next.units = Units::from_index(index);
     }
@@ -912,6 +947,7 @@ pub fn parse_header_submitted(
                         | ValidationError::HazardClassForStandard { .. }
                         | ValidationError::PipeStandardEmpty
                         | ValidationError::DryAirPressure { .. }
+                        | ValidationError::DryAccelerator
                 )
             })
             .collect(),
@@ -1602,6 +1638,150 @@ pub fn parse_extras_submitted(
     (header, settings.clone())
 }
 
+/// Build the dry-system step of `SPRI_PROJECT` (dry and pre-action systems):
+/// valve model, supervisory air pressure and accelerator for the
+/// water-delivery-time calculation.
+pub fn dry_dialog(_current: &ProjectHeader, settings: &PluginSettings) -> DialogDef {
+    let units = settings.units;
+    DialogDef::new(t("dialog.dry_system"))
+        .width(PROJECT_DIALOG_WIDTH)
+        .submit_label(t("common.next"))
+        .cancel_label(t("common.cancel"))
+        .with_control(section(t("dialog.dry_system_note")))
+        .with_row(pair(
+            choice_control(
+                "dry_valve",
+                t("dialog.dry_valve_model"),
+                crate::features::dry_valves::DryValve::ALL
+                    .iter()
+                    .map(|valve| valve.label().to_string())
+                    .collect(),
+                settings.dry_valve.index(),
+            ),
+            DialogControl::Checkbox {
+                id: "dry_air_auto".to_string(),
+                label: t("dialog.dry_air_from_valve").to_string(),
+                default: settings.dry_air_auto,
+            },
+        ))
+        .with_row(pair(
+            unit_number_control(
+                units,
+                Quantity::Pressure,
+                "dry_air_gauge_bar",
+                unit_label(
+                    "dialog.dry_system_air_pressure_bar",
+                    units,
+                    Quantity::Pressure,
+                ),
+                settings.dry_air_gauge_bar,
+                Some(DRY_AIR_MIN_BAR),
+            ),
+            DialogControl::Checkbox {
+                id: "dry_accelerator".to_string(),
+                label: t("dialog.dry_valve_with_accelerator_quick").to_string(),
+                default: settings.dry_accelerator,
+            },
+        ))
+        .with_row(pair(
+            choice_control(
+                "dry_accelerator_method",
+                t("dialog.dry_accelerator_method"),
+                crate::features::dry_valves::AcceleratorMethod::ALL
+                    .iter()
+                    .map(|method| method.label().to_string())
+                    .collect(),
+                settings.dry_accelerator_method.index(),
+            ),
+            number_control(
+                "dry_accelerator_time_s",
+                t("dialog.dry_accelerator_time_s"),
+                settings.dry_accelerator_time_s,
+                Some(0.0),
+            ),
+        ))
+        .with_row(pair(
+            unit_number_control(
+                units,
+                Quantity::Pressure,
+                "dry_accelerator_drop_bar",
+                unit_label("dialog.dry_accelerator_drop_bar", units, Quantity::Pressure),
+                settings.dry_accelerator_drop_bar,
+                Some(0.0),
+            ),
+            number_control(
+                "dry_accelerator_delay_s",
+                t("dialog.dry_accelerator_delay_s"),
+                settings.dry_accelerator_delay_s,
+                Some(0.0),
+            ),
+        ))
+}
+
+/// Copy the dry-system values of a submitted page into `next`.
+fn apply_dry_values(
+    values: &HashMap<String, DialogValue>,
+    units: Units,
+    next: &mut PluginSettings,
+) {
+    if let Some(index) = choice(values, "dry_valve") {
+        next.dry_valve = crate::features::dry_valves::DryValve::from_index(index);
+    }
+    if let Some(value) = flag(values, "dry_air_auto") {
+        next.dry_air_auto = value;
+    }
+    if let Some(value) = number_si(values, "dry_air_gauge_bar", units, Quantity::Pressure) {
+        next.dry_air_gauge_bar = value;
+    }
+    if let Some(value) = flag(values, "dry_accelerator") {
+        next.dry_accelerator = value;
+    }
+    if let Some(index) = choice(values, "dry_accelerator_method") {
+        next.dry_accelerator_method =
+            crate::features::dry_valves::AcceleratorMethod::from_index(index);
+    }
+    if let Some(value) = number_si(
+        values,
+        "dry_accelerator_drop_bar",
+        units,
+        Quantity::Pressure,
+    ) {
+        next.dry_accelerator_drop_bar = value;
+    }
+    if let Some(value) = number(values, "dry_accelerator_delay_s") {
+        next.dry_accelerator_delay_s = value;
+    }
+    if let Some(value) = number(values, "dry_accelerator_time_s") {
+        next.dry_accelerator_time_s = value;
+    }
+}
+
+/// Apply the dry-system step; only its own values are validated.
+pub fn parse_dry_submitted(
+    values: &HashMap<String, DialogValue>,
+    current: &ProjectHeader,
+    settings: &PluginSettings,
+) -> Result<(ProjectHeader, PluginSettings), Vec<ValidationError>> {
+    let mut next = settings.clone();
+    apply_dry_values(values, settings.units, &mut next);
+    let errors: Vec<ValidationError> = validate(current, &next)
+        .err()
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|error| {
+            matches!(
+                error,
+                ValidationError::DryAirPressure { .. } | ValidationError::DryAccelerator
+            )
+        })
+        .collect();
+    if errors.is_empty() {
+        Ok((current.clone(), next))
+    } else {
+        Err(errors)
+    }
+}
+
 /// Build the cover-sheet step of `SPRI_PROJECT` after the design-area/extras
 /// step: the four three-line header blocks, the project-management text
 /// of the printed cover,
@@ -1985,25 +2165,6 @@ pub fn design_basis_dialog(current: &ProjectHeader, settings: &PluginSettings) -
             ),
         ))
         .with_row(pair(
-            DialogControl::Checkbox {
-                id: "dry_accelerator".to_string(),
-                label: t("dialog.dry_valve_with_accelerator_quick").to_string(),
-                default: settings.dry_accelerator,
-            },
-            unit_number_control(
-                units,
-                Quantity::Pressure,
-                "dry_air_pressure_bar",
-                unit_label(
-                    "dialog.dry_system_air_pressure_bar",
-                    units,
-                    Quantity::Pressure,
-                ),
-                settings.dry_air_pressure_bar,
-                Some(1.01),
-            ),
-        ))
-        .with_row(pair(
             unit_number_control(
                 units,
                 Quantity::Length,
@@ -2044,18 +2205,48 @@ mod tests {
 
     use super::*;
 
+    /// An imported drawing has no hazard class and no design basis (all 0): the project window
+    /// must still save, or nothing typed in it is ever kept.
+    #[test]
+    fn an_unset_design_basis_does_not_block_saving() {
+        let mut header = ProjectHeader {
+            design_density_mm_min: 0.0,
+            design_area_m2: 0.0,
+            design_duration_min: 0.0,
+            hazard_class: String::new(),
+            ..ProjectHeader::default()
+        };
+        let errors = validate(&header, &PluginSettings::default())
+            .err()
+            .unwrap_or_default();
+        assert!(
+            !errors.iter().any(|error| matches!(
+                error,
+                ValidationError::DesignDensity { .. }
+                    | ValidationError::DesignArea { .. }
+                    | ValidationError::DesignDuration { .. }
+            )),
+            "{errors:?}"
+        );
+        header.design_area_m2 = -1.0;
+        assert!(validate(&header, &PluginSettings::default()).is_err());
+    }
+
     #[test]
     fn validation_texts_quote_limits_in_display_units() {
         // The unit follows the session units (metric in unit tests).
-        let text = ValidationError::DesignArea { value: 0.0 }.to_string();
-        assert!(text.contains("greater than 0 m²"), "{text}");
+        let text = ValidationError::DesignArea { value: -5.0 }.to_string();
+        assert!(
+            text.contains("-5 m²") && text.contains("must not be negative"),
+            "{text}"
+        );
         let text = ValidationError::VelocityTooHigh { value: 120.0 }.to_string();
         assert!(
             text.contains("120 m/s") && text.contains("max 100 m/s"),
             "{text}"
         );
         let text = ValidationError::DryAirPressure { value: 25.0 }.to_string();
-        assert!(text.contains("between 1.01 bar and 20 bar"), "{text}");
+        assert!(text.contains("between 0.1 bar and 10 bar"), "{text}");
         // The same limits in US units.
         use crate::units::{shown_in, Quantity};
         assert_eq!(
@@ -2512,15 +2703,57 @@ mod tests {
     fn dry_settings_round_trip_and_are_validated() {
         let current = header();
         let settings = PluginSettings::default();
-        let mut map = submitted(&current, &settings);
+        let mut map = crate::setup::command::default_values(&dry_dialog(&current, &settings));
         map.insert("dry_accelerator".to_string(), DialogValue::Bool(true));
-        map.insert("dry_air_pressure_bar".to_string(), DialogValue::Number(2.5));
-        let (_, next) = parse_submitted(&map, &current, &settings).expect("valid");
+        map.insert("dry_air_auto".to_string(), DialogValue::Bool(false));
+        map.insert("dry_air_gauge_bar".to_string(), DialogValue::Number(2.5));
+        map.insert(
+            "dry_valve".to_string(),
+            DialogValue::Choice {
+                index: 2,
+                text: String::new(),
+            },
+        );
+        map.insert(
+            "dry_accelerator_method".to_string(),
+            DialogValue::Choice {
+                index: 1,
+                text: String::new(),
+            },
+        );
+        map.insert(
+            "dry_accelerator_time_s".to_string(),
+            DialogValue::Number(3.0),
+        );
+        let (_, next) = parse_dry_submitted(&map, &current, &settings).expect("valid");
         assert!(next.dry_accelerator);
-        assert!((next.dry_air_pressure_bar - 2.5).abs() < 1e-12);
+        assert!(!next.dry_air_auto);
+        assert!((next.dry_air_gauge_bar - 2.5).abs() < 1e-12);
+        assert_eq!(
+            next.dry_valve,
+            crate::features::dry_valves::DryValve::VikingG
+        );
+        assert_eq!(
+            next.dry_accelerator_method,
+            crate::features::dry_valves::AcceleratorMethod::FixedTime
+        );
+        assert!((next.dry_accelerator_time_s - 3.0).abs() < 1e-12);
 
-        map.insert("dry_air_pressure_bar".to_string(), DialogValue::Number(0.5));
-        let errors = parse_submitted(&map, &current, &settings).expect_err("must fail");
+        map.insert(
+            "dry_accelerator_time_s".to_string(),
+            DialogValue::Number(-1.0),
+        );
+        let errors = parse_dry_submitted(&map, &current, &settings).expect_err("must fail");
+        assert!(errors
+            .iter()
+            .any(|error| matches!(error, ValidationError::DryAccelerator)));
+        map.insert(
+            "dry_accelerator_time_s".to_string(),
+            DialogValue::Number(3.0),
+        );
+
+        map.insert("dry_air_gauge_bar".to_string(), DialogValue::Number(0.05));
+        let errors = parse_dry_submitted(&map, &current, &settings).expect_err("must fail");
         assert!(errors
             .iter()
             .any(|error| matches!(error, ValidationError::DryAirPressure { .. })));
@@ -2627,6 +2860,7 @@ mod tests {
         let dialogs = [
             project_dialog(&current, &settings),
             design_basis_dialog(&current, &settings),
+            dry_dialog(&current, &settings),
         ];
         let ids: Vec<&str> = dialogs
             .iter()
@@ -2645,7 +2879,13 @@ mod tests {
             "hazard_class",
             "pipe_standard",
             "dry_accelerator",
-            "dry_air_pressure_bar",
+            "dry_valve",
+            "dry_air_auto",
+            "dry_air_gauge_bar",
+            "dry_accelerator_method",
+            "dry_accelerator_time_s",
+            "dry_accelerator_drop_bar",
+            "dry_accelerator_delay_s",
             "c_value_default",
             "friction_method",
             "default_roughness_mm",
@@ -2783,6 +3023,7 @@ mod tests {
         assert_host_renderable(&project_extras_dialog(&current, &settings));
         assert_host_renderable(&cover_dialog_with(&current, &settings, &[]));
         assert_host_renderable(&design_basis_dialog(&current, &settings));
+        assert_host_renderable(&dry_dialog(&current, &settings));
     }
 
     #[test]

@@ -1205,6 +1205,35 @@ impl InteractiveCommand for IsoSprinklerCommand {
         )
     }
 
+    /// A new hose model fills the length list at once (the drop fields keep their values).
+    fn on_dialog_action(
+        &mut self,
+        event: ocs_plugin_api::dialog::DialogEvent,
+    ) -> ocs_plugin_api::dialog::DialogActionResponse {
+        use ocs_plugin_api::dialog::DialogActionResponse;
+        let Some(next) = crate::draw::symbols::sprinkler_dialog_event(&event, &self.params) else {
+            return DialogActionResponse::None;
+        };
+        let units = crate::units::current();
+        self.params = next;
+        if let Some(drop_m) = number_si(&event.current_values, "drop", units, Quantity::Length)
+            .filter(|drop_m| drop_m.is_finite())
+        {
+            self.drop_m = drop_m;
+        }
+        if let Some(drop_dn_mm) =
+            crate::dialog_values::dn_value(&event.current_values, "drop_dn", units)
+                .filter(|dn| *dn > 0)
+        {
+            self.drop_dn_mm = drop_dn_mm;
+        }
+        self.error = None;
+        match self.modal_dialog() {
+            Some(dialog) => DialogActionResponse::ReplaceDialog(Box::new(dialog)),
+            None => DialogActionResponse::None,
+        }
+    }
+
     fn on_dialog_response(&mut self, response: DialogResponse) -> CommandStep {
         let units = crate::units::current();
         match response {
@@ -1229,11 +1258,12 @@ impl InteractiveCommand for IsoSprinklerCommand {
                     self.dialog_pending = true;
                     return CommandStep::NeedPoint;
                 }
+                // A hose model without a length: show the dialog again with its lengths.
+                self.error = crate::draw::symbols::flex_length_missing(&params);
+                self.dialog_pending = self.error.is_some();
                 self.params = params;
                 self.drop_m = drop_m;
                 self.drop_dn_mm = drop_dn_mm;
-                self.error = None;
-                self.dialog_pending = false;
                 CommandStep::NeedPoint
             }
         }
@@ -1795,6 +1825,48 @@ pub fn apply_sprinkler_drop(
 mod tests {
     use super::*;
     use std::collections::HashMap;
+
+    #[test]
+    fn the_sprinkler_command_shows_a_hose_models_lengths_when_it_is_picked() {
+        use ocs_plugin_api::dialog::{DialogActionResponse, DialogEvent};
+        let model = &spri_catalog::flex_hoses::flex_hoses()[0];
+        let mut command = IsoSprinklerCommand::new(SprinklerParams::default());
+        let mut values = HashMap::new();
+        values.insert("flex".to_string(), choice(1));
+        values.insert("flex_len".to_string(), choice(0));
+        values.insert("drop".to_string(), DialogValue::Number(0.3));
+        let response = command.on_dialog_action(DialogEvent {
+            control_id: "flex".to_string(),
+            action: "change".to_string(),
+            value: Some(choice(1)),
+            current_values: values,
+        });
+        let DialogActionResponse::ReplaceDialog(dialog) = response else {
+            panic!("expected the dialog with the lengths");
+        };
+        let lengths = dialog
+            .rows
+            .iter()
+            .flat_map(|row| row.controls.iter())
+            .find_map(|control| match control {
+                DialogControl::Choice { id, options, .. } if id == "flex_len" => {
+                    Some(options.clone())
+                }
+                _ => None,
+            })
+            .expect("length list");
+        assert_eq!(lengths.len(), model.lengths.len());
+        assert!(
+            (command.drop_m - 0.3).abs() < 1e-9,
+            "the drop typed so far stays"
+        );
+        // OK with a model but no length (an old dialog) asks again instead of placing.
+        let mut submitted = HashMap::new();
+        submitted.insert("flex".to_string(), choice(2));
+        let mut fresh = IsoSprinklerCommand::new(SprinklerParams::default());
+        fresh.on_dialog_response(DialogResponse::Submitted(submitted));
+        assert!(fresh.modal_dialog().is_some());
+    }
 
     fn choice(index: usize) -> DialogValue {
         DialogValue::Choice {

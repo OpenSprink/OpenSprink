@@ -865,6 +865,76 @@ pub fn build_tree() -> BuildResult<HeadlessHost> {
     finish(host)
 }
 
+/// Dry pipe system for the water delivery time (`SPRI_DELIVERY`), NFPA 13
+/// ordinary hazard group 2.
+///
+/// Supply 5.0 bar at the origin; DN100 riser to 4.5 m with the dry pipe valve
+/// at 1.2 m; DN100 main 30 m long; six branch lines each side (x = 5 … 30 m),
+/// DN32 for the first 6 m and DN25 for the last 6 m, four K80 sprinklers per
+/// line at 3 m (48 sprinklers). Design area 1: the twelve sprinklers of the
+/// three farthest lines on the +y side. Project data: NFPA 13, dry, OH2,
+/// 8.1 mm/min over 139 m² (0.20 gpm/ft² over 1500 ft²).
+pub fn build_dry() -> BuildResult<HeadlessHost> {
+    let mut host = HeadlessHost::new();
+    ensure_setup(&mut host)?;
+    let z = 4.5;
+
+    pipe(&mut host, "F", 100, &[[0.0, 0.0, 0.0], [0.0, 0.0, z]])?;
+    pipe(&mut host, "H", 100, &[[0.0, 0.0, z], [30.0, 0.0, z]])?;
+    let mut sprinklers = Vec::new();
+    for x in [5.0, 10.0, 15.0, 20.0, 25.0, 30.0] {
+        for side in [1.0, -1.0] {
+            pipe(&mut host, "R", 32, &[[x, 0.0, z], [x, 6.0 * side, z]])?;
+            pipe(
+                &mut host,
+                "R",
+                25,
+                &[[x, 6.0 * side, z], [x, 12.0 * side, z]],
+            )?;
+            for y in [3.0, 6.0, 9.0, 12.0] {
+                sprinklers.push([x, y * side, z]);
+            }
+        }
+    }
+    sprinklers_at(&mut host, &sprinklers)?;
+    dispatch(
+        &mut host,
+        &format!(
+            "SPRI_VALVE_APPLY dry|0|1||{}",
+            format_point([0.0, 0.0, 1.2])
+        ),
+    )?;
+    supply(&mut host, 5.0, [0.0, 0.0, 0.0])?;
+    seed_supply_project(&mut host, "demo dry", 5.0)?;
+
+    let area: Vec<_> = sprinklers
+        .iter()
+        .filter(|point| point[0] >= 20.0 && point[1] > 0.0)
+        .map(|point| sprinkler_handle_at(&host, *point))
+        .collect::<Option<Vec<_>>>()
+        .ok_or_else(|| "dry: remote sprinkler handle missing".to_string())?;
+    design_area(&mut host, "1", &area)?;
+
+    let mut project = persist::load_project(&host)
+        .map_err(|error| error.to_string())?
+        .ok_or_else(|| "dry: project record missing".to_string())?;
+    project.header.hazard_class = "OH2".to_string();
+    project.header.design_density_mm_min = 8.1;
+    project.header.design_area_m2 = 139.0;
+    let settings = spri_ocs::setup::dialog::PluginSettings {
+        standard: spri_ocs::setup::dialog::Standard::Nfpa,
+        system: spri_ocs::setup::dialog::SystemType::Dry,
+        ..Default::default()
+    };
+    project.legacy.insert(
+        spri_ocs::setup::SETTINGS_KEY.to_string(),
+        serde_json::to_value(settings).map_err(|error| error.to_string())?,
+    );
+    persist::save_project(&mut host, &project).map_err(|error| error.to_string())?;
+
+    finish(host)
+}
+
 /// Grid system (Gitter): two DN65 cross mains 12 m apart, five DN32 branch
 /// lines, four sprinklers per branch, supply at one cross-main end.
 pub fn build_grid() -> BuildResult<HeadlessHost> {

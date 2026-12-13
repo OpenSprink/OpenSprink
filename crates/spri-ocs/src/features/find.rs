@@ -1,19 +1,18 @@
-//! Number search with zoom (`ksuchen`).
+//! Number search (`ksuchen`).
 //!
 //! The prompt is `Knoten-, Rohr- oder Strangrohrnummer eingeben:`;
-//! a hit is selected and a ±0.5 m window around it is zoomed. The search reads
+//! every hit is selected (a node with all it connects); nothing is zoomed. The search reads
 //! the gathered model (the one drawing → model path, [`crate::calc::gather`])
 //! and never re-numbers anything.
 
 use crate::i18n::{t, tf};
-use ocs_plugin_api::host::{CommandRequest, Handle, HostApi};
+use ocs_plugin_api::host::{
+    CommandStep, Handle, HostApi, InteractiveCommand, InteractiveInputKind,
+};
 use spri_geom::EntityMap;
 use spri_model::Project;
 
 use crate::features::{Feature, Group, Tool};
-
-/// Half-width of the zoom window around a found element, metres.
-pub const ZOOM_HALF_WIDTH_M: f64 = 0.5;
 
 /// The feature registration consumed by [`crate::features::FEATURES`].
 pub static FEATURE: Feature = Feature {
@@ -38,6 +37,10 @@ pub enum FoundKind {
     Pipe,
     /// A sprinkler/hydrant (`S7`).
     Emitter,
+    /// A valve.
+    Valve,
+    /// A water supply (`E0`, `Z1`).
+    Supply,
 }
 
 impl FoundKind {
@@ -46,6 +49,8 @@ impl FoundKind {
             Self::Node => t("find.node"),
             Self::Pipe => t("find.pipe"),
             Self::Emitter => t("find.emitter"),
+            Self::Valve => t("find.valve"),
+            Self::Supply => t("find.supply"),
         }
     }
 }
@@ -57,24 +62,58 @@ pub struct Found {
     pub kind: FoundKind,
     /// Presentation number (or label) as searched.
     pub number: String,
-    /// World point (metres) used for the zoom window.
+    /// World point (metres), listed with the hit.
     pub point: [f64; 3],
     /// CAD entity handles to select.
     pub handles: Vec<u64>,
 }
 
-/// Dispatch `SPRI_FIND <number>`.
+/// Hits listed in the command history at most; the rest are still selected.
+const MAX_LISTED: usize = 12;
+
+/// Dispatch `SPRI_FIND <number>`; without a number (the ribbon button) ask for one.
 pub fn dispatch(host: &mut dyn HostApi, cmd: &str) -> bool {
     let mut parts = cmd.split_whitespace();
     if parts.next() != Some("SPRI_FIND") {
         return false;
     }
     let query = parts.collect::<Vec<_>>().join(" ");
-    run(host, &query);
+    if query.trim().is_empty() {
+        crate::interactive::start(host, Box::new(FindPrompt));
+    } else {
+        run(host, &query);
+    }
     true
 }
 
-/// Search and zoom; no hit is not an error.
+/// The number prompt of the ribbon button: one line of text, Enter on an empty line ends.
+pub struct FindPrompt;
+
+impl InteractiveCommand for FindPrompt {
+    fn prompt(&self) -> String {
+        t("find.prompt").to_string()
+    }
+
+    fn input_kind(&self) -> InteractiveInputKind {
+        InteractiveInputKind::FreeText
+    }
+
+    fn on_point(&mut self, _pt: [f64; 3]) -> CommandStep {
+        CommandStep::NeedPoint
+    }
+
+    fn on_text_input(&mut self, text: &str) -> CommandStep {
+        let text = text.trim();
+        if text.is_empty() {
+            return CommandStep::Cancel;
+        }
+        crate::command_line::dispatch(format!("SPRI_FIND {text}"))
+    }
+}
+
+/// Search and select; no hit is not an error. Nothing is zoomed: a bare
+/// number hits several kinds at once, and a window around all of them landed
+/// on an unrelated spot (reported Dec 2026). A node selects what it connects.
 pub fn run(host: &mut dyn HostApi, query: &str) {
     if query.trim().is_empty() {
         host.push_info(t("find.usage"));
@@ -87,122 +126,228 @@ pub fn run(host: &mut dyn HostApi, query: &str) {
             return;
         }
     };
-    let Some(found) = find(&gathered.project, &gathered.entity_map, query) else {
+    let hits = find_all(&gathered.project, &gathered.entity_map, query);
+    if hits.is_empty() {
         host.push_info(&tf("find.not_found", &[("number", &query)]));
         return;
-    };
-    let handles: Vec<Handle> = found.handles.iter().map(|h| Handle::new(*h)).collect();
+    }
+    let mut raw: Vec<u64> = hits
+        .iter()
+        .flat_map(|hit| hit.handles.iter().copied())
+        .collect();
+    raw.sort_unstable();
+    raw.dedup();
+    let handles: Vec<Handle> = raw.into_iter().map(Handle::new).collect();
     if let Err(error) = host.set_selection(&handles) {
         host.push_info(&tf("find.cannot_select", &[("error", &error)]));
     }
+    for found in hits.iter().take(MAX_LISTED) {
+        host.push_info(&tf(
+            "find.found",
+            &[
+                ("kind", &found.kind.label()),
+                ("number", &found.number),
+                ("x", &format!("{:.2}", found.point[0])),
+                ("y", &format!("{:.2}", found.point[1])),
+            ],
+        ));
+    }
+    if hits.len() > MAX_LISTED {
+        host.push_info(&tf(
+            "find.more",
+            &[("count", &(hits.len() - MAX_LISTED).to_string())],
+        ));
+    }
     host.push_info(&tf(
-        "find.found",
-        &[
-            ("kind", &found.kind.label()),
-            ("number", &found.number),
-            ("x", &format!("{:.2}", found.point[0])),
-            ("y", &format!("{:.2}", found.point[1])),
-        ],
+        "find.selected",
+        &[("count", &handles.len().to_string())],
     ));
-    let (min, max) = zoom_window(found.point);
-    // The model is in metres; the zoom window is in drawing units.
-    let upm = crate::drawing_units::units_per_metre(host);
-    let (min, max) = ([min[0] * upm, min[1] * upm], [max[0] * upm, max[1] * upm]);
-    let line = format!(
-        "ZOOM W {:.3},{:.3} {:.3},{:.3}",
-        min[0], min[1], max[0], max[1]
-    );
-    match host.run_command(CommandRequest::RunQuiet { line }) {
-        Ok(_) => host.push_info(&tf("find.zoomed", &[("number", &found.number)])),
-        Err(error) => host.push_info(&tf("find.no_zoom", &[("error", &error)])),
-    }
 }
 
-/// The ±0.5 m zoom window around `point` (XY only).
-pub fn zoom_window(point: [f64; 3]) -> ([f64; 2], [f64; 2]) {
-    (
-        [point[0] - ZOOM_HALF_WIDTH_M, point[1] - ZOOM_HALF_WIDTH_M],
-        [point[0] + ZOOM_HALF_WIDTH_M, point[1] + ZOOM_HALF_WIDTH_M],
-    )
-}
-
-/// Find the first element whose presentation number matches `query`.
-///
-/// Accepted forms: node number (`N12`), pipe number (`R12`, `V3`) and the
-/// legacy `type + number - sub` form (`R12-1`); `.` and `/` in stored pipe
-/// numbers are treated like `-`.
+/// The first element whose number matches `query` (see [`find_all`]).
 pub fn find(project: &Project, entity_map: &EntityMap, query: &str) -> Option<Found> {
+    find_all(project, entity_map, query).into_iter().next()
+}
+
+/// Every element whose presentation number or label matches `query`.
+///
+/// Accepted forms: the full number (`N12`, `R12`, `S7`, `V3`), the legacy
+/// `type + number - sub` form (`R12-1`), and the bare number (`12`), which
+/// matches every kind with that number. `.` and `/` in stored numbers are
+/// treated like `-`. Order: pipes, sprinklers, valves, supplies, nodes.
+pub fn find_all(project: &Project, entity_map: &EntityMap, query: &str) -> Vec<Found> {
     let wanted = normalise(query);
+    let mut hits = Vec::new();
     if wanted.is_empty() {
-        return None;
+        return hits;
     }
+    let position = |node: &spri_model::NodeId| {
+        project
+            .network
+            .nodes
+            .get(node)
+            .and_then(|node| node.position)
+    };
     for pipe in project.network.pipes.values() {
-        if pipe_matches(pipe, &wanted) {
-            let point = project
-                .network
-                .nodes
-                .get(&pipe.from)
-                .and_then(|node| node.position)?;
-            let mut handles = Vec::new();
-            if let Some(handle) = entity_map.pipe_entity.get(&pipe.id) {
-                handles.push(*handle);
-            }
-            return Some(Found {
-                kind: FoundKind::Pipe,
-                number: pipe.number.clone(),
-                point,
-                handles,
-            });
+        if !pipe_matches(pipe, &wanted) {
+            continue;
         }
+        let Some(point) = position(&pipe.from) else {
+            continue;
+        };
+        hits.push(Found {
+            kind: FoundKind::Pipe,
+            number: pipe.number.clone(),
+            point,
+            handles: entity_map
+                .pipe_entity
+                .get(&pipe.id)
+                .copied()
+                .into_iter()
+                .collect(),
+        });
     }
     for emitter in project.network.emitters.values() {
-        if normalise(&emitter.number) == wanted || normalise(&emitter.label) == wanted {
-            let point = project
-                .network
-                .nodes
-                .get(&emitter.node)
-                .and_then(|node| node.position)?;
-            let mut handles = Vec::new();
-            if let Some(handle) = entity_map.emitter_entity.get(&emitter.id) {
-                handles.push(*handle);
-            }
-            return Some(Found {
-                kind: FoundKind::Emitter,
-                number: if emitter.number.is_empty() {
-                    emitter.label.clone()
-                } else {
-                    emitter.number.clone()
-                },
-                point,
-                handles,
-            });
+        if !(matches(&emitter.number, &wanted) || matches(&emitter.label, &wanted)) {
+            continue;
         }
+        let Some(point) = position(&emitter.node) else {
+            continue;
+        };
+        hits.push(Found {
+            kind: FoundKind::Emitter,
+            number: shown_number(&emitter.number, &emitter.label),
+            point,
+            handles: entity_map
+                .emitter_entity
+                .get(&emitter.id)
+                .copied()
+                .into_iter()
+                .collect(),
+        });
+    }
+    for valve in project.network.valves.values() {
+        if !(matches(&valve.number, &wanted) || matches(&valve.label, &wanted)) {
+            continue;
+        }
+        let Some(point) = valve
+            .from
+            .as_ref()
+            .and_then(position)
+            .or_else(|| valve.to.as_ref().and_then(position))
+        else {
+            continue;
+        };
+        hits.push(Found {
+            kind: FoundKind::Valve,
+            number: shown_number(&valve.number, &valve.label),
+            point,
+            handles: entity_map
+                .valve_entity
+                .get(&valve.id)
+                .copied()
+                .into_iter()
+                .collect(),
+        });
+    }
+    for supply in project.network.supplies.values() {
+        if !(matches(&supply.number, &wanted) || matches(&supply.label, &wanted)) {
+            continue;
+        }
+        let Some(point) = position(&supply.node) else {
+            continue;
+        };
+        hits.push(Found {
+            kind: FoundKind::Supply,
+            number: shown_number(&supply.number, &supply.label),
+            point,
+            handles: entity_map
+                .supply_entity
+                .get(&supply.id)
+                .copied()
+                .into_iter()
+                .collect(),
+        });
     }
     for node in project.network.nodes.values() {
-        if normalise(&node.number) == wanted {
-            let point = node.position?;
-            return Some(Found {
-                kind: FoundKind::Node,
-                number: node.number.clone(),
-                point,
-                handles: entity_map
-                    .node_entities
-                    .get(&node.id)
-                    .cloned()
-                    .unwrap_or_default(),
-            });
+        if !matches(&node.number, &wanted) {
+            continue;
+        }
+        let Some(point) = node.position else { continue };
+        hits.push(Found {
+            kind: FoundKind::Node,
+            number: node.number.clone(),
+            point,
+            handles: connected_handles(project, entity_map, &node.id),
+        });
+    }
+    hits
+}
+
+/// The node's own entities plus every pipe, sprinkler, valve and supply on it.
+/// A node is mostly only a pipe end, so selecting its own entities alone
+/// often selected nothing.
+pub fn connected_handles(
+    project: &Project,
+    entity_map: &EntityMap,
+    node: &spri_model::NodeId,
+) -> Vec<u64> {
+    let network = &project.network;
+    let mut handles: Vec<u64> = entity_map
+        .node_entities
+        .get(node)
+        .cloned()
+        .unwrap_or_default();
+    for pipe in network.pipes.values() {
+        if &pipe.from == node || &pipe.to == node {
+            handles.extend(entity_map.pipe_entity.get(&pipe.id));
         }
     }
-    None
+    for emitter in network.emitters.values().filter(|e| &e.node == node) {
+        handles.extend(entity_map.emitter_entity.get(&emitter.id));
+    }
+    for valve in network.valves.values() {
+        if valve.from.as_ref() == Some(node) || valve.to.as_ref() == Some(node) {
+            handles.extend(entity_map.valve_entity.get(&valve.id));
+        }
+    }
+    for supply in network.supplies.values().filter(|s| &s.node == node) {
+        handles.extend(entity_map.supply_entity.get(&supply.id));
+    }
+    handles.sort_unstable();
+    handles.dedup();
+    handles
+}
+
+fn shown_number(number: &str, label: &str) -> String {
+    if number.trim().is_empty() {
+        label.to_string()
+    } else {
+        number.to_string()
+    }
+}
+
+/// `stored` matches `wanted` (already normalised) as written, or, when `wanted` starts
+/// with a digit, without the stored number's letter prefix (`12` finds `N12`, `S12`).
+fn matches(stored: &str, wanted: &str) -> bool {
+    let stored = normalise(stored);
+    if stored.is_empty() {
+        return false;
+    }
+    if stored == wanted {
+        return true;
+    }
+    wanted.starts_with(|c: char| c.is_ascii_digit())
+        && stored.trim_start_matches(|c: char| c.is_ascii_alphabetic()) == wanted
 }
 
 fn pipe_matches(pipe: &spri_model::Pipe, wanted: &str) -> bool {
-    let number = normalise(&pipe.number);
-    if number == wanted || normalise(&pipe.label) == wanted {
+    if matches(&pipe.number, wanted) || matches(&pipe.label, wanted) {
         return true;
     }
     if !pipe.sub_number.trim().is_empty() {
-        return format!("{number}-{}", normalise(&pipe.sub_number)) == wanted;
+        let full = format!("{}-{}", pipe.number, pipe.sub_number);
+        return matches(&full, wanted);
     }
     false
 }
@@ -250,13 +395,50 @@ mod tests {
     }
 
     #[test]
-    fn finds_node_numbers_and_builds_the_half_metre_window() {
+    fn a_node_selects_everything_connected_to_it() {
         let project = project_with_numbered_pipe();
-        let map = EntityMap::default();
+        let pipe = *project.network.pipes.keys().next().expect("pipe");
+        let n13 = project
+            .network
+            .nodes
+            .values()
+            .find(|n| n.number == "N13")
+            .expect("N13")
+            .id;
+        let mut map = EntityMap::default();
+        // A split LINE: the node is not one of its drawn ends.
+        map.pipe_entity.insert(pipe, 0x2A);
         let node = find(&project, &map, "N13").expect("node");
         assert_eq!(node.kind, FoundKind::Node);
-        let (min, max) = zoom_window(node.point);
-        assert_eq!(min, [8.5, 1.5]);
-        assert_eq!(max, [9.5, 2.5]);
+        assert_eq!(node.handles, [0x2A]);
+        map.node_entities.insert(n13, vec![0x2A, 0x30]);
+        assert_eq!(
+            find(&project, &map, "N13").expect("node").handles,
+            [0x2A, 0x30]
+        );
+    }
+
+    #[test]
+    fn a_bare_number_finds_every_kind_with_that_number() {
+        let project = project_with_numbered_pipe();
+        let map = EntityMap::default();
+        let hits = find_all(&project, &map, "12");
+        let kinds: Vec<_> = hits.iter().map(|hit| hit.kind).collect();
+        assert_eq!(kinds, [FoundKind::Pipe, FoundKind::Node]);
+        assert_eq!(find_all(&project, &map, "12-1").len(), 1);
+        assert!(find_all(&project, &map, "N99").is_empty());
+    }
+
+    #[test]
+    fn the_ribbon_button_asks_for_the_number() {
+        let mut prompt = FindPrompt;
+        assert_eq!(prompt.input_kind(), InteractiveInputKind::FreeText);
+        assert!(matches!(prompt.on_text_input("  "), CommandStep::Cancel));
+        match prompt.on_text_input("r12-1") {
+            CommandStep::Dispatch(line) => {
+                assert_eq!(crate::command_line::decode(&line), "SPRI_FIND r12-1");
+            }
+            _ => panic!("expected a dispatch"),
+        }
     }
 }

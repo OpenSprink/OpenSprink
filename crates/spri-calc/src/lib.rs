@@ -22,6 +22,7 @@
 #![forbid(unsafe_code)]
 
 pub mod compare;
+pub mod delivery;
 pub mod engine;
 pub mod error;
 pub mod options;

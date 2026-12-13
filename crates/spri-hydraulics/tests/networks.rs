@@ -766,3 +766,129 @@ fn bench_2000_node_grid() {
     assert!(sol.converged, "residuals = {:?}", sol.residuals);
     assert!(elapsed.as_secs() < 60, "too slow: {elapsed:?}");
 }
+
+/// Two tank + pump supplies in parallel with a published hump curve (head rising to a peak
+/// before it falls), feeding one small design area. Extending the curve's rising first stretch
+/// below zero flow let one pump drive thousands of l/min backwards through the other, and the
+/// solver never converged on that state (a real drawing, Dec 2026; curve from the same KSB
+/// Etanorm data sheet, no project data). A fire pump's discharge check valve stops reverse
+/// flow: the solution has no pump running backwards.
+#[test]
+fn parallel_hump_curve_pumps_never_run_backwards() {
+    let curve = PumpCurve::new(vec![
+        (1.0, 8.44),
+        (717.75, 8.67),
+        (1798.45, 8.79),
+        (3300.45, 8.64),
+        (5449.98, 7.87),
+        (6909.17, 7.0),
+        (8798.2, 5.52),
+    ])
+    .expect("hump curve");
+    let pump = |from, to| HydLink {
+        from,
+        to,
+        law: LinkLaw::Pump {
+            curve: curve.clone(),
+        },
+    };
+    for demand in [300.0, 2000.0, 6000.0] {
+        let net = HydNetwork {
+            emitters: Vec::new(),
+            nodes: vec![
+                supply(0.0, 0.0),       // 0: tank A
+                supply(0.0, 0.0),       // 1: tank B
+                junction(0.0, 0.0),     // 2: pump A discharge
+                junction(0.0, 0.0),     // 3: pump B discharge
+                junction(0.0, 0.0),     // 4: header
+                junction(12.0, demand), // 5: design area, 12 m up
+            ],
+            links: vec![
+                pump(0, 2),
+                pump(1, 3),
+                hw_pipe(2, 4, 8.0, 0.1325, 120.0),
+                hw_pipe(3, 4, 25.0, 0.1325, 120.0),
+                hw_pipe(4, 5, 120.0, 0.1071, 120.0),
+            ],
+        };
+        let sol = solve(&net, &opts()).expect("solve");
+        assert!(
+            sol.converged,
+            "demand {demand}: not converged in {} iterations",
+            sol.iterations
+        );
+        let qa = sol.link_flow_m3s[0] * 60_000.0;
+        let qb = sol.link_flow_m3s[1] * 60_000.0;
+        assert!(
+            qa > -0.01 && qb > -0.01,
+            "demand {demand}: pump flows {qa}, {qb} l/min"
+        );
+        assert_relative_eq!(qa + qb, demand, max_relative = 1e-6);
+    }
+}
+
+/// The same two parallel tank + pump supplies with a check valve on each discharge, as a
+/// designer draws them: must solve like the pumps alone (the valves are lossless here).
+#[test]
+fn parallel_pumps_with_discharge_check_valves_solve() {
+    let curve = PumpCurve::new(vec![
+        (1.0, 8.44),
+        (717.75, 8.67),
+        (1798.45, 8.79),
+        (3300.45, 8.64),
+        (5449.98, 7.87),
+        (6909.17, 7.0),
+        (8798.2, 5.52),
+    ])
+    .expect("hump curve");
+    let pump = |from, to| HydLink {
+        from,
+        to,
+        law: LinkLaw::Pump {
+            curve: curve.clone(),
+        },
+    };
+    let check = |from, to| HydLink {
+        from,
+        to,
+        law: LinkLaw::CheckValve,
+    };
+    for demand in [300.0, 2000.0, 6000.0] {
+        let net = HydNetwork {
+            emitters: Vec::new(),
+            nodes: vec![
+                supply(0.0, 0.0),
+                supply(0.0, 0.0),
+                junction(0.0, 0.0), // 2: pump A discharge
+                junction(0.0, 0.0), // 3: pump B discharge
+                junction(0.0, 0.0), // 4: after check A
+                junction(0.0, 0.0), // 5: after check B
+                junction(0.0, 0.0), // 6: header
+                junction(12.0, demand),
+            ],
+            links: vec![
+                pump(0, 2),
+                pump(1, 3),
+                check(2, 4),
+                check(3, 5),
+                hw_pipe(4, 6, 8.0, 0.1325, 120.0),
+                hw_pipe(5, 6, 25.0, 0.1325, 120.0),
+                hw_pipe(6, 7, 120.0, 0.1071, 120.0),
+            ],
+        };
+        let sol = solve(&net, &opts());
+        match sol {
+            Ok(sol) => {
+                let qa = sol.link_flow_m3s[0] * 60_000.0;
+                let qb = sol.link_flow_m3s[1] * 60_000.0;
+                assert!(
+                    sol.converged,
+                    "demand {demand}: not converged in {} iterations; flows {qa}, {qb}",
+                    sol.iterations
+                );
+                assert_relative_eq!(qa + qb, demand, max_relative = 1e-6);
+            }
+            Err(error) => panic!("demand {demand}: {error}"),
+        }
+    }
+}

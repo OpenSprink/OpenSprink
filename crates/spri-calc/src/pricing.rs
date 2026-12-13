@@ -617,8 +617,13 @@ pub(crate) fn plan_valves(
 
         if valve.kind == ValveKind::Check {
             let upstream_pipe = inline_check_upstream(network, node, first, second, &supply_nodes)
-                .map_err(|()| CalcError::CheckValveInLoop {
-                    valve: valve.number.clone(),
+                .map_err(|reason| match reason {
+                    DirectionError::Loop => CalcError::CheckValveInLoop {
+                        valve: valve.number.clone(),
+                    },
+                    DirectionError::Ambiguous => CalcError::CheckValveDirection {
+                        valve: valve.number.clone(),
+                    },
                 })?;
             let downstream_pipe = if upstream_pipe == first.id {
                 second.id
@@ -779,7 +784,7 @@ pub(crate) fn plan_pumps(
         two.sort_by_key(|pipe| pipe.id);
         let (first, second) = (two[0], two[1]);
         let upstream_pipe = inline_check_upstream(network, node, first, second, &supply_nodes)
-            .map_err(|()| {
+            .map_err(|_| {
                 CalcError::InvalidNetwork(format!(
                     "pump '{}': the direction away from the supply is ambiguous \
                      (pump-not-inline)",
@@ -984,23 +989,34 @@ fn side_has_supply(
     false
 }
 
-/// Direction of an inline check valve: the upstream pipe is the one whose
+/// Why an inline element's direction cannot be decided.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum DirectionError {
+    /// Its two sides are still connected through other pipes.
+    Loop,
+    /// Both sides (or neither) lead to a water supply and no rule tells them apart.
+    Ambiguous,
+}
+
+/// Direction of an inline check valve (or pump): the upstream pipe is the one whose
 /// other endpoint is on the supply side of `node`.
 ///
-/// Err(()) when the two neighbours are still connected through another path
-/// (a loop) or when both/neither side has a supply — the direction is then
-/// ambiguous and [`CalcError::CheckValveInLoop`] is reported.
+/// When both sides lead to a supply (two tank + pump trains feeding one network), two
+/// tie-breaks follow: the side whose supply is reached without passing another pump (a valve
+/// between a pump and its own tank), then the side without sprinklers or hydrants (a
+/// discharge check valve: its pump train feeds the system on the other side; a real drawing
+/// was refused with "check-valve-in-loop" there, Dec 2026).
 fn inline_check_upstream(
     network: &Network,
     node: NodeId,
     first: &Pipe,
     second: &Pipe,
     supply_nodes: &std::collections::BTreeSet<NodeId>,
-) -> Result<PipeId, ()> {
-    let first_other = other_end(first, node).ok_or(())?;
-    let second_other = other_end(second, node).ok_or(())?;
+) -> Result<PipeId, DirectionError> {
+    let first_other = other_end(first, node).ok_or(DirectionError::Ambiguous)?;
+    let second_other = other_end(second, node).ok_or(DirectionError::Ambiguous)?;
     if path_exists(network, first_other, second_other, Some(node)) {
-        return Err(()); // loop: no unique direction
+        return Err(DirectionError::Loop);
     }
     let blocked = std::collections::BTreeSet::from([node]);
     let first_has_supply = side_has_supply(network, first_other, &blocked, supply_nodes);
@@ -1012,8 +1028,8 @@ fn inline_check_upstream(
             // Parallel trains (supply + pump twice, joined downstream): each element's own
             // supply is the one reached without passing another pump (two tanks, two pumps,
             // one network).
-            let mut blocked = blocked;
-            blocked.extend(
+            let mut pumps_blocked = blocked.clone();
+            pumps_blocked.extend(
                 network
                     .pumps
                     .values()
@@ -1021,15 +1037,30 @@ fn inline_check_upstream(
                     .filter(|pump_node| *pump_node != node),
             );
             match (
-                side_has_supply(network, first_other, &blocked, supply_nodes),
-                side_has_supply(network, second_other, &blocked, supply_nodes),
+                side_has_supply(network, first_other, &pumps_blocked, supply_nodes),
+                side_has_supply(network, second_other, &pumps_blocked, supply_nodes),
             ) {
-                (true, false) => Ok(first.id),
-                (false, true) => Ok(second.id),
-                _ => Err(()),
+                (true, false) => return Ok(first.id),
+                (false, true) => return Ok(second.id),
+                _ => {}
+            }
+            // Water flows from a supply train to the sprinklers: the side without any
+            // outlet is the upstream one.
+            let outlets: std::collections::BTreeSet<NodeId> = network
+                .emitters
+                .values()
+                .map(|emitter| emitter.node)
+                .collect();
+            match (
+                side_has_supply(network, first_other, &blocked, &outlets),
+                side_has_supply(network, second_other, &blocked, &outlets),
+            ) {
+                (false, true) => Ok(first.id),
+                (true, false) => Ok(second.id),
+                _ => Err(DirectionError::Ambiguous),
             }
         }
-        (false, false) => Err(()),
+        (false, false) => Err(DirectionError::Ambiguous),
     }
 }
 
