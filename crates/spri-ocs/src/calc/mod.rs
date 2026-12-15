@@ -2321,12 +2321,17 @@ fn format_issue(issue: &TopoIssue) -> String {
     let handles = if issue.entities.is_empty() {
         "-".to_string()
     } else {
-        issue
+        // A disconnected part carries all its entities; list a few.
+        let mut shown: Vec<String> = issue
             .entities
             .iter()
+            .take(6)
             .map(|handle| handle.to_string())
-            .collect::<Vec<_>>()
-            .join(",")
+            .collect();
+        if issue.entities.len() > 6 {
+            shown.push(format!("… ({} in all)", issue.entities.len()));
+        }
+        shown.join(",")
     };
     let point = issue
         .point

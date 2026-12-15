@@ -145,6 +145,11 @@ pub struct TopoIssue {
     pub point: Option<[f64; 3]>,
     /// Human-readable message (English, with the German catalogue phrase).
     pub message: String,
+    /// `SPRI-E-TOP-004`: the closest pair of points between the unsupplied part
+    /// (first) and the supplied network (second), metres: where the two most
+    /// likely should meet.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gap: Option<([f64; 3], [f64; 3])>,
 }
 
 impl TopoIssue {
@@ -161,6 +166,7 @@ impl TopoIssue {
             entities,
             point,
             message: message.into(),
+            gap: None,
         }
     }
 

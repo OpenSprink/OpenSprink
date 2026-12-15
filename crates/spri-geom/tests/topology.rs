@@ -188,6 +188,17 @@ fn disconnected_component_is_reported() {
     assert_eq!(result.network.emitters.len(), 2);
     assert_eq!(issues_with(&result, TopoCode::NoSupply), 0);
     assert_eq!(issues_with(&result, TopoCode::ComponentNotConnected), 1);
+    // The whole unsupplied part is named (pipe 2 and sprinkler 12), with the
+    // closest point to the supplied piping: where the two should meet.
+    let part = result
+        .issues
+        .iter()
+        .find(|issue| issue.code == TopoCode::ComponentNotConnected)
+        .unwrap();
+    let mut entities = part.entities.clone();
+    entities.sort_unstable();
+    assert_eq!(entities, [2, 12]);
+    assert_eq!(part.gap, Some(([10.0, 0.0, 0.0], [1.0, 0.0, 0.0])));
     // The open end at (10,0,0) is a dead end; the two sprinklers end their pipes normally.
     assert_eq!(issues_with(&result, TopoCode::DeadEndPipe), 1);
 }

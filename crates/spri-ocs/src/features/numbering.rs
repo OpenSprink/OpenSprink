@@ -722,7 +722,9 @@ fn restore_split_bases(
         .iter()
         .map(|item| (item.handle.value(), item))
         .collect();
-    let mut groups: BTreeMap<(char, u32), Vec<(PipeId, u32)>> = BTreeMap::new();
+    // (pipe, preferred sub-number, not the stamp's own pipe) per run base.
+    type Candidates = Vec<(PipeId, u32, bool)>;
+    let mut groups: BTreeMap<(char, u32), Candidates> = BTreeMap::new();
     for (id, raw) in &entity_map.pipe_entity {
         if stored.pipes.contains_key(id) {
             // An existing element: its stored number is authoritative, a
@@ -754,7 +756,7 @@ fn restore_split_bases(
         groups
             .entry((prefix, stored_base))
             .or_default()
-            .push((*id, sub));
+            .push((*id, sub, stamp.id != *id));
     }
 
     for ((prefix, base), mut candidates) in groups {
@@ -762,7 +764,7 @@ fn restore_split_bases(
             .network
             .pipes
             .values()
-            .filter(|pipe| !candidates.iter().any(|(id, _)| *id == pipe.id))
+            .filter(|pipe| !candidates.iter().any(|(id, _, _)| *id == pipe.id))
             .filter_map(|pipe| {
                 let (found_prefix, found_base) = spri_geom::numbering::base_of(&pipe.number)?;
                 if found_prefix == prefix && found_base == base {
@@ -772,8 +774,12 @@ fn restore_split_bases(
                 }
             })
             .collect();
-        candidates.sort_by_key(|(_, sub)| *sub);
-        for (id, preferred) in candidates {
+        // The pipe the stamp belongs to takes the stamped number first; the
+        // other pieces of the same drawn line follow. Otherwise a piece could
+        // take it, the owner moved one sub-number up and wrote that back, and
+        // every check numbered the line one higher (copied network, Dec 2026).
+        candidates.sort_by_key(|(id, sub, not_owner)| (*sub, *not_owner, *id));
+        for (id, preferred, _) in candidates {
             let mut sub = preferred.max(1);
             while used.contains(&sub) {
                 sub += 1;
@@ -897,6 +903,64 @@ mod tests {
             command.on_dialog_response(submitted(&[("confirm", true)])),
             CommandStep::Dispatch(command) if command == "SPRI_RENUMBER_APPLY"
         ));
+    }
+
+    #[test]
+    fn pieces_of_one_unrecorded_line_keep_their_numbers_check_after_check() {
+        use crate::persist::{PipeStamp, StampedEntity};
+        use ocs_plugin_api::host::Handle;
+        use spri_model::network::Pipe;
+        use spri_model::{NodeId, PipeId, PipeRole};
+
+        // One drawn line (handle 7) split into three pipes by the topology
+        // builder; none is in the project record (a pasted network). The
+        // stamp carries the number the previous check wrote back.
+        let node = NodeId::new();
+        let ids: Vec<PipeId> = (0..3).map(|_| PipeId::new()).collect();
+        // The owner sorts last by id: the piece the old order served last.
+        let owner = *ids.iter().max().expect("ids");
+        let mut entity_map = EntityMap::default();
+        for id in &ids {
+            entity_map.pipe_entity.insert(*id, 7);
+        }
+        let check = |stamped: &str| -> String {
+            let mut project = Project::new();
+            for (index, id) in ids.iter().enumerate() {
+                let number = format!("R1.{}", index + 1);
+                project.network.insert_pipe(Pipe::new(
+                    *id,
+                    &number,
+                    node,
+                    node,
+                    PipeRole::Strangrohr,
+                ));
+            }
+            let found = [StampedEntity {
+                handle: Handle::new(7),
+                stamp: EntityStamp::Pipe(PipeStamp {
+                    id: owner,
+                    role: Some(PipeRole::Strangrohr),
+                    nominal_dn_mm: Some(25),
+                    series: None,
+                    geometry: None,
+                    run: None,
+                    extra: [(STAMP_NUMBER_KEY.to_string(), stamped.to_string())]
+                        .into_iter()
+                        .collect(),
+                }),
+            }];
+            restore_split_bases(&mut project, &Network::new(), &found, &entity_map);
+            project.network.pipes[&owner].number.clone()
+        };
+        let mut stamped = "R39.11".to_string();
+        for _ in 0..4 {
+            let number = check(&stamped);
+            assert_eq!(
+                number, "R39.11",
+                "the line's own pipe keeps its stamped number"
+            );
+            stamped = number;
+        }
     }
 
     #[test]

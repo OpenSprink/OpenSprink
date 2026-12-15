@@ -1561,6 +1561,13 @@ pub fn sync_records(
     let mut warnings = Vec::new();
     // Changed existing records, written in batches at the end.
     let mut updates: Vec<ElementRecord> = Vec::new();
+    // Every other write waits for the end of the loop too. Out of process, a
+    // write drops the plugin's drawing cache and the next read in the loop
+    // fetched the whole drawing again: a pasted network of 1300 elements
+    // without records froze the first command for 45 s (Dec 2026).
+    let mut class_writes: Vec<(Handle, &'static str, Uuid)> = Vec::new();
+    let mut stamp_writes: Vec<(Handle, super::EntityStamp)> = Vec::new();
+    let mut creates: Vec<ElementRecord> = Vec::new();
     let ids: Vec<Uuid> = found
         .iter()
         .filter_map(|item| class_for_stamp(&item.stamp).map(|(_, id)| id))
@@ -1573,9 +1580,7 @@ pub fn sync_records(
         };
         // 1. Class key (identity stamp) — always present after this pass.
         if host.read_record(item.handle, class_id).is_none() {
-            if let Err(error) = write_class_stamp(host, item.handle, class_id, id) {
-                warnings.push(format!("class stamp: {error}"));
-            }
+            class_writes.push((item.handle, class_id, id));
         }
 
         // 2. Record: keep any existing edited values, fill only missing rows.
@@ -1620,18 +1625,35 @@ pub fn sync_records(
         //    first (stamp-only, so it cannot replace the merged record) and
         //    only when the record actually changed a value.
         if item.stamp != before {
-            super::stamp::write_stamp_only(host, item.handle, &item.stamp)?;
+            stamp_writes.push((item.handle, item.stamp.clone()));
         }
         match &existing {
-            None => write_element_record(host, &record)?,
+            None => creates.push(record.clone()),
             Some(existing) if *existing != record => {
-                updates.retain(|pending| pending.id != record.id);
-                updates.push(record.clone());
+                // A duplicate id (copied entity) updates the record an earlier
+                // item of this pass creates or changes.
+                if let Some(pending) = creates.iter_mut().find(|pending| pending.id == record.id) {
+                    *pending = record.clone();
+                } else {
+                    updates.retain(|pending| pending.id != record.id);
+                    updates.push(record.clone());
+                }
             }
             Some(_) => {}
         }
         stored.insert(id, Some(record.clone()));
         records.insert(id, record);
+    }
+    for (handle, class_id, id) in class_writes {
+        if let Err(error) = write_class_stamp(host, handle, class_id, id) {
+            warnings.push(format!("class stamp: {error}"));
+        }
+    }
+    for (handle, stamp) in &stamp_writes {
+        super::stamp::write_stamp_only(host, *handle, stamp)?;
+    }
+    for record in &creates {
+        write_element_record(host, record)?;
     }
     update_element_records(host, &updates)?;
 

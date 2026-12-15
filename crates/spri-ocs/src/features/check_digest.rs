@@ -194,20 +194,61 @@ fn display_message(issue: &TopoIssue, project: &Project, entity_map: &EntityMap)
     match issue.code {
         TopoCode::NoSupply => Some(t("check.no_supply").to_string()),
         TopoCode::ComponentNotConnected => {
+            // The whole part is selected; say how big it is, so removing the one
+            // pipe named does not look like the fix (each check then named the
+            // next pipe of the same part, Dec 2026).
+            let pipes = issue
+                .entities
+                .iter()
+                .filter(|handle| entity_map.pipes_of_entity.contains_key(handle))
+                .count();
+            let sprinklers = issue
+                .entities
+                .iter()
+                .filter(|handle| entity_map.emitter_of_entity.contains_key(handle))
+                .count();
+            let part = tf(
+                "check.component_part",
+                &[
+                    ("pipes", &pipes.to_string()),
+                    ("sprinklers", &sprinklers.to_string()),
+                ],
+            );
+            let gap = issue.gap.map(|(part, supplied)| {
+                let distance = ((part[0] - supplied[0]).powi(2)
+                    + (part[1] - supplied[1]).powi(2)
+                    + (part[2] - supplied[2]).powi(2))
+                .sqrt();
+                let at = |p: [f64; 3]| format!("{:.3}, {:.3}, {:.3}", p[0], p[1], p[2]);
+                tf(
+                    "check.component_gap",
+                    &[
+                        ("distance", &format!("{:.0}", distance * 1000.0)),
+                        ("part", &at(part)),
+                        ("supplied", &at(supplied)),
+                    ],
+                )
+            });
             let (x, y) = issue
                 .point
                 .map(|point| (format!("{:.3}", point[0]), format!("{:.3}", point[1])))
                 .unwrap_or_else(|| ("?".to_string(), "?".to_string()));
-            if let Some((number, handle)) = first_pipe(issue, project, entity_map) {
+            let text = if let Some((number, handle)) = first_pipe(issue, project, entity_map) {
                 if number.trim().is_empty() {
                     Some(tf(
                         "check.component_not_linked_pipe_unnumbered",
-                        &[("handle", &format!("{handle}")), ("x", &x), ("y", &y)],
+                        &[
+                            ("part", &part),
+                            ("handle", &format!("{handle}")),
+                            ("x", &x),
+                            ("y", &y),
+                        ],
                     ))
                 } else {
                     Some(tf(
                         "check.component_not_linked_pipe",
                         &[
+                            ("part", &part),
                             ("number", &number),
                             ("handle", &format!("{handle}")),
                             ("x", &x),
@@ -219,6 +260,7 @@ fn display_message(issue: &TopoIssue, project: &Project, entity_map: &EntityMap)
                 Some(tf(
                     "check.component_not_linked_sprinkler",
                     &[
+                        ("part", &part),
                         ("number", &number),
                         ("handle", &format!("{handle}")),
                         ("x", &x),
@@ -227,7 +269,11 @@ fn display_message(issue: &TopoIssue, project: &Project, entity_map: &EntityMap)
                 ))
             } else {
                 Some(issue.message.clone())
-            }
+            };
+            text.map(|text| match gap {
+                Some(gap) => format!("{text}. {gap}"),
+                None => text,
+            })
         }
         TopoCode::CrossingWithoutFitting => {
             let first = first_pipe(issue, project, entity_map);

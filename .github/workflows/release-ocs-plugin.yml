@@ -73,7 +73,7 @@ jobs:
 
     steps:
       - name: Checkout spri
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -115,7 +115,7 @@ jobs:
           test -f "dist/ocs-plugin/spri-ocs-${{ matrix.platform }}.${{ matrix.ext }}"
 
       - name: Upload platform asset
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: spri-ocs-${{ matrix.platform }}
           path: ${{ env.SPRI_ROOT }}/dist/ocs-plugin/spri-ocs-${{ matrix.platform }}.${{ matrix.ext }}
@@ -130,7 +130,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout spri
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Locate workspace
         shell: bash
@@ -152,7 +152,7 @@ jobs:
         run: bash scripts/package-ocs-plugin.sh --manifest-only --out dist/plugin-manifest
 
       - name: Upload plugin.toml
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: spri-ocs-plugin-toml
           path: ${{ env.SPRI_ROOT }}/dist/plugin-manifest/plugin.toml
@@ -165,7 +165,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout spri
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Locate workspace
         shell: bash
@@ -182,7 +182,7 @@ jobs:
           fi
 
       - name: Download release assets
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           path: artifacts
           pattern: spri-ocs-*
@@ -211,7 +211,7 @@ jobs:
           [ "$failed" -eq 0 ]
 
       - name: Attach assets to the GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           name: ${{ env.RELEASE_TAG }}

@@ -1048,6 +1048,11 @@ fn detect_connectivity(
     let mut has_emitter = vec![false; components.len()];
     let mut first_pipe_entity: Vec<Option<u64>> = vec![None; components.len()];
     let mut first_emitter_entity: Vec<Option<u64>> = vec![None; components.len()];
+    // Every pipe and sprinkler entity of a part, so an unsupplied part is named
+    // (and selected) whole, not one pipe at a time.
+    let mut part_entities: Vec<Vec<u64>> = vec![Vec::new(); components.len()];
+    let mut part_pipes = vec![0usize; components.len()];
+    let mut part_emitters = vec![0usize; components.len()];
 
     for node in &supply_nodes {
         if let Some(&index) = component_of.get(node) {
@@ -1057,17 +1062,21 @@ fn detect_connectivity(
     for (id, pipe) in &network.pipes {
         if let Some(&index) = component_of.get(&pipe.from) {
             has_pipe[index] = true;
+            part_pipes[index] += 1;
             if first_pipe_entity[index].is_none() {
                 first_pipe_entity[index] = entity_map.pipe_entity.get(id).copied();
             }
+            part_entities[index].extend(entity_map.pipe_entity.get(id));
         }
     }
     for (id, emitter) in &network.emitters {
         if let Some(&index) = component_of.get(&emitter.node) {
             has_emitter[index] = true;
+            part_emitters[index] += 1;
             if first_emitter_entity[index].is_none() {
                 first_emitter_entity[index] = entity_map.emitter_entity.get(id).copied();
             }
+            part_entities[index].extend(entity_map.emitter_entity.get(id));
         }
     }
 
@@ -1133,10 +1142,25 @@ fn detect_connectivity(
     }
 
     if !network.supplies.is_empty() {
+        // Positions of the supplied network, for the gap hint of each
+        // unsupplied part.
+        let supplied_points: Vec<[f64; 3]> = components
+            .iter()
+            .enumerate()
+            .filter(|(index, _)| has_supply[*index])
+            .flat_map(|(_, component)| component.iter())
+            .filter_map(|node| node_position.get(node).copied())
+            .collect();
         for (index, component) in components.iter().enumerate() {
             if has_supply[index] || (!has_pipe[index] && !has_emitter[index]) {
                 continue;
             }
+            let gap = closest_pair(
+                component
+                    .iter()
+                    .filter_map(|node| node_position.get(node).copied()),
+                &supplied_points,
+            );
             let mut entities = Vec::new();
             if let Some(entity) = first_pipe_entity[index] {
                 entities.push(entity);
@@ -1144,21 +1168,50 @@ fn detect_connectivity(
             if let Some(entity) = first_emitter_entity[index] {
                 entities.push(entity);
             }
+            // The rest of the part after the first pipe and sprinkler (named in
+            // the message), each source entity once.
+            for entity in &part_entities[index] {
+                if !entities.contains(entity) {
+                    entities.push(*entity);
+                }
+            }
             let point = component
                 .first()
                 .and_then(|node| node_position.get(node).copied());
-            issues.push(TopoIssue::new(
+            let mut issue = TopoIssue::new(
                 TopoCode::ComponentNotConnected,
                 entities,
                 point,
                 format!(
-                    "{} (component with {} node(s))",
+                    "{} (component with {} node(s), {} pipe(s), {} sprinkler(s))",
                     TopoCode::ComponentNotConnected.description(),
-                    component.len()
+                    component.len(),
+                    part_pipes[index],
+                    part_emitters[index]
                 ),
-            ));
+            );
+            issue.gap = gap;
+            issues.push(issue);
         }
     }
+}
+
+/// The closest pair (part point, supplied point), by 3D distance. A part
+/// pasted slightly off its riser (85 mm, Dec 2026) is found at once this way.
+fn closest_pair(
+    part: impl Iterator<Item = [f64; 3]>,
+    supplied: &[[f64; 3]],
+) -> Option<([f64; 3], [f64; 3])> {
+    let mut best: Option<(f64, [f64; 3], [f64; 3])> = None;
+    for a in part {
+        for b in supplied {
+            let d = (a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2);
+            if best.map_or(true, |(best_d, _, _)| d < best_d) {
+                best = Some((d, a, *b));
+            }
+        }
+    }
+    best.map(|(_, a, b)| (a, b))
 }
 
 // ---------------------------------------------------------------------------

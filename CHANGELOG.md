@@ -3,6 +3,27 @@
 Every release of the Open Sprink plugin for Open CAD Studio. The newest is first.
 Each release needs the Open CAD Studio version it names, or a newer one.
 
+## 0.1.6 — 2026-12-15
+
+Requires Open CAD Studio 2026.49.
+
+- Fixed: **Check system** named one random pipe and sprinkler of a network part that
+  has no connection to a water supply. Removing them only moved the message to the
+  next pipe of the same part. The message now gives the size of the part (pipes and
+  sprinklers), selects all of it, and names the spot where it comes closest to the
+  supplied piping, with the gap in mm. A network copied in from another drawing and
+  pasted slightly off its riser shows up at once this way.
+- Fixed: on a network that is not yet in the project record (for example one copied
+  in from another drawing, before its first successful calculation), every check
+  numbered the pieces of a split pipe one higher (`R39.11` became `R39.12`, then
+  `R39.13`, ...). The numbers now stay put.
+- Fixed: the first command after opening such a drawing (often the dock panel) froze
+  Open CAD Studio for about 45 seconds while it filled in the missing element
+  properties. It now takes well under a second.
+- Build: the weekly Open CAD Studio update failed while refreshing the third-party
+  notices (the runner's Python was too old). The release workflows now use the
+  Node 24 versions of their GitHub actions.
+
 ## 0.1.5 — 2026-12-12
 
 Requires Open CAD Studio 2026.49.

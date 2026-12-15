@@ -48,7 +48,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           token: ${{ secrets.OCS_BUMP_TOKEN }}
 
@@ -90,6 +90,11 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
         if: steps.ocs.outputs.skip == 'false'
+      # third-party-notices.py needs tomllib (Python 3.11+); ubuntu-22.04 ships 3.10.
+      - uses: actions/setup-python@v6
+        if: steps.ocs.outputs.skip == 'false'
+        with:
+          python-version: "3.12"
 
       - name: Refresh Cargo.lock and third-party notices
         if: steps.ocs.outputs.skip == 'false'
