@@ -21,7 +21,7 @@ body:
     id: ocs-version
     attributes:
       label: Open CAD Studio version
-      placeholder: "2026.49"
+      placeholder: "2026.51"
     validations:
       required: true
   - type: dropdown
