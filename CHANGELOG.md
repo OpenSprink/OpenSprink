@@ -3,6 +3,13 @@
 Every release of the Open Sprink plugin for Open CAD Studio. The newest is first.
 Each release needs the Open CAD Studio version it names, or a newer one.
 
+## 0.1.8 — 2026-12-21
+
+Requires Open CAD Studio 2026.52.
+
+- Built for Open CAD Studio 2026.52 (plugin API v81). Builds for 2026.51 do not
+  load in 2026.52; earlier releases stay available for older Open CAD Studio versions.
+
 ## 0.1.7 — 2026-12-15
 
 Requires Open CAD Studio 2026.51.

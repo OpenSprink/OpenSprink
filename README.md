@@ -50,7 +50,7 @@ and the report are all open source, under the GPL.
 
 ## Install
 
-You need **Open CAD Studio 2026.51 or newer** (plugin API v66).
+You need **Open CAD Studio 2026.52 or newer** (plugin API v81).
 
 1. Download and install the latest
    [Open CAD Studio release](https://github.com/HakanSeven12/OpenCADStudio/releases/latest).
