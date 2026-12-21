@@ -8,7 +8,7 @@ Open Sprink itself is licensed under **GPL-3.0-only**; see `LICENSE`.
 
 - **acadrust 0.6.9** — `MPL-2.0`
   - Copyright: Hakan AK
-  - Source: https://github.com/hakanaktt/acadrust.git (commit 5dc5c6c06044574681f76afb4304b209883e667b)
+  - Source: https://github.com/hakanaktt/acadrust.git (commit c5af96adb99b52a05f39b1aed813fc1a46a2b38a)
 - **adler2 2.0.1** — `0BSD OR MIT OR Apache-2.0`
   - Copyright (C) Jonas Schievink <jonasschievink@gmail.com>
   - Source: https://crates.io/crates/adler2/2.0.1
@@ -470,7 +470,7 @@ Open Sprink itself is licensed under **GPL-3.0-only**; see `LICENSE`.
   - Source: https://crates.io/crates/object/0.39.1
 - **ocs_plugin_api 0.2.1** — `GPL-3.0-only`
   - Copyright: the Open CAD Studio contributors
-  - Source: https://github.com/HakanSeven12/OpenCADStudio (commit ea0f51e65c546198bba333c95afff016d5f1866f)
+  - Source: https://github.com/HakanSeven12/OpenCADStudio (commit a9f1cba740f1cf0665d356f4d4ab710a8258600b)
 - **oem_cp 2.1.2** — `MIT`
   - Copyright © 2020 Tatsunori Uchino <tats.u@live.jp>
   - Source: https://crates.io/crates/oem_cp/2.1.2
@@ -482,7 +482,7 @@ Open Sprink itself is licensed under **GPL-3.0-only**; see `LICENSE`.
   - Source: https://crates.io/crates/once_cell_polyfill/1.70.2
 - **opencaddocument 0.1.0** — `MPL-2.0`
   - Copyright: the opencaddocument authors
-  - Source: https://github.com/HakanSeven12/opencaddocument.git (commit def3ebf3ee8da55578233f18ef2c4e818d7124f6)
+  - Source: https://github.com/HakanSeven12/opencaddocument.git (commit d3f38625c2c33f0af751a4c9bf0a58aee2540676)
 - **owned_ttf_parser 0.19.0** — `Apache-2.0`
   - Copyright: Alex Butler <alexheretic@gmail.com>
   - Source: https://crates.io/crates/owned_ttf_parser/0.19.0
